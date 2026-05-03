@@ -9,7 +9,7 @@ const MAP_URL = 'https://maps.app.goo.gl/sok6NzUsynGHz93J6'
 
 export default function ContactSection() {
   return (
-    <section id="lien-he" className="section-padding bg-bg-secondary">
+    <section id="lien-he" className="section-padding-tight bg-bg-secondary">
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
           {/* Left */}
@@ -83,6 +83,19 @@ export default function ContactSection() {
                   <p className="text-text-muted text-[15px]">7:00 — 21:00 (Cả tuần)</p>
                 </div>
               </div>
+            </div>
+
+            {/* Map embed */}
+            <div className="mt-8 w-full h-[220px] rounded-xl overflow-hidden border border-bg-tertiary">
+              <iframe
+                src="https://maps.google.com/maps?q=1184+Nguyen+Van+Tao,+Hiep+Phuoc,+HCMC&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Bản đồ Trung Tâm Lái Xe Thành Công"
+              />
             </div>
           </div>
 

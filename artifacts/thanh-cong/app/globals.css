@@ -56,6 +56,7 @@
   --dark-bg: #1C1817;
   --dark-card: #363130;
   --dark-border: #46403F;
+  --section-py: clamp(64px, 8vw, 120px);
 }
 
 html {
@@ -97,10 +98,14 @@ body {
     padding-right: clamp(20px, 5vw, 80px);
   }
 
-  /* Mobile-friendly section padding: 64px on phones → 200px on desktop */
+  /* Mobile-friendly section padding: 64px on phones → 120px on desktop (tightened for density) */
   .section-padding {
-    padding-top: clamp(64px, 11vw, 200px);
-    padding-bottom: clamp(64px, 11vw, 200px);
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+  .section-padding-tight {
+    padding-top: calc(var(--section-py) * 0.7);
+    padding-bottom: calc(var(--section-py) * 0.7);
   }
 
   /* Touch target ≥ 44px */

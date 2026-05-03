@@ -1,7 +1,7 @@
 'use client'
 import { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Star } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 
 const testimonials = [
@@ -31,17 +31,43 @@ export default function Testimonials() {
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
+  const Card = ({ t }: { t: (typeof testimonials)[number] }) => (
+    <div className="relative bg-bg-primary rounded-2xl p-6 md:p-8 border border-bg-tertiary border-t-2 border-t-accent h-full">
+      <span
+        className="absolute top-4 right-5 md:right-6 font-heading font-semibold text-ink leading-none pointer-events-none"
+        style={{ fontSize: 'clamp(64px, 9vw, 96px)', opacity: 0.08 }}
+        aria-hidden
+      >
+        "
+      </span>
+      <div className="flex items-center gap-1 mb-4 relative z-10" aria-label="5 sao">
+        {Array.from({ length: 5 }).map((_, idx) => (
+          <Star key={idx} size={16} fill="#F0A500" stroke="#F0A500" />
+        ))}
+      </div>
+      <p className="font-heading text-ink text-base md:text-lg leading-relaxed mb-6 relative z-10">
+        "{t.quote}"
+      </p>
+      <div className="border-t border-bg-tertiary pt-4">
+        <p className="font-heading font-semibold text-ink text-[16px]">{t.name}</p>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mt-1">
+          {t.role}
+        </p>
+      </div>
+    </div>
+  )
+
   return (
-    <section className="section-padding bg-bg-primary">
+    <section className="section-padding bg-bg-secondary">
       <div className="container-wide">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Học Viên Nói Gì
           </span>
         </div>
 
-        <RevealText className="mb-10 md:mb-16 max-w-2xl">
+        <RevealText className="mb-10 max-w-2xl">
           <h2
             className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
@@ -50,58 +76,46 @@ export default function Testimonials() {
           </h2>
         </RevealText>
 
-        {/* Carousel */}
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-4 md:gap-6">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
-              >
-                <div className="relative bg-bg-secondary rounded-2xl p-6 md:p-12 border border-bg-tertiary h-full">
-                  {/* Giant quote mark */}
-                  <span
-                    className="absolute top-4 right-5 md:right-6 font-heading font-semibold text-ink leading-none pointer-events-none"
-                    style={{ fontSize: 'clamp(72px, 12vw, 120px)', opacity: 0.08 }}
-                    aria-hidden
-                  >
-                    "
-                  </span>
-                  <p className="font-heading text-ink text-base md:text-xl leading-relaxed mb-6 md:mb-10 relative z-10">
-                    "{t.quote}"
-                  </p>
-                  <div className="border-t border-bg-tertiary pt-5 md:pt-6">
-                    <p className="font-heading font-semibold text-ink text-[16px] md:text-[17px]">{t.name}</p>
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mt-1">
-                      {t.role}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Desktop: 3-col grid */}
+        <div className="hidden md:grid md:grid-cols-3 gap-6">
+          {testimonials.map((t, i) => (
+            <Card key={i} t={t} />
+          ))}
         </div>
 
-        {/* Nav buttons */}
-        <div className="flex items-center gap-3 mt-8 md:mt-10">
-          <button
-            onClick={scrollPrev}
-            className="group inline-flex items-center gap-1 cursor-pointer"
-            aria-label="Previous"
-          >
-            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300 group-hover:scale-110">
-              <ArrowLeft size={17} />
-            </span>
-          </button>
-          <button
-            onClick={scrollNext}
-            className="group inline-flex items-center gap-1 cursor-pointer"
-            aria-label="Next"
-          >
-            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300 group-hover:scale-110">
-              <ArrowRight size={17} />
-            </span>
-          </button>
+        {/* Mobile: carousel */}
+        <div className="md:hidden">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex gap-4">
+              {testimonials.map((t, i) => (
+                <div key={i} className="flex-shrink-0 w-full">
+                  <Card t={t} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Nav buttons mobile */}
+          <div className="flex items-center gap-3 mt-6">
+            <button
+              onClick={scrollPrev}
+              className="group inline-flex items-center gap-1 cursor-pointer"
+              aria-label="Previous"
+            >
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300">
+                <ArrowLeft size={17} />
+              </span>
+            </button>
+            <button
+              onClick={scrollNext}
+              className="group inline-flex items-center gap-1 cursor-pointer"
+              aria-label="Next"
+            >
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300">
+                <ArrowRight size={17} />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

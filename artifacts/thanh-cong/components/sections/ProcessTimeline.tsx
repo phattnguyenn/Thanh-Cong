@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
@@ -47,60 +48,79 @@ const steps = [
 
 export default function ProcessTimeline() {
   return (
-    <section id="quy-trinh" className="section-padding bg-bg-secondary">
-      <div className="container-wide">
-        <div className="flex items-center gap-2 mb-10">
+    <section id="quy-trinh" className="relative section-padding bg-dark-bg overflow-hidden">
+      {/* Decorative top-right radial */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full opacity-100"
+        style={{ background: 'radial-gradient(ellipse 600px 600px at 100% 0%, rgba(218,37,29,0.10) 0%, transparent 70%)' }}
+      />
+
+      <div className="relative container-wide">
+        <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/80">
             Quy Trình Đào Tạo
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 lg:gap-20">
           {/* Left sticky column */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <RevealText className="mb-5 md:mb-6">
+            <RevealText className="mb-4">
               <h2
-                className="font-heading font-semibold text-ink leading-none"
+                className="font-heading font-semibold text-white leading-none"
                 style={{ fontSize: 'clamp(32px, 5.5vw, 80px)', letterSpacing: '-0.015em' }}
               >
                 Hành Trình<br />8 Bước Đến<br />Bằng Lái
               </h2>
             </RevealText>
-            <p className="text-text-muted text-[15px] md:text-[16px] leading-relaxed mb-6 md:mb-8 max-w-md">
+            <p className="text-white/65 text-[15px] md:text-[16px] leading-relaxed mb-7 max-w-md">
               Quy trình được thiết kế rõ ràng, minh bạch từng bước giúp học viên an tâm học tập và đạt kết quả tốt nhất.
             </p>
-            <PillButton variant="outline" icon={ArrowRight} href="https://zalo.me/0867741919">
+            <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
               Đăng Ký Ngay
             </PillButton>
+
+            {/* Decorative image — hidden mobile */}
+            <div className="hidden lg:block relative mt-10 rounded-2xl overflow-hidden h-[400px] ring-1 ring-white/10">
+              <Image
+                src="/images/fleet-red-cars.png"
+                alt="Đội xe Thành Công"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 0px, 40vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/60 via-transparent to-transparent" />
+            </div>
           </div>
 
           {/* Right timeline */}
           <div className="relative">
-            {/* Line track — aligned to circle center (24px on mobile, 27px desktop) */}
-            <div className="absolute left-[23px] md:left-[27px] top-0 bottom-0 w-px bg-bg-tertiary" />
+            {/* Line track — aligned to circle center */}
+            <div className="absolute left-[21px] md:left-[23px] top-0 bottom-0 w-px bg-white/10" />
 
             <div className="flex flex-col gap-0">
               {steps.map((step) => (
                 <div
                   key={step.n}
-                  className="group relative flex gap-4 md:gap-6 pb-6 md:pb-10 last:pb-0"
+                  className="group relative flex gap-4 md:gap-5 pb-6 md:pb-8 last:pb-0"
                 >
                   {/* Circle */}
                   <div className="relative z-10 flex-shrink-0">
-                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-bg-tertiary bg-bg-primary flex items-center justify-center group-hover:border-accent group-hover:bg-accent transition-all duration-300">
-                      <span className="font-mono text-[12px] md:text-[13px] text-text-dim group-hover:text-white transition-colors duration-300">
+                    <div className="w-11 h-11 md:w-12 md:h-12 rounded-full border border-white/15 bg-dark-bg flex items-center justify-center group-hover:border-accent group-hover:bg-accent transition-all duration-300">
+                      <span className="font-mono text-[12px] text-white/70 group-hover:text-white transition-colors duration-300">
                         {step.n}
                       </span>
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className="pt-2.5 md:pt-3 pb-1 md:pb-2 min-w-0">
-                    <h3 className="font-heading font-semibold text-ink text-lg md:text-xl mb-1.5 md:mb-2 leading-tight">
+                  <div className="pt-2 pb-1 min-w-0">
+                    <h3 className="font-heading font-semibold text-white text-lg md:text-xl mb-1.5 leading-tight">
                       {step.title}
                     </h3>
-                    <p className="text-text-dim text-[14px] md:text-[15px] leading-relaxed">{step.desc}</p>
+                    <p className="text-white/55 text-[14px] md:text-[15px] leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               ))}

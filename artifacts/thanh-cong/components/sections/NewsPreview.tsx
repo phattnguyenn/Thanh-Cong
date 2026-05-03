@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
+import PillButton from '@/components/PillButton'
 
 const news = [
   {
@@ -39,16 +41,16 @@ const news = [
 
 export default function NewsPreview() {
   return (
-    <section className="section-padding bg-bg-secondary">
+    <section className="section-padding bg-bg-primary">
       <div className="container-wide">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Tin Tức
           </span>
         </div>
 
-        <RevealText className="mb-10 md:mb-16">
+        <RevealText className="mb-10">
           <h2
             className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
@@ -61,9 +63,9 @@ export default function NewsPreview() {
           {news.map((item) => (
             <div key={item.slug}>
               <Link href={`/tin-tuc/${item.slug}`}>
-                <div className="group bg-bg-primary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1 cursor-pointer">
+                <div className="group bg-bg-secondary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1 cursor-pointer">
                   {/* Image */}
-                  <div className="relative overflow-hidden" style={{ aspectRatio: '4/3' }}>
+                  <div className="relative overflow-hidden" style={{ aspectRatio: '3/2' }}>
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -92,6 +94,13 @@ export default function NewsPreview() {
               </Link>
             </div>
           ))}
+        </div>
+
+        {/* View all CTA */}
+        <div className="flex justify-center mt-10 md:mt-12">
+          <PillButton variant="outline" icon={ArrowRight} href="/tin-tuc">
+            Xem Tất Cả Tin Tức
+          </PillButton>
         </div>
       </div>
     </section>

@@ -1,0 +1,273 @@
+Refactor the mobile (≤768px) version of the entire landing page following Apple Human Interface Guidelines. Do NOT change desktop layout. Do NOT change Vietnamese copy, color palette, or fonts. Only restructure mobile layouts using Tailwind responsive prefixes (default = mobile, md: = tablet+, lg: = desktop+).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+GLOBAL MOBILE PRINCIPLES (apply everywhere)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. SAFE AREAS (iOS notch + home indicator):
+   In globals.css add:
+   :root {
+     --safe-top: env(safe-area-inset-top, 0px);
+     --safe-bottom: env(safe-area-inset-bottom, 0px);
+   }
+   body { padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+   Sticky header: padding-top: calc(12px + var(--safe-top));
+   Sticky bottom CTA bar: padding-bottom: calc(12px + var(--safe-bottom));
+
+2. TYPOGRAPHY SCALE (mobile only — match SF Pro hierarchy):
+   - H1 hero: 40px → 44px (currently clamp 64-140 is way too big on mobile)
+     Use: text-[40px] leading-[1.05] tracking-[-0.02em] md:text-7xl lg:text-9xl
+   - H2 section: 28px → 32px
+     Use: text-[28px] leading-[1.1] tracking-[-0.015em] md:text-5xl lg:text-7xl
+   - H3 card: 20px
+   - Body: 16px (NOT 18px — iOS readable size is 15-17)
+   - Eyebrow mono: 11px (was 12-14)
+   Set font-feature-settings: "ss01", "cv01" globally for iOS-like rendering.
+
+3. SECTION PADDING (mobile only — half of desktop):
+   - Section py: clamp(48px, 12vw, 72px) on mobile
+   - Container px: 20px (not 24px — Apple uses 16-20px on mobile)
+
+4. TAP TARGETS (Apple HIG min 44×44px):
+   - All buttons: min-h-[48px]
+   - All nav links in mobile drawer: py-4 (= 56px tap area)
+   - Pill buttons: increase from py-3.5 to py-4 on mobile
+
+5. HORIZONTAL SCROLL PATTERN (new utility class — add to globals.css):
+   .h-scroll {
+     display: flex;
+     gap: 16px;
+     overflow-x: auto;
+     scroll-snap-type: x mandatory;
+     -webkit-overflow-scrolling: touch;
+     scrollbar-width: none;
+     padding: 0 20px;
+     margin: 0 -20px; /* edge-bleed */
+   }
+   .h-scroll::-webkit-scrollbar { display: none; }
+   .h-scroll > * {
+     scroll-snap-align: start;
+     flex: 0 0 85%;     /* card peeks next one — Apple App Store style */
+     max-width: 320px;
+   }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. HEADER — components/Header.tsx (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Height: 56px (not 80px)
+- Logo: 32px (currently looks oversized/cut in screenshot)
+- Background: bg-[#1C1817]/80 backdrop-blur-2xl saturate-150 — Apple-style translucent
+- Border-bottom: 0.5px solid rgba(255,255,255,0.08) (hairline)
+- Hamburger icon: 24px Menu icon from lucide, tap area 44px
+- The "ĐĂNG KÝ NGAY" pill button in header: HIDE on mobile (move to sticky bottom CTA)
+- Brand text "TRUNG TÂM THÀNH CÔNG": shorten to "THÀNH CÔNG" on mobile (text-[15px] font-semibold tracking-tight)
+
+Mobile drawer (when hamburger tapped):
+- Slide from right, 85vw width, bg-[#1C1817]
+- Each link: py-4 px-6, divider hairline 0.5px between
+- Active link: pill highlight bg-[#363130] rounded-full
+- Bottom of drawer: large primary PillButton "Đăng Ký Ngay" full width
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. HERO — components/sections/Hero.tsx (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+The current mobile hero has too much content stacked vertically. Restructure:
+
+Layout (mobile):
+- Min height: calc(100vh - 56px) — fills viewport minus header
+- Background image: same hero-fleet.png BUT with stronger gradient
+  bg gradient: linear-gradient(180deg, rgba(28,24,23,0.3) 0%, rgba(28,24,23,0.6) 50%, rgba(28,24,23,0.95) 100%)
+  This makes the bottom 40% nearly solid for text readability.
+
+Content stack (top to bottom, padding-x 20px):
+  [Top spacer: 48px from header]
+  [Eyebrow: "● ĐÀO TẠO LÁI XE TP.HCM" — mono 11px]
+  [Margin 16px]
+  [H1: "Hành Trình Đến Bằng Lái Khởi Đầu Tại Đây." — 40px, max-width 90%]
+  [Margin 20px]
+  [Address line: 14px text-muted, single line, NO truncation but smaller]
+  [FLEX-GROW spacer to push CTA to bottom]
+  [Stats row: 3 stats inline — see below]
+  [Margin 20px]
+  [Single primary CTA full-width: "Đăng Ký Tư Vấn Miễn Phí" PillButton primary w-full]
+  [Margin 12px]
+  [Two secondary buttons in row: "Nhắn Zalo" outline + "Gọi Ngay" outline — flex gap-3, each w-1/2]
+  [Bottom safe-area]
+
+Stats row (mobile only — replace big bar):
+  Single row, 3 columns, divided by 0.5px hairlines:
+  | 15+    | 92%       | 10k+     |
+  | NĂM    | ĐẬU SH    | HỌC VIÊN |
+  Numbers: Urbanist 28px white. Labels: mono 10px text-muted. 
+  Container: bg-white/5 backdrop-blur-md rounded-2xl border-[0.5px] border-white/10 p-4
+  This creates a "glass card" — very iOS.
+
+REMOVE on mobile:
+- The decorative chevron ticker (too noisy on small screens)
+- The "Tin cậy. Minh bạch. Tận tâm." subtitle (already implied)
+- The right-side image strip from previous prompt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. TRUST TICKER (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Reduce font size to 14px (was 18px)
+- Padding: py-4 (was py-6)
+- Speed up animation slightly to feel less heavy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. COURSES GRID — convert to HORIZONTAL SCROLL on mobile
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+On mobile (≤768px), apply .h-scroll utility:
+  <div className="grid lg:grid-cols-3 lg:gap-6 h-scroll lg:overflow-visible lg:m-0 lg:p-0">
+
+- Each card: flex-shrink-0, width 85vw max 320px on mobile
+- Card aspect-ratio image: 4/3 (was 16/9 desktop, was 4/5 original)
+- Card body padding: 20px (was 24-32)
+- Show 1.15 cards visible at a time (next card peeks ~15% — Apple App Store pattern)
+
+Below the scroll: add page indicator dots (3 dots, tap-to-jump):
+  <div className="flex justify-center gap-2 mt-4 lg:hidden">
+    {[0,1,2].map(i => <div className="w-2 h-2 rounded-full bg-white/20 data-[active=true]:bg-[#C8102E] data-[active=true]:w-6 transition-all" />)}
+  </div>
+  (Use IntersectionObserver on cards to update active state.)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. PROCESS TIMELINE — radically restructure on mobile
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+8 vertical steps = endless scroll on mobile. Convert to:
+
+Mobile layout: HORIZONTAL SCROLL CARDS (numbered)
+  <div className="h-scroll lg:hidden">
+    Each step = card 280px wide, bg-[#363130], rounded-2xl, p-6
+    Inside card:
+      [Big number "01" in Urbanist 64px, color #C8102E, opacity 30%]
+      [H3 step title, 18px white]
+      [Body text, 14px text-muted, 4 lines max]
+  </div>
+
+Desktop keeps original vertical timeline (lg:block).
+
+The sticky left column on desktop: hide on mobile (lg:block). Replace with simple section header + CTA below scroll.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. WHY US STATS (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Stats 4-block: keep 2×2 grid on mobile but reduce font from 80-120px to 48px
+- Add divider hairlines (0.5px white/10) between cells — Apple settings-app style
+- Container: rounded-2xl bg-white/[0.03] border-[0.5px] border-white/10
+
+The 4 "pillar" cards: convert to HORIZONTAL SCROLL on mobile (.h-scroll)
+  Card: 260px wide, p-6, icon 28px, H3 16px, body 14px
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. SCHEDULE (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Table format breaks on mobile. Convert to compact list cards:
+  Each schedule row =
+  <div className="flex items-center justify-between py-4 border-b-[0.5px] border-white/10">
+    <div>
+      <div className="font-mono text-xs text-[#C8102E]">10/03/2026</div>
+      <div className="font-semibold text-white text-base mt-1">Hạng B Tự Động</div>
+      <div className="text-xs text-[#9E9694] mt-0.5">Còn chỗ ✓</div>
+    </div>
+    <PillButton variant="primary" size="sm">Đăng Ký</PillButton>
+  </div>
+
+Hide the right-side "Không tìm được lịch?" CTA box on mobile (already have sticky bottom CTA).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. TESTIMONIALS — already carousel, just refine (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Use .h-scroll utility instead of embla on mobile (lighter, native feel)
+- Card width 85vw max 320px
+- Card padding: 24px (was 32-48)
+- Quote font: 16px (was 24)
+- Add page indicator dots below
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. CONTACT FORM (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Form padding: 24px (was 48)
+- Input height: 48px min — iOS readable
+- Input font-size: MUST be 16px — anything smaller triggers iOS auto-zoom on focus (critical UX bug)
+- Add inputMode hints:
+  - Phone field: inputMode="tel" pattern="[0-9]*" autoComplete="tel"
+  - Email field: inputMode="email" autoComplete="email"
+  - Name field: autoComplete="name"
+- Submit button: w-full min-h-[52px]
+
+The Google Maps embed: keep, but height 180px on mobile (was 200).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. NEWS PREVIEW — horizontal scroll on mobile
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Apply .h-scroll. Each card 75vw max 280px, aspect-ratio 4/3.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. PARTNERS MARQUEE (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Logo height: 40px (was 64) — too big for mobile
+- Gap between logos: 48px (was 80)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. FOOTER (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Giant brand text: reduce from clamp(48-96) to 32px on mobile
+- 4-column grid → single column accordion on mobile (each section title tappable to expand)
+  Use <details><summary> for native semantic accordion with iOS-style chevron rotation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+13. STICKY BOTTOM CTA BAR — components/PopupSystem.tsx (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+This already exists but refine for iOS:
+- Position: fixed bottom-0
+- Padding: 12px 20px calc(12px + var(--safe-bottom))
+- Background: bg-[#1C1817]/85 backdrop-blur-2xl saturate-150
+- Border-top: 0.5px solid rgba(255,255,255,0.1)
+- Single row layout:
+  [Left: small text "Còn 3 chỗ T3"] [Right: PillButton primary "Đăng Ký"]
+- Show always on mobile (not just after 400px scroll)
+- Hide on desktop (md:hidden)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+14. POPUPS (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Main popup: change from centered modal to BOTTOM SHEET on mobile
+  position: fixed inset-x-0 bottom-0 (not centered)
+  rounded-t-3xl rounded-b-none
+  max-height: 85vh
+  Slide-up animation from bottom (Framer Motion: y from "100%" to 0)
+  Backdrop: bg-black/60 backdrop-blur-sm
+  Add a "drag handle" pill at top: <div className="w-10 h-1 rounded-full bg-white/30 mx-auto mb-4" />
+  This is the iOS native sheet pattern.
+
+- Floating side buttons (tel/Zalo/Messenger): on mobile keep only 1 — combine into a single Phone FAB at bottom-right above the sticky CTA. The other channels move into the sticky CTA bar's overflow menu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+15. MICRO-INTERACTIONS (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- All button taps: add active:scale-[0.97] transition-transform — iOS-style press feedback
+- All scrollable areas: scroll-behavior: smooth + overscroll-behavior: contain (prevents pull-to-refresh hijack inside carousels)
+- Disable hover effects on mobile via @media (hover: hover) wrapper — currently hover:translateY(-6px) on cards causes weird touch behavior
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+16. PERFORMANCE (mobile)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- All next/image: add proper sizes prop for mobile:
+  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+- Hero image: priority + fetchPriority="high"
+- Below-fold images: loading="lazy"
+- Disable Framer Motion variants below 768px for users with prefers-reduced-motion: respect MediaQueryList in lib/motion.ts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+ACCEPTANCE CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Test in Chrome DevTools at iPhone 12 Pro (390×844) and iPhone SE (375×667):
+□ Hero fits within first viewport, no scroll needed to see CTA
+□ No horizontal page scroll (only intentional carousels)
+□ All tap targets ≥44px
+□ All input fields ≥16px font (no iOS zoom)
+□ Sticky bottom CTA visible, doesn't overlap home indicator
+□ Each carousel snaps cleanly, peeks next card ~15%
+□ npm run build PASS
+□ Lighthouse mobile Performance ≥85

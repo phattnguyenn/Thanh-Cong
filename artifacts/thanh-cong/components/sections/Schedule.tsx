@@ -21,16 +21,16 @@ const highlights = [
 
 export default function Schedule() {
   return (
-    <section id="lich-khai-giang" className="section-padding bg-bg-secondary">
+    <section id="lich-khai-giang" className="section-padding-tight bg-bg-primary">
       <div className="container-wide">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Lịch Khai Giảng
           </span>
         </div>
 
-        <RevealText className="mb-8 md:mb-12 max-w-4xl">
+        <RevealText className="mb-8 max-w-4xl">
           <h2
             className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}

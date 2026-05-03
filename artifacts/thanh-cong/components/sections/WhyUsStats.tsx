@@ -36,7 +36,7 @@ export default function WhyUsStats() {
   return (
     <section className="section-padding bg-bg-primary">
       <div className="container-wide">
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Vì Sao Chọn Thành Công
@@ -44,7 +44,7 @@ export default function WhyUsStats() {
         </div>
 
         {/* H2 */}
-        <RevealText className="mb-10 md:mb-16 max-w-3xl">
+        <RevealText className="mb-10 max-w-3xl">
           <h2
             className="font-heading font-semibold text-ink leading-none"
             style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
@@ -54,7 +54,7 @@ export default function WhyUsStats() {
         </RevealText>
 
         {/* Stats row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-12 md:mb-20 border border-bg-tertiary rounded-2xl overflow-hidden bg-bg-secondary">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 border border-bg-tertiary rounded-2xl overflow-hidden bg-bg-secondary">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
@@ -75,6 +75,9 @@ export default function WhyUsStats() {
           ))}
         </div>
 
+        {/* Divider between stats and pillars */}
+        <div className="my-10 md:my-12 h-px bg-bg-tertiary" />
+
         {/* Pillars grid — reveal-on-hover cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {pillars.map((p) => {
@@ -82,10 +85,10 @@ export default function WhyUsStats() {
             return (
               <div
                 key={p.title}
-                className="reveal-card group relative overflow-hidden rounded-3xl border-2 border-bg-tertiary hover:border-accent transition-colors duration-300"
+                className="reveal-card group relative overflow-hidden rounded-2xl border border-bg-tertiary border-t-2 border-t-accent hover:border-accent transition-colors duration-300"
               >
                 {/* Base layer (light) */}
-                <div className="bg-bg-secondary p-6 md:p-8 flex flex-col h-full min-h-[220px] md:min-h-[280px]">
+                <div className="bg-bg-secondary p-6 flex flex-col h-full min-h-[220px] md:min-h-[260px]">
                   <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 md:mb-6">
                     <Icon size={22} className="text-accent" />
                   </div>
@@ -98,7 +101,7 @@ export default function WhyUsStats() {
                 {/* Reveal overlay (accent) — expands from icon position on hover */}
                 <div
                   aria-hidden
-                  className="reveal-overlay absolute inset-0 bg-accent p-6 md:p-8 flex flex-col"
+                  className="reveal-overlay absolute inset-0 bg-accent p-6 flex flex-col"
                 >
                   <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-white/15 ring-1 ring-white/30 flex items-center justify-center mb-5 md:mb-6">
                     <Icon size={22} className="text-white" />

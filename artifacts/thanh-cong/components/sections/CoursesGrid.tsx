@@ -53,17 +53,17 @@ const courses = [
 
 export default function CoursesGrid() {
   return (
-    <section id="khoa-hoc" className="section-padding bg-bg-primary">
+    <section id="khoa-hoc" className="section-padding bg-bg-secondary">
       <div className="container-wide">
         {/* Header */}
-        <div className="mb-10 md:mb-16">
-          <div className="flex items-center gap-2 mb-5 md:mb-6">
+        <div className="mb-10">
+          <div className="flex items-center gap-2 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
               03 Khóa Đào Tạo
             </span>
           </div>
-          <RevealText className="mb-5 md:mb-6">
+          <RevealText className="mb-4">
             <h2
               className="font-heading font-semibold text-ink"
               style={{ fontSize: 'clamp(30px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
@@ -81,7 +81,7 @@ export default function CoursesGrid() {
           {courses.map((course) => (
             <div key={course.slug}>
               <Link href={`/khoa-hoc/${course.slug}`}>
-                <div className="group relative bg-bg-secondary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1.5 cursor-pointer">
+                <div className="group relative bg-bg-primary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1.5 cursor-pointer">
                   {/* Badge */}
                   {course.badge && (
                     <div className="absolute top-4 right-4 z-10">
@@ -92,7 +92,7 @@ export default function CoursesGrid() {
                   )}
 
                   {/* Image */}
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
                       src={course.image}
                       alt={course.title}
@@ -104,7 +104,7 @@ export default function CoursesGrid() {
                   </div>
 
                   {/* Body */}
-                  <div className="p-6 md:p-8">
+                  <div className="p-6">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="font-mono text-[12px] text-ink tracking-[0.08em]">
                         {course.number}

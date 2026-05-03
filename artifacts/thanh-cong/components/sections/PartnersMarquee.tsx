@@ -31,8 +31,8 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export default function PartnersMarquee() {
   return (
-    <section className="py-12 md:py-20 bg-bg-primary border-y border-bg-tertiary overflow-hidden">
-      <div className="container-wide mb-8 md:mb-12">
+    <section className="py-10 md:py-12 bg-bg-tertiary/40 border-y border-bg-tertiary overflow-hidden">
+      <div className="container-wide mb-6 md:mb-8">
         <div className="flex items-center justify-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">

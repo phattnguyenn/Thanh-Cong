@@ -29,7 +29,7 @@ export default function Schedule() {
             className="font-heading font-semibold text-white"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
-            Luôn Có Lớp Học<br />Phù Hợp Với Bạn
+            Luôn Có Lớp Học Phù Hợp Với Thời Gian Của Bạn
           </h2>
         </RevealText>
 

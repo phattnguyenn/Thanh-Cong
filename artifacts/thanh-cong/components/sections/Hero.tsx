@@ -121,7 +121,7 @@ export default function Hero() {
           <div className="flex items-start gap-2 mt-5">
             <MapPin size={13} className="text-white/50 flex-shrink-0 mt-0.5" />
             <span className="text-white/55 text-[12px] leading-snug">
-              1184 Nguyễn Văn Tạo, Hiệp Phước, Nhà Bè, TP.HCM
+              1184 Nguyễn Văn Tạo, Ấp 31 Hiệp Phước, Nhà Bè, TP.HCM
             </span>
           </div>
         </div>

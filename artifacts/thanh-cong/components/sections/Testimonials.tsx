@@ -36,7 +36,7 @@ export default function Testimonials() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
             Học Viên Nói Gì
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function Testimonials() {
                 <div className="relative bg-bg-secondary rounded-2xl p-10 md:p-12 border border-bg-tertiary h-full">
                   {/* Giant quote mark */}
                   <span
-                    className="absolute top-4 right-6 font-heading font-semibold text-accent leading-none pointer-events-none"
+                    className="absolute top-4 right-6 font-heading font-semibold text-white leading-none pointer-events-none"
                     style={{ fontSize: '120px', opacity: 0.08 }}
                     aria-hidden
                   >

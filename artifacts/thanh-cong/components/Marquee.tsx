@@ -17,7 +17,7 @@ export default function Marquee({ items, speed = 'medium', className, itemClassN
         {all.map((item, i) => (
           <span key={i} className={cn('inline-flex items-center flex-shrink-0', itemClassName)}>
             {item}
-            <span className="mx-10 text-accent text-sm" aria-hidden>●</span>
+            <span className="mx-10 text-white text-sm" aria-hidden>●</span>
           </span>
         ))}
       </div>

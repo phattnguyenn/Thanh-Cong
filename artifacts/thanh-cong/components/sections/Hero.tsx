@@ -40,7 +40,7 @@ export default function Hero() {
               className="flex items-center gap-2 mb-8"
             >
               <span className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
-              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
                 Đào Tạo Lái Xe TP.HCM
               </span>
             </motion.div>

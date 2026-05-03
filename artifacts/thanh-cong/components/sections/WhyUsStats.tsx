@@ -38,7 +38,7 @@ export default function WhyUsStats() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
             Vì Sao Chọn Thành Công
           </span>
         </div>
@@ -85,7 +85,7 @@ export default function WhyUsStats() {
                 className="group bg-bg-secondary rounded-2xl p-8 border border-bg-tertiary hover:border-accent transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <Icon size={24} className="text-accent" />
+                  <Icon size={24} className="text-white" />
                 </div>
                 <h3 className="font-heading font-semibold text-white text-lg mb-3 leading-tight">
                   {p.title}

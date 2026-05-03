@@ -15,7 +15,7 @@ export default function Footer() {
               TRUNG TÂM THÀNH CÔNG
             </h2>
             <span
-              className="text-accent font-heading font-semibold leading-none"
+              className="text-white font-heading font-semibold leading-none"
               style={{ fontSize: 'clamp(32px, 5vw, 64px)', marginBottom: '0.05em' }}
             >
               ↗
@@ -86,7 +86,7 @@ export default function Footer() {
             <div className="flex flex-col gap-4">
               <a
                 href="tel:0867741919"
-                className="font-heading font-semibold text-white text-xl hover:text-accent transition-colors"
+                className="font-heading font-semibold text-white text-xl hover:text-white transition-colors"
               >
                 0867 741 919
               </a>
@@ -103,7 +103,7 @@ export default function Footer() {
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-accent transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <Facebook size={15} />
                 </a>
@@ -111,13 +111,13 @@ export default function Footer() {
                   href="https://zalo.me/0867741919"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-accent transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <MessageCircle size={15} />
                 </a>
                 <a
                   href="tel:0867741919"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-accent transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <Phone size={15} />
                 </a>

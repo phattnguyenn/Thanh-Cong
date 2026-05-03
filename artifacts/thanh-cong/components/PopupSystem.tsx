@@ -159,11 +159,11 @@ export default function PopupSystem() {
             {/* Countdown */}
             <div className="flex items-center gap-4 mb-8">
               <CountdownBlock value={countdown.days} label="Ngày" />
-              <span className="text-accent font-heading text-2xl mb-4">:</span>
+              <span className="text-white font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.hours} label="Giờ" />
-              <span className="text-accent font-heading text-2xl mb-4">:</span>
+              <span className="text-white font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.minutes} label="Phút" />
-              <span className="text-accent font-heading text-2xl mb-4">:</span>
+              <span className="text-white font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.seconds} label="Giây" />
             </div>
 
@@ -241,9 +241,9 @@ export default function PopupSystem() {
             <div className="flex items-center gap-4">
               <div className="hidden md:flex items-center gap-3 font-mono text-[13px] text-text-dim">
                 <span>{String(countdown.days).padStart(2,'0')}d</span>
-                <span className="text-accent">:</span>
+                <span className="text-white">:</span>
                 <span>{String(countdown.hours).padStart(2,'0')}h</span>
-                <span className="text-accent">:</span>
+                <span className="text-white">:</span>
                 <span>{String(countdown.minutes).padStart(2,'0')}m</span>
               </div>
               <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>

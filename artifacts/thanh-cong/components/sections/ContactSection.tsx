@@ -56,7 +56,7 @@ export default function ContactSection() {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
                 Đăng Ký Tư Vấn
               </span>
             </div>
@@ -85,18 +85,18 @@ export default function ContactSection() {
 
             <div className="flex flex-col gap-4 pt-8 border-t border-bg-tertiary">
               <div className="flex items-center gap-3">
-                <Phone size={16} className="text-accent flex-shrink-0" />
+                <Phone size={16} className="text-white flex-shrink-0" />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Hotline
                   </p>
-                  <a href="tel:0867741919" className="font-heading font-semibold text-white text-xl hover:text-accent transition-colors">
+                  <a href="tel:0867741919" className="font-heading font-semibold text-white text-xl hover:text-white transition-colors">
                     0867 741 919
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin size={16} className="text-accent flex-shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-white flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Địa Chỉ
@@ -115,7 +115,7 @@ export default function ContactSection() {
               {formState === 'success' ? (
                 <div className="flex flex-col items-center justify-center text-center py-12">
                   <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                    <ArrowUpRight size={28} className="text-accent" />
+                    <ArrowUpRight size={28} className="text-white" />
                   </div>
                   <h3 className="font-heading font-semibold text-white text-2xl mb-3">
                     Đăng Ký Thành Công!

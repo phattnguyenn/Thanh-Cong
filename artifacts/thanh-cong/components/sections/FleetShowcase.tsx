@@ -38,7 +38,7 @@ export default function FleetShowcase() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
             Cơ Sở &amp; Đội Xe
           </span>
         </div>

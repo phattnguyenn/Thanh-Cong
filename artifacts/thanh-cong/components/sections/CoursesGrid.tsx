@@ -60,7 +60,7 @@ export default function CoursesGrid() {
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
               03 Khóa Đào Tạo
             </span>
           </div>
@@ -107,7 +107,7 @@ export default function CoursesGrid() {
                   {/* Body */}
                   <div className="p-8">
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="font-mono text-[12px] text-accent tracking-[0.08em]">
+                      <span className="font-mono text-[12px] text-white tracking-[0.08em]">
                         {course.number}
                       </span>
                       <span className="font-mono text-[12px] text-text-dim tracking-[0.08em] uppercase">
@@ -139,7 +139,7 @@ export default function CoursesGrid() {
                         </span>
                       </div>
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <ArrowUpRight size={18} className="text-accent" />
+                        <ArrowUpRight size={18} className="text-white" />
                       </div>
                     </div>
                   </div>

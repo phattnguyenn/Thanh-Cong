@@ -149,12 +149,12 @@ export default async function CourseDetailPage({ params }: Props) {
 
               <div className="border-t border-bg-tertiary my-6 md:my-8" />
 
-              <div className="grid grid-cols-3 gap-3 sm:gap-6 mb-8 md:mb-10">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-8 md:mb-10">
                 <div>
                   <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Thời Gian
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[20px] sm:text-[28px] md:text-[36px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[24px] sm:text-[28px] md:text-[36px] leading-none">
                     {course.duration}
                   </p>
                 </div>
@@ -162,11 +162,11 @@ export default async function CourseDetailPage({ params }: Props) {
                   <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Thời Lượng
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[20px] sm:text-[28px] md:text-[36px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[24px] sm:text-[28px] md:text-[36px] leading-none">
                     {course.hours}
                   </p>
                 </div>
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Độ Tuổi
                   </p>

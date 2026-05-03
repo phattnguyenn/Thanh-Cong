@@ -74,7 +74,9 @@ export default function PopupSystem() {
     const docHeight = document.body.scrollHeight - window.innerHeight
     const progress = Math.min(100, (scrollY / docHeight) * 100)
     setScrollProgress(progress)
-    setStickyVisible(scrollY > 400)
+    // Mobile: always visible. Desktop: appear after scrolling.
+    const isMobile = window.innerWidth < 768
+    setStickyVisible(isMobile || scrollY > 400)
     setScrollToTopVisible(scrollY > 600)
 
     // Show main popup at 60% scroll
@@ -89,8 +91,13 @@ export default function PopupSystem() {
   }, [])
 
   useEffect(() => {
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
   }, [handleScroll])
 
   // Toggle body padding so floating buttons & content don't sit under sticky bar (mobile only via CSS)

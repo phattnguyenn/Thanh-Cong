@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowRight, Phone, MessageCircle } from 'lucide-react'
+import { ArrowRight, MapPin, ChevronDown } from 'lucide-react'
 import ChevronTicker from '@/components/ChevronTicker'
 import CountUp from '@/components/CountUp'
 import PillButton from '@/components/PillButton'
@@ -54,85 +54,78 @@ export default function Hero() {
       </div>
 
       {/* ━━━ MOBILE LAYOUT ━━━ */}
-      <div className="md:hidden relative z-10 flex-1 flex flex-col pt-20 pb-6 px-5">
-        {/* Eyebrow — slogan */}
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white">
-            Thành Công — Vững Tin Tay Lái
-          </span>
+      <div className="md:hidden relative z-10 flex-1 flex flex-col justify-between pt-16 pb-6 px-5">
+
+        {/* Top block: badge + H1 + subtitle */}
+        <div>
+          {/* Pill badge eyebrow */}
+          <div className="mb-5">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-accent text-white font-mono text-[11px] uppercase tracking-[0.12em]">
+              Đào Tạo Lái Xe
+            </span>
+          </div>
+
+          {/* H1 — white line + accent line */}
+          <h1
+            className="font-heading font-bold text-white mb-4"
+            style={{ fontSize: '38px', lineHeight: 1.1, letterSpacing: '-0.025em' }}
+          >
+            Hành Trình Đến<br />Bằng Lái Xe<br />
+            <span className="text-accent">Bắt Đầu Tại Đây</span>
+          </h1>
+
+          {/* Subtitle paragraph */}
+          <p className="text-white/80 text-[14px] leading-relaxed">
+            Hơn 16 năm kinh nghiệm đào tạo, tỷ lệ đậu sát hạch trên 92%. Chúng tôi không chỉ dạy lái xe — chúng tôi xây dựng những người lái xe an toàn cho TP.HCM.
+          </p>
         </div>
 
-        {/* H1 */}
-        <h1
-          className="font-heading font-bold text-white"
-          style={{
-            fontSize: '40px',
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
-          }}
-        >
-          Hành Trình Đến Bằng Lái{' '}
-          <span className="text-white/70">
-            Khởi Đầu Tại Đây.
-          </span>
-        </h1>
-        <span className="block w-[44px] h-[3px] bg-accent mt-3" aria-hidden />
-
-        {/* Credibility lines (replaces address) */}
-        <p className="mt-4 text-[15px] text-white leading-snug font-medium">
-          Top 3 trung tâm đào tạo &amp; sát hạch lái xe TP.HCM
-        </p>
-        <p className="mt-1 text-[13px] text-white/65 leading-snug">
-          Thành lập 2009 · 1.000+ học viên/năm · Cấp phép Sở GTVT
-        </p>
-
-        {/* spacer pushes CTA stack down */}
-        <div className="flex-1 min-h-[24px]" />
-
-        {/* Glass stats card (iOS) — 16 NĂM / TOP 3 / 1000+ */}
-        <div className="bg-white/[0.08] backdrop-blur-md rounded-2xl border border-white/15 p-3 mb-4">
-          <div className="grid grid-cols-3">
-            {mobileStats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col items-center text-center px-1 ${i > 0 ? 'border-l border-white/15' : ''}`}
-              >
-                <span className="font-heading font-bold text-white leading-none whitespace-nowrap text-[20px]">
-                  {stat.display}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 mt-1.5 text-center">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
+        {/* Middle block: stats left-aligned, large accent numbers */}
+        <div className="py-6">
+          {/* Row 1: two stats side by side */}
+          <div className="flex items-start mb-5">
+            <div className="flex-1">
+              <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>16+</div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Năm Kinh Nghiệm</div>
+            </div>
+            <div className="w-px bg-white/20 self-stretch mx-5" />
+            <div className="flex-1">
+              <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>92%</div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Tỷ Lệ Đậu Sát Hạch</div>
+            </div>
+          </div>
+          {/* Row 2: full-width stat */}
+          <div>
+            <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>1.000+</div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Học Viên Tốt Nghiệp / Năm</div>
           </div>
         </div>
 
-        {/* Primary CTA full-width */}
-        <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
-          Đăng Ký Tư Vấn Miễn Phí
-        </PillButton>
+        {/* Bottom block: CTAs + address */}
+        <div>
+          {/* CTA 1 — filled primary */}
+          <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
+            Đăng Ký Học Ngay
+          </PillButton>
 
-        {/* Two secondary CTAs */}
-        <div className="flex gap-3 mt-3">
+          {/* CTA 2 — outline */}
           <a
-            href="https://zalo.me/0867741919"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-white/25 text-white font-mono text-[12px] uppercase tracking-[0.08em]"
+            href="#lich-khai-giang"
+            className="press mt-3 w-full inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full border border-white/35 text-white font-heading font-semibold text-[15px]"
           >
-            <MessageCircle size={15} />
-            Nhắn Zalo
+            Xem Lịch Khai Giảng
+            <ChevronDown size={16} className="text-white/70" />
           </a>
-          <a
-            href="tel:1900636836"
-            className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-white/25 text-white font-mono text-[12px] uppercase tracking-[0.08em]"
-          >
-            <Phone size={15} />
-            Gọi Ngay
-          </a>
+
+          {/* Address */}
+          <div className="flex items-start gap-2 mt-5">
+            <MapPin size={13} className="text-white/50 flex-shrink-0 mt-0.5" />
+            <span className="text-white/55 text-[12px] leading-snug">
+              1184 Nguyễn Văn Tạo, Hiệp Phước, Nhà Bè, TP.HCM
+            </span>
+          </div>
         </div>
+
       </div>
 
       {/* ━━━ DESKTOP LAYOUT (md+) ━━━ */}

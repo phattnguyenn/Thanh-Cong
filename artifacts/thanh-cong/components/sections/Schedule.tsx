@@ -3,11 +3,15 @@ import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
 
 const schedules = [
-  { date: '10/03', course: 'B Tự Động', status: 'available', statusLabel: 'Còn chỗ' },
-  { date: '15/03', course: 'B Cơ Khí', status: 'available', statusLabel: 'Còn chỗ' },
-  { date: '20/03', course: 'C1', status: 'filling', statusLabel: 'Sắp đầy' },
-  { date: '25/03', course: 'B Tự Động', status: 'available', statusLabel: 'Còn chỗ' },
-  { date: '01/04', course: 'B Cơ Khí', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '12/05', course: 'B Tự Động', status: 'filling', statusLabel: 'Sắp đầy' },
+  { date: '28/05', course: 'B Cơ Khí', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '09/06', course: 'C1', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '14/07', course: 'B Tự Động', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '05/08', course: 'B Cơ Khí', status: 'filling', statusLabel: 'Sắp đầy' },
+  { date: '19/09', course: 'C1', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '11/10', course: 'B Tự Động', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '02/11', course: 'B Cơ Khí', status: 'available', statusLabel: 'Còn chỗ' },
+  { date: '17/12', course: 'C1', status: 'available', statusLabel: 'Còn chỗ' },
 ]
 
 export default function Schedule() {

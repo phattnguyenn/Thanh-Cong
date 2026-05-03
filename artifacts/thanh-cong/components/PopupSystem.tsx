@@ -140,7 +140,7 @@ export default function PopupSystem() {
               <X size={20} />
             </button>
             <h3 className="font-heading font-semibold text-ink text-[28px] mb-6 leading-tight">
-              Lớp Tháng 3 Đang Được Lấp Đầy
+              Lớp Tháng 5 Đang Được Lấp Đầy
             </h3>
 
             {/* Progress bar */}
@@ -204,7 +204,7 @@ export default function PopupSystem() {
             </div>
             <div className="p-8 pt-4">
               <h3 className="font-heading font-semibold text-ink text-2xl mb-6 leading-tight">
-                Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 3
+                Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 5
               </h3>
               <div className="flex flex-col gap-3">
                 <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
@@ -214,7 +214,7 @@ export default function PopupSystem() {
                   onClick={() => setExitOpen(false)}
                   className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
                 >
-                  Để Tháng 4 Tính
+                  Để Tháng 6 Tính
                 </button>
               </div>
             </div>
@@ -232,10 +232,10 @@ export default function PopupSystem() {
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse flex-shrink-0" />
               <p className="font-mono text-[12px] uppercase tracking-widest text-ink hidden sm:block">
-                Còn 3 chỗ tháng 3 — Khai giảng 10/03/2026
+                Còn 3 chỗ tháng 5 — Khai giảng 12/05/2026
               </p>
               <p className="font-mono text-[11px] uppercase tracking-wider text-ink sm:hidden">
-                Còn 3 chỗ — 10/03
+                Còn 3 chỗ — 12/05
               </p>
             </div>
             <div className="flex items-center gap-4">

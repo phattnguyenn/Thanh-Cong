@@ -4,11 +4,11 @@ import RevealText from '@/components/RevealText'
 
 const news = [
   {
-    slug: 'khai-giang-thang-3-2026',
-    date: '01/03/2026',
-    title: 'Khai giảng lớp học lái xe tháng 3/2026',
+    slug: 'khai-giang-thang-5-2026',
+    date: '01/05/2026',
+    title: 'Khai giảng lớp học lái xe tháng 5/2026',
     excerpt:
-      'Trung tâm Thành Công thông báo lịch khai giảng các lớp B tự động, B cơ khí và C1 trong tháng 3...',
+      'Trung tâm Thành Công thông báo lịch khai giảng các lớp B tự động, B cơ khí và C1 trong tháng 5...',
     image: '/images/fleet-red-cars.png',
   },
   {

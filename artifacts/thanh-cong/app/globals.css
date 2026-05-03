@@ -32,6 +32,17 @@
   animation-play-state: paused;
 }
 
+/* Reveal-on-hover card: accent overlay expands from icon position via clip-path circle */
+.reveal-card .reveal-overlay {
+  clip-path: circle(28px at 56px 56px);
+  transition: clip-path 0.8s cubic-bezier(0.87, 0, 0.13, 1);
+  will-change: clip-path;
+}
+.reveal-card:hover .reveal-overlay,
+.reveal-card:focus-within .reveal-overlay {
+  clip-path: circle(160% at 56px 56px);
+}
+
 :root {
   --bg-primary: #FAFAF9;
   --bg-secondary: #F5F5F4;

@@ -75,22 +75,39 @@ export default function WhyUsStats() {
           ))}
         </div>
 
-        {/* Pillars grid */}
+        {/* Pillars grid — reveal-on-hover cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((p) => {
             const Icon = p.icon
             return (
               <div
                 key={p.title}
-                className="group bg-bg-secondary rounded-2xl p-8 border border-bg-tertiary hover:border-accent transition-all duration-300 hover:-translate-y-1"
+                className="reveal-card group relative overflow-hidden rounded-3xl border-2 border-bg-tertiary hover:border-accent transition-colors duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <Icon size={24} className="text-accent" />
+                {/* Base layer (light) */}
+                <div className="bg-bg-secondary p-8 flex flex-col h-full min-h-[280px]">
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
+                    <Icon size={24} className="text-accent" />
+                  </div>
+                  <h3 className="font-heading font-semibold text-ink text-lg mb-3 leading-tight">
+                    {p.title}
+                  </h3>
+                  <p className="text-text-dim text-[14px] leading-relaxed">{p.desc}</p>
                 </div>
-                <h3 className="font-heading font-semibold text-ink text-lg mb-3 leading-tight">
-                  {p.title}
-                </h3>
-                <p className="text-text-dim text-[14px] leading-relaxed">{p.desc}</p>
+
+                {/* Reveal overlay (accent) — expands from icon position on hover */}
+                <div
+                  aria-hidden
+                  className="reveal-overlay absolute inset-0 bg-accent p-8 flex flex-col"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/30 flex items-center justify-center mb-6">
+                    <Icon size={24} className="text-white" />
+                  </div>
+                  <h3 className="font-heading font-semibold text-white text-lg mb-3 leading-tight">
+                    {p.title}
+                  </h3>
+                  <p className="text-white/90 text-[14px] leading-relaxed">{p.desc}</p>
+                </div>
               </div>
             )
           })}

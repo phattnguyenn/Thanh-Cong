@@ -101,13 +101,6 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* Center — outline CTA */}
-          <div className="hidden xl:block">
-            <PillButton variant="outline" icon={ArrowRight} href="#khoa-hoc">
-              Khám Phá Khóa Học
-            </PillButton>
-          </div>
-
           {/* Right — stats */}
           <div className="flex items-stretch">
             {[

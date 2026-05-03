@@ -151,6 +151,18 @@ body {
   }
 }
 
+/* Sticky banner entrance — slide up + fade */
+@keyframes bannerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Disable hover-translate effects on touch devices to avoid sticky hover */
 @media (hover: none) {
   .group:hover .group-hover\:scale-105,

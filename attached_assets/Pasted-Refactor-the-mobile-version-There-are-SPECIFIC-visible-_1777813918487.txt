@@ -1,0 +1,204 @@
+Refactor the mobile version. There are SPECIFIC visible bugs in the current build that must be fixed FIRST, then content gaps filled with real data from the official website https://trungtamthanhcong.vn/. Do NOT touch desktop. Do NOT change colors/fonts.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐛 CRITICAL BUG FIXES (do these first)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BUG 1 — Duplicate CTA buttons in Hero
+  Current: "Đăng Ký Tư Vấn Miễn Phí + Nhắn Zalo + Gọi Ngay" 
+  appears TWICE in a row (once inside hero, once below).
+  Fix: The 2nd row (red "Nhắn Zalo" + "Gọi Ngay") is being rendered TWICE.
+  Locate Hero.tsx — there must be a duplicate button block. Delete the second instance.
+  Final hero CTA structure (only ONE block):
+    [Primary full-width: "Đăng Ký Tư Vấn Miễn Phí" with arrow icon]
+    [12px gap]
+    [Two outline buttons in flex row: "Nhắn Zalo" + "Gọi Ngay"]
+  
+BUG 2 — Course card scroll cuts off the 2nd card mid-image
+  Current: 2nd card (Hạng B Cơ Khí) gets cut at half during scroll.
+  Fix in CoursesGrid.tsx:
+    - Card width: change to flex: 0 0 calc(100vw - 80px) (= 1 card visible + 40px peek)
+    - Add scroll-padding-inline: 20px on the .h-scroll container
+    - First card: scroll-margin-inline-start: 20px
+    - This makes Card 1 align flush left, Card 2 peeks ~15% on right.
+
+BUG 3 — Timeline number "01" overlaps title text "Thủ Tục Đăng Ký"
+  Current: Big red "01" sits behind the H3 making it unreadable.
+  Fix in ProcessTimeline.tsx mobile card:
+    Change layout from absolute-positioned overlay to vertical stack:
+    <div className="flex-shrink-0 w-[280px] bg-[#363130] rounded-2xl p-5 border border-[#46403F]">
+      <div className="flex items-baseline gap-3 mb-4">
+        <span className="font-mono text-[40px] font-bold text-[#C8102E] leading-none">01</span>
+        <span className="font-mono text-[10px] text-[#9E9694] uppercase tracking-wider">BƯỚC 1/8</span>
+      </div>
+      <h3 className="text-white font-semibold text-[17px] mb-2 leading-tight">Thủ Tục Đăng Ký</h3>
+      <p className="text-[#9E9694] text-[13px] leading-relaxed">Điền form đăng ký...</p>
+    </div>
+  No more absolute positioning. Number sits ABOVE title in normal flow.
+
+BUG 4 — "Sân Tập Hiện Đại" section has 4 EMPTY GRAY CARDS with text only
+  Current: Cards "Đội Xe Sedan / Bãi Thi Sa Hình / Sân Tập Quy Mô / Đội Xe Tải Hạng C1" 
+  are gradient placeholders with no real images.
+  Fix: Add REAL background images to each card.
+    Card 1 "Đội Xe Sedan": bg-image = "/images/fleet-red-cars.png"
+    Card 2 "Bãi Thi Sa Hình": bg-image = "/images/bg-decor-1.png"  
+    Card 3 "Sân Tập Quy Mô": bg-image = "/images/bg-decor-2.png"
+    Card 4 "Đội Xe Tải Hạng C1": bg-image = "/images/course-c1-truck.png"
+  Each card: aspect-[4/3], position relative, image absolute inset-0 object-cover with 
+  gradient overlay linear-gradient(180deg, transparent 40%, rgba(28,24,23,0.95) 100%)
+  Text content stays at bottom-left over the gradient.
+  Convert to HORIZONTAL SCROLL (.h-scroll) — currently stacked vertically.
+
+BUG 5 — Form "GỌI HOẶC NHẮN ZALO" box has wrong hotline
+  Current shown: "0867 741 919"
+  Replace EVERYWHERE on site with REAL hotline: "1900 636 836"
+  Also update mailto: contact email to "dangkyhoc@trungtamthanhcong.vn"
+  Files to update: Hero.tsx, ContactSection.tsx, Footer.tsx, PopupSystem.tsx,
+  Schedule.tsx CTA, layout.tsx JSON-LD telephone field.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 CONTENT FILL — Real data from trungtamthanhcong.vn
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+UPDATE 1 — Hero subtitle line (mobile)
+  Current: "1184 Nguyễn Văn Tạo, Ấp 3, Hiệp Phước, TP. HCM"
+  Replace with the real slogan + address combined:
+  
+  Above H1, add an eyebrow with brand slogan:
+    "● THÀNH CÔNG — VỮNG TIN TAY LÁI"  (uppercase mono, 11px)
+  
+  Below H1, replace address with a 2-line block:
+    Line 1 (text-base white): "Top 3 trung tâm đào tạo & sát hạch lái xe TP.HCM"
+    Line 2 (text-sm text-muted): "Thành lập 2009 · 1.000+ học viên/năm · Cấp phép Sở GTVT"
+  
+  This adds credibility instead of just dumping address (address belongs in footer/contact).
+
+UPDATE 2 — Trust ticker content
+  Current marquee items are generic. Replace with real proof points:
+  "16 năm hoạt động · Top 3 TP.HCM · Sân sát hạch tại chỗ · 10+ cabin mô phỏng đời mới · 
+  Sân tập chuẩn mẫu sân sát hạch · Cấp phép Sở GTVT TP.HCM · Thành công - Vững tin tay lái"
+  Use bullet "·" separator (smaller than current "•").
+
+UPDATE 3 — Why Us pillars (4 cards) replace generic copy with site's actual differentiators
+  Card 1 "Sân Tập Chuẩn Mẫu Sân Sát Hạch" (icon Target):
+    "Sân tập được thiết kế chuẩn mẫu theo sân sát hạch — học viên làm quen môi trường thi thực tế ngay từ buổi đầu."
+  
+  Card 2 "Sân Sát Hạch Tại Chỗ" (icon MapPinned):
+    "Có sân sát hạch ngay tại trung tâm — học viên được dợt xe cảm ứng trước khi thi chính thức."
+  
+  Card 3 "10+ Cabin Mô Phỏng Đời Mới" (icon Monitor):
+    "Hệ thống cabin mô phỏng hiện đại theo chuẩn Bộ GTVT — luyện thao tác cơ bản trong môi trường an toàn."
+  
+  Card 4 "Hỗ Trợ Trọn Vẹn" (icon HeartHandshake):
+    "Hỗ trợ xuyên suốt từ đăng ký đến nhận bằng — lịch học linh hoạt theo nhu cầu cá nhân."
+  
+  These are pulled directly from the official site's "7+ lý do" section.
+
+UPDATE 4 — Stats numbers (mobile glass card)
+  Current: 15+ / 92% / 10k+
+  Update to match official figures:
+    16 NĂM         (founded 2009 → 2025 = 16 years)
+    TOP 3 TPHCM    (their own claim)
+    1000+/NĂM      (annual students)
+  Note: Replace "10k+ học viên" with "1000+/năm" — more accurate per their site.
+
+UPDATE 5 — Footer brand block
+  Add slogan under the giant brand text:
+    "Thành Công — Vững Tin Tay Lái"
+  As italic mono, 14px, color #C8102E
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨 APPLE-STYLE POLISH (mobile only)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+POLISH 1 — Header glassmorphism (current is too opaque)
+  bg-[#1C1817]/70 backdrop-blur-2xl saturate-150
+  border-b border-white/[0.06]
+  Height 52px (was 56)
+
+POLISH 2 — Section dividers between bands
+  Currently sections feel stacked without rhythm. Add a "ChevronDivider" component:
+  <div className="flex items-center justify-center gap-2 py-8 opacity-20">
+    <div className="h-px w-12 bg-white/30" />
+    <ChevronRight className="w-3 h-3 text-[#C8102E]" />
+    <div className="h-px w-12 bg-white/30" />
+  </div>
+  Place between: Hero ↔ Trust Ticker, Courses ↔ Process, WhyUs ↔ Sân Tập, Schedule ↔ Testimonials.
+
+POLISH 3 — Card press feedback (iOS native feel)
+  Every interactive card and button:
+    transition-all duration-200 ease-out
+    active:scale-[0.96] active:opacity-90
+  Wrap with @media (hover: none) — only applies on touch devices.
+
+POLISH 4 — Snap dots indicator (under every horizontal scroll)
+  Add a reusable component:
+  <ScrollDots count={3} activeIndex={0} />
+  Renders: small dots, active dot stretches to a pill (w-6 h-2 bg-[#C8102E] rounded-full),
+  inactive dots (w-2 h-2 bg-white/20).
+  Updates via IntersectionObserver on scroll children.
+  Place under: Courses, Process Timeline, Why-Us pillars, Sân Tập, Testimonials, News.
+
+POLISH 5 — Schedule list compact
+  Current schedule list rows are tall. Tighten:
+    py-3 (was py-4)
+    Date + course name on one line, status as small inline badge
+    Đăng Ký button: smaller pill, h-9 px-4 text-xs
+  Add a thin red line on the left of "Sắp đầy" rows: border-l-2 border-[#F0A500]
+
+POLISH 6 — Form section "GỌI HOẶC NHẮN ZALO" — remove redundancy
+  This card duplicates the sticky bottom CTA. On mobile only, simplify to:
+    Title: "Liên Hệ Tư Vấn"
+    Phone: 1900 636 836 (huge, tappable tel: link, 32px Urbanist)
+    Subtext: "Phản hồi trong 15 phút · 8h–20h hàng ngày"
+    Single button: "Chat Zalo Ngay" full-width primary
+  Remove the 3-icon row "Khai Giảng Liên Tục / Lịch Học Linh Hoạt / Tư Vấn Miễn Phí" — 
+  these are already implied elsewhere. Reduce visual repetition.
+
+POLISH 7 — Sticky bottom CTA (always visible on mobile)
+  Refine:
+    Position: fixed bottom-0 inset-x-0 z-40
+    Padding: 10px 16px calc(10px + var(--safe-bottom))
+    bg-[#1C1817]/85 backdrop-blur-2xl saturate-150
+    border-t border-white/[0.08]
+    Layout: 
+      [Phone icon button 44×44 outline circle] 
+      [Zalo icon button 44×44 outline circle] 
+      [Primary pill flex-1 "Đăng Ký Ngay" with arrow]
+  Icons use lucide Phone + MessageCircle.
+  This replaces the 4-stack floating side buttons on mobile (lg:hidden them).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 SECTION ORDER (mobile — optimize for thumb scroll)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Verify this exact order top-to-bottom on mobile:
+  1. Header (sticky)
+  2. Hero (1 viewport, single CTA stack — bug 1 fixed)
+  3. Trust ticker (red stripe, real proof points)
+  4. Courses Grid (horizontal scroll, peek fixed)
+  5. Process Timeline (horizontal scroll, number layout fixed)
+  6. Why Us (stats glass card + 4 pillar h-scroll, real content)
+  7. Sân Tập section (h-scroll with REAL images, not gray boxes)
+  8. Schedule (compact list)
+  9. Liên Hệ box (simplified, real hotline)
+  10. Testimonials (h-scroll)
+  11. News (h-scroll)
+  12. Partners marquee
+  13. Footer (accordion)
+  14. Sticky bottom CTA bar (overlays everything)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ FINAL VERIFICATION (run mentally before finishing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+□ No duplicate buttons anywhere (Bug 1)
+□ Course cards peek correctly on scroll (Bug 2)
+□ Timeline number doesn't overlap title (Bug 3)
+□ Sân Tập cards have real images, not gray (Bug 4)
+□ Hotline 1900 636 836 everywhere, no 0867... left (Bug 5)
+□ Hero shows: slogan eyebrow → H1 → "Top 3 TPHCM" line → stats glass card → 1 CTA stack
+□ Stats show: 16 NĂM / TOP 3 TPHCM / 1000+/NĂM (not 10k+)
+□ Why-us pillars use the 4 real differentiators from official site
+□ Snap dots appear under every horizontal scroll
+□ Sticky bottom CTA: Phone circle + Zalo circle + Đăng Ký pill
+□ npm run build PASS, no TypeScript errors
+□ Test 375×667 (iPhone SE) and 390×844 (iPhone 12 Pro)

@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
-import { X, Phone, MessageCircle, ArrowUp, ArrowRight } from 'lucide-react'
+import { X, Phone, MessageCircle, ArrowUp, ArrowRight, Rocket } from 'lucide-react'
 import PillButton from './PillButton'
 
 function useCountdown() {
@@ -62,6 +62,7 @@ export default function PopupSystem() {
   const [mainOpen, setMainOpen] = useState(false)
   const [exitOpen, setExitOpen] = useState(false)
   const [stickyVisible, setStickyVisible] = useState(false)
+  const [stickyDismissed, setStickyDismissed] = useState(false)
   const [scrollToTopVisible, setScrollToTopVisible] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const mainShown = useRef(false)
@@ -69,14 +70,21 @@ export default function PopupSystem() {
 
   const countdown = useCountdown()
 
+  // Restore dismiss state once on mount
+  useEffect(() => {
+    if (sessionStorage.getItem('sticky-cta-dismissed') === '1') {
+      setStickyDismissed(true)
+    }
+  }, [])
+
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY
     const docHeight = document.body.scrollHeight - window.innerHeight
     const progress = Math.min(100, (scrollY / docHeight) * 100)
     setScrollProgress(progress)
-    // Mobile: always visible. Desktop: appear after scrolling.
-    const isMobile = window.innerWidth < 768
-    setStickyVisible(isMobile || scrollY > 400)
+    // Hero spans ~full viewport — show sticky banner once user scrolls past it
+    const heroPassed = scrollY > window.innerHeight - 80
+    setStickyVisible(heroPassed)
     setScrollToTopVisible(scrollY > 600)
 
     // Show main popup at 60% scroll
@@ -102,13 +110,18 @@ export default function PopupSystem() {
 
   // Toggle body padding so floating buttons & content don't sit under sticky bar (mobile only via CSS)
   useEffect(() => {
-    if (stickyVisible) {
+    if (stickyVisible && !stickyDismissed) {
       document.body.classList.add('has-sticky-cta')
     } else {
       document.body.classList.remove('has-sticky-cta')
     }
     return () => document.body.classList.remove('has-sticky-cta')
-  }, [stickyVisible])
+  }, [stickyVisible, stickyDismissed])
+
+  const dismissSticky = useCallback(() => {
+    setStickyDismissed(true)
+    sessionStorage.setItem('sticky-cta-dismissed', '1')
+  }, [])
 
   // Show main popup after 25s if not shown
   useEffect(() => {
@@ -266,51 +279,72 @@ export default function PopupSystem() {
         </div>
       )}
 
-      {/* Sticky Bottom Bar */}
-      {stickyVisible && (
+      {/* Sticky Banner — Apple/shadcn style floating card. Appears AFTER Hero. */}
+      {stickyVisible && !stickyDismissed && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)] safe-pb"
-          style={{ paddingTop: '10px', paddingLeft: 'clamp(12px, 5vw, 80px)', paddingRight: 'clamp(12px, 5vw, 80px)' }}
+          className="fixed bottom-0 left-0 right-0 z-[100] pointer-events-none px-3 md:px-6"
+          style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
         >
-          {/* Mobile layout: dual-CTA Zalo + Gọi */}
-          <div className="flex md:hidden items-center gap-2">
-            <a
-              href="https://zalo.me/0867741919"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-accent text-white rounded-full h-11 font-mono text-[12px] uppercase tracking-widest active:bg-accent-hover transition-colors"
-            >
-              <MessageCircle size={15} />
-              Nhắn Zalo
-            </a>
-            <a
-              href="tel:0867741919"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-ink text-white rounded-full h-11 font-mono text-[12px] uppercase tracking-widest active:opacity-90 transition-opacity"
-            >
-              <Phone size={15} />
-              Gọi Ngay
-            </a>
-          </div>
+          <div
+            className="pointer-events-auto relative mx-auto max-w-[760px] overflow-hidden rounded-2xl border border-accent/30 bg-bg-primary/90 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.12)] animate-[bannerSlideUp_0.35s_cubic-bezier(0.16,1,0.3,1)_both]"
+            role="status"
+          >
+            {/* Shimmer accent stripe */}
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-accent via-accent to-accent/60" />
+            <span aria-hidden className="pointer-events-none absolute inset-0 -z-0 -skew-x-12 bg-gradient-to-r from-transparent via-accent/[0.06] to-transparent" />
 
-          {/* Desktop / tablet layout */}
-          <div className="hidden md:flex items-center justify-between gap-4 pb-3">
-            <div className="flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse flex-shrink-0" />
-              <p className="font-mono text-[12px] uppercase tracking-widest text-ink">
-                Liên hệ ngay để được xếp lịch học sớm nhất
-              </p>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-3 font-mono text-[13px] text-text-dim">
-                <span>{String(countdown.days).padStart(2,'0')}d</span>
-                <span className="text-ink">:</span>
-                <span>{String(countdown.hours).padStart(2,'0')}h</span>
-                <span className="text-ink">:</span>
-                <span>{String(countdown.minutes).padStart(2,'0')}m</span>
+            <div className="relative flex items-center gap-2.5 md:gap-3 pl-3 pr-2 py-2.5 md:px-5 md:py-3.5">
+              {/* Icon */}
+              <div className="flex-shrink-0 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-accent/10 ring-1 ring-accent/20">
+                <Rocket size={16} className="text-accent md:hidden" />
+                <Rocket size={18} className="text-accent hidden md:block" />
               </div>
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" mini>
-                Đăng Ký
-              </PillButton>
+
+              {/* Text */}
+              <div className="min-w-0 flex-1">
+                <p className="font-heading font-semibold text-ink text-[13px] md:text-[15px] leading-tight">
+                  Đăng ký lớp gần nhất
+                </p>
+                <p className="hidden sm:block text-text-dim text-[12px] md:text-[13px] mt-0.5 truncate">
+                  Tư vấn miễn phí · Phản hồi trong 15 phút
+                </p>
+                {/* Mobile: countdown chip */}
+                <p className="sm:hidden font-mono text-[10px] uppercase tracking-[0.08em] text-text-dim mt-0.5 tabular-nums">
+                  Còn {String(countdown.days).padStart(2,'0')}d {String(countdown.hours).padStart(2,'0')}h
+                </p>
+              </div>
+
+              {/* Actions */}
+              <div className="flex flex-shrink-0 items-center gap-1 md:gap-2">
+                {/* Desktop: countdown */}
+                <div className="hidden md:flex items-center gap-2 font-mono text-[12px] text-text-dim tabular-nums mr-1">
+                  <span>{String(countdown.days).padStart(2,'0')}d</span>
+                  <span className="text-text-dim/40">:</span>
+                  <span>{String(countdown.hours).padStart(2,'0')}h</span>
+                  <span className="text-text-dim/40">:</span>
+                  <span>{String(countdown.minutes).padStart(2,'0')}m</span>
+                </div>
+                {/* Primary action */}
+                <a
+                  href="https://zalo.me/0867741919"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press inline-flex items-center gap-1 md:gap-1.5 rounded-full bg-accent text-white px-3 md:px-5 h-9 md:h-10 font-mono text-[11px] md:text-[12px] uppercase tracking-[0.08em] hover:bg-accent-hover transition-colors"
+                >
+                  <MessageCircle size={13} className="md:hidden" />
+                  <MessageCircle size={14} className="hidden md:block" />
+                  Zalo
+                  <ArrowRight size={12} className="hidden sm:block" />
+                </a>
+                {/* Close */}
+                <button
+                  onClick={dismissSticky}
+                  aria-label="Đóng banner"
+                  className="press inline-flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full text-text-dim hover:text-ink hover:bg-bg-tertiary transition-colors"
+                >
+                  <X size={15} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

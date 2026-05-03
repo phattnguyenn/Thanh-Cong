@@ -141,7 +141,7 @@ export default function PopupSystem() {
               <X size={20} />
             </button>
             <h3 className="font-heading font-semibold text-ink text-[28px] mb-6 leading-tight">
-              Lớp Tháng 5 Đang Được Lấp Đầy
+              Đăng Ký Sớm — Giữ Chỗ Lớp Gần Nhất
             </h3>
 
             {/* Progress bar */}
@@ -212,7 +212,7 @@ export default function PopupSystem() {
               <div className="absolute top-5 left-6 inline-flex items-center gap-2 bg-accent text-white px-3 py-1.5 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span className="font-mono text-[11px] uppercase tracking-widest">
-                  Còn 3 chỗ tháng 5
+                  Số Chỗ Có Hạn
                 </span>
               </div>
             </div>
@@ -220,10 +220,10 @@ export default function PopupSystem() {
             {/* Body */}
             <div className="px-8 pt-6 pb-8">
               <h3 className="font-heading font-semibold text-ink text-[26px] mb-3 leading-tight">
-                Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 5
+                Khoan Đã — Liên Hệ Ngay Để Giữ Chỗ
               </h3>
               <p className="text-text-dim text-[14px] leading-relaxed mb-6">
-                Khai giảng 12/05/2026 — đăng ký ngay để nhận ưu đãi học phí trả góp 0% lãi suất.
+                Đăng ký hôm nay để được xếp lịch học sớm nhất và nhận ưu đãi học phí trả góp 0% lãi suất.
               </p>
               <div className="flex flex-col gap-2">
                 <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
@@ -233,7 +233,7 @@ export default function PopupSystem() {
                   onClick={() => setExitOpen(false)}
                   className="font-mono text-[11px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
                 >
-                  Để Tháng 6 Tính
+                  Để Sau Tính
                 </button>
               </div>
             </div>
@@ -251,10 +251,10 @@ export default function PopupSystem() {
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse flex-shrink-0" />
               <p className="font-mono text-[12px] uppercase tracking-widest text-ink hidden sm:block">
-                Còn 3 chỗ tháng 5 — Khai giảng 12/05/2026
+                Liên hệ ngay để được xếp lịch học sớm nhất
               </p>
               <p className="font-mono text-[11px] uppercase tracking-wider text-ink sm:hidden">
-                Còn 3 chỗ — 12/05
+                Đăng ký giữ chỗ ngay
               </p>
             </div>
             <div className="flex items-center gap-4">

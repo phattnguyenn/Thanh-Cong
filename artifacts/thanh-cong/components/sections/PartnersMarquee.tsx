@@ -24,11 +24,11 @@ export default function PartnersMarquee() {
 
       {/* Marquee */}
       <div className="overflow-hidden">
-        <div className="flex items-center gap-20 whitespace-nowrap animate-ticker-fast">
+        <div className="flex items-center whitespace-nowrap animate-ticker-fast w-max">
           {all.map((p, i) => (
             <div
               key={i}
-              className="group flex-shrink-0 opacity-100 transition-opacity duration-300"
+              className="flex-shrink-0 px-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

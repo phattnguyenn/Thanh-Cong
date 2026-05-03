@@ -3,18 +3,26 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { X, Phone, MessageCircle, ArrowUp, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
 
-function useCountdown(targetMs: number) {
-  const [secondsLeft, setSecondsLeft] = useState(0)
+function useCountdown() {
+  const [secondsLeft, setSecondsLeft] = useState(14 * 86400)
 
   useEffect(() => {
+    let target: number
+    const stored = sessionStorage.getItem('countdown-target')
+    if (stored) {
+      target = Number(stored)
+    } else {
+      target = Date.now() + 14 * 86400 * 1000
+      sessionStorage.setItem('countdown-target', String(target))
+    }
     const update = () => {
-      const s = Math.max(0, Math.floor((targetMs - Date.now()) / 1000))
+      const s = Math.max(0, Math.floor((target - Date.now()) / 1000))
       setSecondsLeft((prev) => (prev === s ? prev : s))
     }
     update()
     const id = setInterval(update, 1000)
     return () => clearInterval(id)
-  }, [targetMs])
+  }, [])
 
   return {
     days: Math.floor(secondsLeft / 86400),
@@ -23,8 +31,6 @@ function useCountdown(targetMs: number) {
     seconds: secondsLeft % 60,
   }
 }
-
-const TARGET_MS = new Date('2026-03-10T00:00:00+07:00').getTime()
 
 function CountdownBlock({ value, label }: { value: number; label: string }) {
   return (
@@ -60,7 +66,7 @@ export default function PopupSystem() {
   const mainShown = useRef(false)
   const exitShown = useRef(false)
 
-  const countdown = useCountdown(TARGET_MS)
+  const countdown = useCountdown()
 
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY

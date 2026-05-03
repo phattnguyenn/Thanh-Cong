@@ -1,9 +1,6 @@
-'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import RevealText from '@/components/RevealText'
-import { fadeUpStagger, fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const news = [
   {
@@ -60,15 +57,9 @@ export default function NewsPreview() {
           </h2>
         </RevealText>
 
-        <motion.div
-          variants={fadeUpStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {news.map((item) => (
-            <motion.div key={item.slug} variants={fadeUpVariants}>
+            <div key={item.slug}>
               <Link href={`/tin-tuc/${item.slug}`}>
                 <div className="group bg-bg-primary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1 cursor-pointer">
                   {/* Image */}
@@ -99,9 +90,9 @@ export default function NewsPreview() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

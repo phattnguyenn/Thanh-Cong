@@ -1,11 +1,8 @@
 'use client'
 import { useCallback } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
-import PillButton from '@/components/PillButton'
-import { fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const testimonials = [
   {
@@ -86,13 +83,7 @@ export default function Testimonials() {
         </div>
 
         {/* Nav buttons */}
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="flex items-center gap-3 mt-10"
-        >
+        <div className="flex items-center gap-3 mt-10">
           <button
             onClick={scrollPrev}
             className="group inline-flex items-center gap-1 cursor-pointer"
@@ -111,7 +102,7 @@ export default function Testimonials() {
               <ArrowRight size={17} />
             </span>
           </button>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

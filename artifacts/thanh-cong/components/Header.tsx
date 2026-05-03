@@ -1,7 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
+import { Menu, X, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
 
 const navLinks = [
@@ -29,16 +30,16 @@ export default function Header() {
         scrolled ? 'backdrop-blur-xl bg-bg-primary/70' : ''
       }`}
     >
-      <div className="container-wide flex items-center justify-between h-16">
-        {/* Wordmark */}
-        <Link href="/" className="inline-flex items-baseline gap-0.5 group">
-          <span className="font-heading font-bold text-white text-[22px] tracking-tight leading-none">
-            Thành Công
-          </span>
-          <ArrowUpRight
-            size={14}
-            className="text-accent -mb-0.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={2.5}
+      <div className="container-wide flex items-center justify-between h-20">
+        {/* Logo */}
+        <Link href="/" className="inline-flex items-center group">
+          <Image
+            src="/images/logo-thanh-cong-real.png"
+            alt="Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công"
+            width={220}
+            height={60}
+            priority
+            className="h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 

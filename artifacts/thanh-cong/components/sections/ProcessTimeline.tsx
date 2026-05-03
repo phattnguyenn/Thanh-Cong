@@ -1,9 +1,6 @@
-'use client'
-import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
-import { fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const steps = [
   {
@@ -70,15 +67,9 @@ export default function ProcessTimeline() {
                 Hành Trình<br />8 Bước Đến<br />Bằng Lái
               </h2>
             </RevealText>
-            <motion.p
-              variants={fadeUpVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="text-text-muted text-[16px] leading-relaxed mb-8 max-w-md"
-            >
+            <p className="text-text-muted text-[16px] leading-relaxed mb-8 max-w-md">
               Quy trình được thiết kế rõ ràng, minh bạch từng bước giúp học viên an tâm học tập và đạt kết quả tốt nhất.
-            </motion.p>
+            </p>
             <PillButton variant="outline" icon={ArrowRight} href="#lien-he">
               Đăng Ký Ngay
             </PillButton>
@@ -90,14 +81,9 @@ export default function ProcessTimeline() {
             <div className="absolute left-[27px] top-0 bottom-0 w-px bg-bg-tertiary" />
 
             <div className="flex flex-col gap-0">
-              {steps.map((step, i) => (
-                <motion.div
+              {steps.map((step) => (
+                <div
                   key={step.n}
-                  variants={fadeUpVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={defaultViewport}
-                  transition={{ delay: i * 0.05 }}
                   className="group relative flex gap-6 pb-10 last:pb-0"
                 >
                   {/* Circle */}
@@ -116,7 +102,7 @@ export default function ProcessTimeline() {
                     </h3>
                     <p className="text-text-dim text-[15px] leading-relaxed">{step.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

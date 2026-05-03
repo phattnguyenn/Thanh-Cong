@@ -1,8 +1,3 @@
-'use client'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { fadeUpVariants, defaultViewport } from '@/lib/motion'
-
 const partners = [
   { src: '/images/partner-day-nghe-nha-be.png', alt: 'Trung Tâm Dạy Nghề Nhà Bè' },
   { src: '/images/partner-thanh-danh.png', alt: 'Thành Danh' },
@@ -19,18 +14,12 @@ export default function PartnersMarquee() {
   return (
     <section className="py-20 bg-bg-primary border-y border-bg-tertiary overflow-hidden">
       <div className="container-wide mb-12">
-        <motion.div
-          variants={fadeUpVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="flex items-center justify-center gap-2"
-        >
+        <div className="flex items-center justify-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
             Đối Tác Tin Cậy
           </span>
-        </motion.div>
+        </div>
       </div>
 
       {/* Marquee */}

@@ -3,6 +3,7 @@ import TrustTicker from '@/components/sections/TrustTicker'
 import CoursesGrid from '@/components/sections/CoursesGrid'
 import ProcessTimeline from '@/components/sections/ProcessTimeline'
 import WhyUsStats from '@/components/sections/WhyUsStats'
+import FleetShowcase from '@/components/sections/FleetShowcase'
 import Schedule from '@/components/sections/Schedule'
 import Testimonials from '@/components/sections/Testimonials'
 import NewsPreview from '@/components/sections/NewsPreview'
@@ -17,6 +18,7 @@ export default function Home() {
       <CoursesGrid />
       <ProcessTimeline />
       <WhyUsStats />
+      <FleetShowcase />
       <Schedule />
       <Testimonials />
       <NewsPreview />

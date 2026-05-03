@@ -3,8 +3,6 @@ import { useState } from 'react'
 import { ArrowUpRight, Phone, MapPin } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
-import { motion } from 'framer-motion'
-import { fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -72,13 +70,7 @@ export default function ContactSection() {
               </h2>
             </RevealText>
 
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="flex flex-col gap-4 mb-10"
-            >
+            <div className="flex flex-col gap-4 mb-10">
               {[
                 'Tư vấn hoàn toàn miễn phí, không ràng buộc',
                 'Hỗ trợ học phí trả góp linh hoạt',
@@ -89,15 +81,9 @@ export default function ContactSection() {
                   <span className="text-text-muted text-[16px] leading-relaxed">{item}</span>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="flex flex-col gap-4 pt-8 border-t border-bg-tertiary"
-            >
+            <div className="flex flex-col gap-4 pt-8 border-t border-bg-tertiary">
               <div className="flex items-center gap-3">
                 <Phone size={16} className="text-accent flex-shrink-0" />
                 <div>
@@ -120,16 +106,11 @@ export default function ContactSection() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right - Form */}
-          <motion.div
-            variants={fadeUpVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-          >
+          <div>
             <div className="bg-bg-primary rounded-2xl p-10 md:p-12 border border-bg-tertiary">
               {formState === 'success' ? (
                 <div className="flex flex-col items-center justify-center text-center py-12">
@@ -230,7 +211,7 @@ export default function ContactSection() {
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

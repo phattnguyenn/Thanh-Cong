@@ -1,11 +1,8 @@
-'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Clock, Check } from 'lucide-react'
+import { ArrowUpRight, Clock } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
-import { fadeUpStagger, fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const courses = [
   {
@@ -75,27 +72,15 @@ export default function CoursesGrid() {
               Chọn Hạng Bằng Lái<br />Phù Hợp Với Bạn
             </h2>
           </RevealText>
-          <motion.p
-            variants={fadeUpVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            className="text-text-muted text-[17px] leading-relaxed max-w-xl"
-          >
+          <p className="text-text-muted text-[17px] leading-relaxed max-w-xl">
             Từ xe số tự động đến xe tải hạng nặng — chúng tôi có đầy đủ chương trình đào tạo
-          </motion.p>
+          </p>
         </div>
 
         {/* Grid */}
-        <motion.div
-          variants={fadeUpStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {courses.map((course) => (
-            <motion.div key={course.slug} variants={fadeUpVariants}>
+            <div key={course.slug}>
               <Link href={`/khoa-hoc/${course.slug}`}>
                 <div className="group relative bg-bg-secondary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1.5 cursor-pointer">
                   {/* Badge */}
@@ -160,9 +145,9 @@ export default function CoursesGrid() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

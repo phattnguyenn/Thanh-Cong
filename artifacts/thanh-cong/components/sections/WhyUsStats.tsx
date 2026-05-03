@@ -1,9 +1,6 @@
-'use client'
-import { motion } from 'framer-motion'
 import { Building2, GraduationCap, Trophy, MapPin } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import CountUp from '@/components/CountUp'
-import { fadeUpStagger, fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const stats = [
   { value: 10000, suffix: '+', label: 'Học Viên Tốt Nghiệp' },
@@ -56,18 +53,11 @@ export default function WhyUsStats() {
           </h2>
         </RevealText>
 
-        {/* Stats row */}
-        <motion.div
-          variants={fadeUpStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-20 border border-bg-tertiary rounded-2xl overflow-hidden"
-        >
+        {/* Stats row — no motion wrapper to guarantee visibility */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-20 border border-bg-tertiary rounded-2xl overflow-hidden">
           {stats.map((stat, i) => (
-            <motion.div
+            <div
               key={stat.label}
-              variants={fadeUpVariants}
               className={`flex flex-col items-center py-10 px-6 ${
                 i > 0 ? 'border-l border-bg-tertiary' : ''
               } ${i >= 2 ? 'border-t lg:border-t-0 border-bg-tertiary' : ''}`}
@@ -81,24 +71,17 @@ export default function WhyUsStats() {
               <span className="font-mono text-[11px] uppercase tracking-widest text-text-dim text-center">
                 {stat.label}
               </span>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Pillars grid */}
-        <motion.div
-          variants={fadeUpStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((p) => {
             const Icon = p.icon
             return (
-              <motion.div
+              <div
                 key={p.title}
-                variants={fadeUpVariants}
                 className="group bg-bg-secondary rounded-2xl p-8 border border-bg-tertiary hover:border-accent transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
@@ -108,10 +91,10 @@ export default function WhyUsStats() {
                   {p.title}
                 </h3>
                 <p className="text-text-dim text-[14px] leading-relaxed">{p.desc}</p>
-              </motion.div>
+              </div>
             )
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

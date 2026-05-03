@@ -1,9 +1,6 @@
-'use client'
-import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
-import { fadeUpStagger, fadeUpVariants, defaultViewport } from '@/lib/motion'
 
 const schedules = [
   { date: '10/03', course: 'B Tự Động', status: 'available', statusLabel: 'Còn chỗ' },
@@ -34,13 +31,7 @@ export default function Schedule() {
         </RevealText>
 
         {/* Table */}
-        <motion.div
-          variants={fadeUpStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="rounded-2xl border border-bg-tertiary overflow-hidden"
-        >
+        <div className="rounded-2xl border border-bg-tertiary overflow-hidden">
           {/* Header */}
           <div className="grid grid-cols-4 gap-4 px-8 py-4 border-b border-bg-tertiary">
             {['Ngày', 'Khóa Học', 'Trạng Thái', ''].map((h) => (
@@ -51,9 +42,8 @@ export default function Schedule() {
           </div>
 
           {schedules.map((row, i) => (
-            <motion.div
+            <div
               key={i}
-              variants={fadeUpVariants}
               className="group grid grid-cols-4 gap-4 items-center px-8 py-6 border-b border-bg-tertiary last:border-b-0 hover:bg-bg-primary/50 transition-colors duration-200 relative"
             >
               {/* Active dot */}
@@ -72,9 +62,9 @@ export default function Schedule() {
                   Đăng Ký
                 </PillButton>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

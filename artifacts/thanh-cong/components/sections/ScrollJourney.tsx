@@ -175,7 +175,7 @@ function ScrollJourneyDesktop() {
                   className="absolute left-0 top-0 w-px bg-accent origin-top"
                   style={{ scaleY: progressScale, height: '100%' }}
                 />
-                <div className="absolute inset-0 flex flex-col justify-between -mx-2">
+                <div className="absolute inset-0 flex flex-col items-center justify-between">
                   {processSteps.map((step, i) => {
                     const isActive = i === activeIndex
                     const isPast = i < activeIndex

@@ -51,7 +51,7 @@ export default function Hero() {
               style={{
                 fontSize: 'clamp(56px, 10vw, 152px)',
                 letterSpacing: '-0.025em',
-                lineHeight: 0.9,
+                lineHeight: 1.05,
               }}
             >
               Hành Trình Đến<br />

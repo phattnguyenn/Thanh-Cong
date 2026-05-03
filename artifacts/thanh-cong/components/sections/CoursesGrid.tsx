@@ -66,7 +66,7 @@ export default function CoursesGrid() {
           <RevealText className="mb-6">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Chọn Hạng Bằng Lái<br />Phù Hợp Với Bạn
             </h2>

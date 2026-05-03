@@ -47,7 +47,7 @@ export default function WhyUsStats() {
         <RevealText className="mb-16 max-w-3xl">
           <h2
             className="font-heading font-semibold text-ink leading-none"
-            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Tại Sao Hơn 10.000<br />Học Viên Tin Chọn Thành Công?
           </h2>

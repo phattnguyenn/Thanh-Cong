@@ -64,7 +64,7 @@ export default function ContactSection() {
             <RevealText className="mb-8">
               <h2
                 className="font-heading font-semibold text-ink"
-                style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
+                style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
               >
                 Một Quyết Định Thay Đổi Sự Tự Do Di Chuyển
               </h2>

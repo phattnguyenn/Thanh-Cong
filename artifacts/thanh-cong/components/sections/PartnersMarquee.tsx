@@ -27,7 +27,7 @@ export default function PartnersMarquee() {
           className="flex items-center justify-center gap-2"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-accent">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
             Đối Tác Tin Cậy
           </span>
         </motion.div>

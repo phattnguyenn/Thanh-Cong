@@ -1,0 +1,15 @@
+# Next.js build output
+.next/
+out/
+# Build artifacts
+dist/
+build/
+# Logs
+*.log
+# Env
+.env
+.env.local
+.env.production
+# Misc
+.DS_Store
+node_modules/

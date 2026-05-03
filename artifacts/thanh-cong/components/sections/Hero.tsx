@@ -85,18 +85,18 @@ export default function Hero() {
           {/* Row 1: two stats side by side */}
           <div className="flex items-start mb-5">
             <div className="flex-1">
-              <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>16+</div>
+              <div className="font-heading font-bold text-white leading-none" style={{ fontSize: '42px' }}>16+</div>
               <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Năm Kinh Nghiệm</div>
             </div>
             <div className="w-px bg-white/20 self-stretch mx-5" />
             <div className="flex-1">
-              <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>92%</div>
+              <div className="font-heading font-bold text-white leading-none" style={{ fontSize: '42px' }}>92%</div>
               <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Tỷ Lệ Đậu Sát Hạch</div>
             </div>
           </div>
           {/* Row 2: full-width stat */}
           <div>
-            <div className="font-heading font-bold text-accent leading-none" style={{ fontSize: '42px' }}>1.000+</div>
+            <div className="font-heading font-bold text-white leading-none" style={{ fontSize: '42px' }}>1.000+</div>
             <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 mt-1.5">Học Viên Tốt Nghiệp / Năm</div>
           </div>
         </div>

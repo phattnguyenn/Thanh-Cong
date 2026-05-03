@@ -39,6 +39,13 @@ export default function WhyUsStats() {
   return (
     <section className="section-padding bg-bg-primary">
       <div className="container-wide">
+        <div className="flex items-center gap-2 mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
+            Vì Sao Chọn Thành Công
+          </span>
+        </div>
+
         {/* H2 */}
         <RevealText className="mb-16 max-w-3xl">
           <h2

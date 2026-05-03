@@ -8,12 +8,35 @@ import {
   useScroll,
   useTransform,
   useMotionValueEvent,
+  useMotionValue,
+  animate,
 } from 'framer-motion'
 import PillButton from '@/components/PillButton'
 import { processSteps } from '@/data/processSteps'
 import { useDesktopMotion } from '@/hooks/useDesktopMotion'
 
 const easing: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+function AnimatedStepNumber({ value }: { value: number }) {
+  const mv = useMotionValue(value)
+  const [display, setDisplay] = useState(value)
+
+  useEffect(() => {
+    const controls = animate(mv, value, {
+      duration: 0.5,
+      ease: easing,
+    })
+    const unsub = mv.on('change', (latest) => {
+      setDisplay(Math.round(latest))
+    })
+    return () => {
+      controls.stop()
+      unsub()
+    }
+  }, [value, mv])
+
+  return <>{String(display).padStart(2, '0')}</>
+}
 
 function StaticTimeline() {
   return (
@@ -133,9 +156,9 @@ function ScrollJourneyDesktop() {
               </p>
 
               <div className="flex items-center gap-6 mb-2">
-                <div className="font-mono text-[13px] text-ink tracking-[0.08em]">
+                <div className="font-mono text-[13px] text-ink tracking-[0.08em] tabular-nums">
                   <span className="text-accent font-semibold">
-                    {String(activeIndex + 1).padStart(2, '0')}
+                    <AnimatedStepNumber value={activeIndex + 1} />
                   </span>
                   <span className="text-text-dim"> / {String(total).padStart(2, '0')}</span>
                 </div>

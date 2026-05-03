@@ -10,11 +10,11 @@ const items = [
 
 export default function TrustTicker() {
   return (
-    <div className="bg-bg-primary py-6 border-y border-bg-tertiary overflow-hidden">
+    <div className="bg-bg-primary py-4 md:py-6 border-y border-bg-tertiary overflow-hidden">
       <Marquee
         items={items}
         speed="slow"
-        itemClassName="font-heading font-semibold text-ink text-2xl md:text-3xl"
+        itemClassName="font-heading font-semibold text-ink text-base sm:text-xl md:text-3xl"
       />
     </div>
   )

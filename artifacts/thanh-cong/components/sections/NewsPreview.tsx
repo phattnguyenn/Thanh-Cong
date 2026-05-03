@@ -48,16 +48,16 @@ export default function NewsPreview() {
           </span>
         </div>
 
-        <RevealText className="mb-16">
+        <RevealText className="mb-10 md:mb-16">
           <h2
             className="font-heading font-semibold text-ink"
-            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Cập Nhật Mới Nhất
           </h2>
         </RevealText>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {news.map((item) => (
             <div key={item.slug}>
               <Link href={`/tin-tuc/${item.slug}`}>
@@ -75,16 +75,16 @@ export default function NewsPreview() {
                   </div>
 
                   {/* Body */}
-                  <div className="p-6">
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-3">
+                  <div className="p-5 md:p-6">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2 md:mb-3">
                       {item.date}
                     </p>
                     <h3
-                      className="font-heading font-semibold text-ink text-[17px] leading-tight mb-3 line-clamp-2"
+                      className="font-heading font-semibold text-ink text-[16px] md:text-[17px] leading-tight mb-2 md:mb-3 line-clamp-2"
                     >
                       {item.title}
                     </h3>
-                    <p className="text-text-dim text-[14px] leading-relaxed line-clamp-2">
+                    <p className="text-text-dim text-[13px] md:text-[14px] leading-relaxed line-clamp-2">
                       {item.excerpt}
                     </p>
                   </div>

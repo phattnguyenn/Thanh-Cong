@@ -38,16 +38,16 @@ export default function Header() {
         onLight ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
       }`}
     >
-      <div className="container-wide flex items-center justify-between h-20">
+      <div className="container-wide flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="inline-flex items-center group">
+        <Link href="/" className="inline-flex items-center group" aria-label="Trang chủ">
           <Image
             src="/images/logo-thanh-cong-real.png"
             alt="Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công"
             width={220}
             height={60}
             priority
-            className="h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-9 md:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 
@@ -77,11 +77,14 @@ export default function Header() {
           </PillButton>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button — 44×44 tap target */}
         <button
-          className={`lg:hidden p-2 ${onLight ? 'text-ink' : 'text-white'}`}
+          className={`lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg ${
+            onLight ? 'text-ink' : 'text-white'
+          }`}
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Menu"
+          aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -89,24 +92,39 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-bg-primary/95 backdrop-blur-xl border-t border-bg-tertiary">
-          <nav className="container-wide py-8 flex flex-col gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-mono text-[13px] uppercase tracking-[0.08em] text-text-muted hover:text-ink transition-colors flex items-center gap-2"
-                onClick={() => setMobileOpen(false)}
+        <div className="lg:hidden bg-bg-primary/98 backdrop-blur-xl border-t border-bg-tertiary max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <nav className="container-wide py-5 flex flex-col">
+            {/* Prominent CTA on top */}
+            <div className="mb-4">
+              <PillButton
+                variant="primary"
+                icon={ArrowRight}
+                href="https://zalo.me/0867741919"
+                fullWidth
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-2">
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
-                Đăng Ký Ngay
+                Đăng Ký Tư Vấn Miễn Phí
               </PillButton>
             </div>
+            <div className="flex flex-col divide-y divide-bg-tertiary">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="font-mono text-[13px] uppercase tracking-[0.08em] text-text-muted active:text-ink transition-colors flex items-center gap-3 py-4 min-h-[44px]"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <a
+              href="tel:0867741919"
+              className="mt-4 mb-2 flex items-center justify-center gap-2 min-h-[44px] py-3 rounded-full border border-bg-tertiary text-ink font-mono text-[12px] uppercase tracking-widest"
+              onClick={() => setMobileOpen(false)}
+            >
+              Hotline · 0867 741 919
+            </a>
           </nav>
         </div>
       )}

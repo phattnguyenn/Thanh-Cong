@@ -30,10 +30,10 @@ export default function Schedule() {
           </span>
         </div>
 
-        <RevealText className="mb-12 max-w-4xl">
+        <RevealText className="mb-8 md:mb-12 max-w-4xl">
           <h2
             className="font-heading font-semibold text-ink"
-            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Liên Hệ Ngay Để Được Xếp Lịch Học Sớm Nhất
           </h2>
@@ -63,10 +63,10 @@ export default function Schedule() {
           />
 
           {/* Top: CTA */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-10 md:p-14 lg:p-16">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10 md:p-14 lg:p-16">
             {/* Left — eyebrow + headline + sub */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+              <div className="inline-flex items-center gap-2 mb-5 md:mb-7 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
@@ -76,13 +76,13 @@ export default function Schedule() {
                 </span>
               </div>
               <h3
-                className="font-heading font-semibold text-white leading-[1.08] mb-6"
-                style={{ fontSize: 'clamp(32px, 4vw, 56px)', letterSpacing: '-0.015em' }}
+                className="font-heading font-semibold text-white leading-[1.08] mb-5 md:mb-6"
+                style={{ fontSize: 'clamp(24px, 4vw, 56px)', letterSpacing: '-0.015em' }}
               >
                 Gọi Hoặc Nhắn Zalo —{' '}
                 <span className="italic font-light text-white/60">Trả Lời Trong 15 Phút</span>
               </h3>
-              <p className="text-white/65 text-[16px] leading-relaxed max-w-md">
+              <p className="text-white/65 text-[14px] md:text-[16px] leading-relaxed max-w-md">
                 Đội ngũ tư vấn giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu cá nhân.
               </p>
             </div>
@@ -90,7 +90,7 @@ export default function Schedule() {
             {/* Right — hotline card + buttons */}
             <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-12 flex flex-col justify-center">
               {/* Hotline card */}
-              <div className="rounded-2xl bg-gradient-to-br from-white/[0.07] to-white/[0.02] border border-white/10 p-6 mb-5 backdrop-blur-sm">
+              <div className="rounded-2xl bg-gradient-to-br from-white/[0.07] to-white/[0.02] border border-white/10 p-5 md:p-6 mb-4 md:mb-5 backdrop-blur-sm">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-7 h-7 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center">
                     <Phone size={13} className="text-accent" />
@@ -103,7 +103,7 @@ export default function Schedule() {
                   href="tel:0867741919"
                   className="font-heading font-bold text-white hover:text-accent transition-colors block whitespace-nowrap tabular-nums leading-none"
                   style={{
-                    fontSize: 'clamp(28px, 3.6vw, 44px)',
+                    fontSize: 'clamp(24px, 3.6vw, 44px)',
                     letterSpacing: '-0.02em',
                   }}
                 >
@@ -140,15 +140,15 @@ export default function Schedule() {
               return (
                 <div
                   key={h.title}
-                  className={`group flex items-start gap-4 p-8 lg:p-10 transition-colors hover:bg-white/[0.03] ${
+                  className={`group flex items-start gap-4 p-6 md:p-8 lg:p-10 transition-colors hover:bg-white/[0.03] ${
                     i < highlights.length - 1 ? 'md:border-r border-white/10' : ''
                   } ${i > 0 ? 'border-t md:border-t-0 border-white/10' : ''}`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 group-hover:border-accent/40 transition-colors">
+                  <div className="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 group-hover:border-accent/40 transition-colors">
                     <Icon size={18} className="text-accent" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-heading font-semibold text-white text-[16px] mb-1.5 leading-tight">
+                    <h4 className="font-heading font-semibold text-white text-[15px] md:text-[16px] mb-1 md:mb-1.5 leading-tight">
                       {h.title}
                     </h4>
                     <p className="text-white/60 text-[13px] leading-relaxed">{h.desc}</p>

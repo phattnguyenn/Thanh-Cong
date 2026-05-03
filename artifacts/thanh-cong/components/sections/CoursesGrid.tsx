@@ -56,28 +56,28 @@ export default function CoursesGrid() {
     <section id="khoa-hoc" className="section-padding bg-bg-primary">
       <div className="container-wide">
         {/* Header */}
-        <div className="mb-16">
-          <div className="flex items-center gap-2 mb-6">
+        <div className="mb-10 md:mb-16">
+          <div className="flex items-center gap-2 mb-5 md:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
               03 Khóa Đào Tạo
             </span>
           </div>
-          <RevealText className="mb-6">
+          <RevealText className="mb-5 md:mb-6">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(30px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Chọn Hạng Bằng Lái<br />Phù Hợp Với Bạn
             </h2>
           </RevealText>
-          <p className="text-text-muted text-[17px] leading-relaxed max-w-xl">
+          <p className="text-text-muted text-[15px] md:text-[17px] leading-relaxed max-w-xl">
             Từ xe số tự động đến xe tải hạng nặng — chúng tôi có đầy đủ chương trình đào tạo
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
           {courses.map((course) => (
             <div key={course.slug}>
               <Link href={`/khoa-hoc/${course.slug}`}>
@@ -104,7 +104,7 @@ export default function CoursesGrid() {
                   </div>
 
                   {/* Body */}
-                  <div className="p-8">
+                  <div className="p-6 md:p-8">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="font-mono text-[12px] text-ink tracking-[0.08em]">
                         {course.number}
@@ -113,15 +113,15 @@ export default function CoursesGrid() {
                         / {course.title}
                       </span>
                     </div>
-                    <h3 className="font-heading font-semibold text-ink text-2xl mb-2 leading-tight">
+                    <h3 className="font-heading font-semibold text-ink text-xl md:text-2xl mb-2 leading-tight">
                       {course.title}
                     </h3>
-                    <p className="text-text-dim text-[14px] mb-6">{course.subtitle}</p>
+                    <p className="text-text-dim text-[14px] mb-5 md:mb-6">{course.subtitle}</p>
 
-                    <div className="border-t border-bg-tertiary pt-6 mb-6">
+                    <div className="border-t border-bg-tertiary pt-5 md:pt-6 mb-5 md:mb-6">
                       <ul className="flex flex-col gap-2">
                         {course.features.map((f, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-text-muted text-[14px]">
+                          <li key={i} className="flex items-start gap-2.5 text-text-muted text-[13px] md:text-[14px]">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0 mt-1.5" />
                             {f}
                           </li>
@@ -137,7 +137,7 @@ export default function CoursesGrid() {
                           <span className="text-ink">{course.duration}</span>
                         </span>
                       </div>
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                         <ArrowUpRight size={18} className="text-ink" />
                       </div>
                     </div>

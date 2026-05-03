@@ -15,12 +15,12 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
       aria-hidden={ariaHidden || undefined}
     >
       {partners.map((p, i) => (
-        <div key={i} className="shrink-0 px-10">
+        <div key={i} className="shrink-0 px-6 md:px-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={p.src}
             alt={p.alt}
-            className="object-contain h-16 w-auto select-none"
+            className="object-contain h-10 md:h-16 w-auto select-none"
             draggable={false}
           />
         </div>
@@ -31,8 +31,8 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export default function PartnersMarquee() {
   return (
-    <section className="py-20 bg-bg-primary border-y border-bg-tertiary overflow-hidden">
-      <div className="container-wide mb-12">
+    <section className="py-12 md:py-20 bg-bg-primary border-y border-bg-tertiary overflow-hidden">
+      <div className="container-wide mb-8 md:mb-12">
         <div className="flex items-center justify-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">

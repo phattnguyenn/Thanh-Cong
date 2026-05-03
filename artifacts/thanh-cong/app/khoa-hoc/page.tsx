@@ -17,32 +17,32 @@ export default function KhoaHocPage() {
   return (
     <>
       {/* Hero / Intro */}
-      <section className="bg-bg-primary pt-[160px] pb-20">
+      <section className="bg-bg-primary pt-[100px] md:pt-[160px] pb-12 md:pb-20">
         <div className="container-wide">
-          <div className="flex items-center gap-2 mb-6">
+          <div className="flex items-center gap-2 mb-5 md:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
               03 Khóa Đào Tạo
             </span>
           </div>
-          <RevealText className="mb-6 max-w-4xl">
+          <RevealText className="mb-5 md:mb-6 max-w-4xl">
             <h1
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(48px, 7vw, 112px)', lineHeight: 1.05, letterSpacing: '-0.02em' }}
+              style={{ fontSize: 'clamp(34px, 7vw, 112px)', lineHeight: 1.05, letterSpacing: '-0.02em' }}
             >
               Tất Cả Khóa Học Lái Xe
             </h1>
           </RevealText>
-          <p className="text-text-muted text-[18px] leading-relaxed max-w-2xl">
+          <p className="text-text-muted text-[15px] md:text-[18px] leading-relaxed max-w-2xl">
             Chọn hạng bằng lái phù hợp với nhu cầu di chuyển và công việc của bạn. Tất cả khóa học đều theo chuẩn Bộ GTVT, có cabin điện tử mô phỏng và đội ngũ giáo viên chứng chỉ quốc gia.
           </p>
         </div>
       </section>
 
       {/* Grid */}
-      <section className="bg-bg-primary pb-24">
+      <section className="bg-bg-primary pb-16 md:pb-24">
         <div className="container-wide">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
             {COURSES.map((course) => (
               <Link key={course.slug} href={`/khoa-hoc/${course.slug}`}>
                 <div className="group relative bg-bg-secondary rounded-2xl overflow-hidden border border-bg-tertiary hover:border-accent transition-all duration-500 hover:-translate-y-1.5 cursor-pointer h-full flex flex-col">
@@ -63,7 +63,7 @@ export default function KhoaHocPage() {
                     />
                     <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500" />
                   </div>
-                  <div className="p-8 flex flex-col flex-1">
+                  <div className="p-6 md:p-8 flex flex-col flex-1">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="font-mono text-[12px] text-ink tracking-[0.08em]">{course.number}</span>
                       <span className="font-mono text-[12px] text-text-dim tracking-[0.08em] uppercase">
@@ -98,19 +98,19 @@ export default function KhoaHocPage() {
       </section>
 
       {/* CTA Bottom */}
-      <section className="bg-bg-secondary py-24">
+      <section className="bg-bg-secondary py-16 md:py-24">
         <div className="container-wide text-center">
-          <div className="flex items-center justify-center gap-2 mb-6">
+          <div className="flex items-center justify-center gap-2 mb-5 md:mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">Cần Tư Vấn</span>
           </div>
           <h2
-            className="font-heading font-semibold text-ink mb-8"
-            style={{ fontSize: 'clamp(32px, 4vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            className="font-heading font-semibold text-ink mb-6 md:mb-8"
+            style={{ fontSize: 'clamp(26px, 4vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Chưa biết chọn khóa nào?
           </h2>
-          <p className="text-text-muted text-[17px] leading-relaxed max-w-xl mx-auto mb-10">
+          <p className="text-text-muted text-[15px] md:text-[17px] leading-relaxed max-w-xl mx-auto mb-8 md:mb-10">
             Đội ngũ tư vấn của Thành Công sẽ giúp bạn chọn khóa học phù hợp nhất với mục đích sử dụng và lịch cá nhân.
           </p>
           <div className="inline-flex">

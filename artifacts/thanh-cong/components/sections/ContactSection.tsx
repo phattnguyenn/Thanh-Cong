@@ -11,7 +11,7 @@ export default function ContactSection() {
   return (
     <section id="lien-he" className="section-padding bg-bg-secondary">
       <div className="container-wide">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
           {/* Left */}
           <div>
             <div className="flex items-center gap-2 mb-6">
@@ -21,10 +21,10 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <RevealText className="mb-8">
+            <RevealText className="mb-6 md:mb-8">
               <h2
                 className="font-heading font-semibold text-ink"
-                style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
               >
                 Một Quyết Định Thay Đổi Sự Tự Do Di Chuyển
               </h2>
@@ -88,21 +88,21 @@ export default function ContactSection() {
 
           {/* Right — CTA card */}
           <div>
-            <div className="bg-dark-bg rounded-2xl p-10 md:p-14 h-full flex flex-col justify-between">
+            <div className="bg-dark-bg rounded-2xl p-7 md:p-14 h-full flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 mb-6">
+                <div className="flex items-center gap-2 mb-5 md:mb-6">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   <span className="font-mono text-[11px] uppercase tracking-widest text-white/70">
                     Liên Hệ Trong 1 Phút
                   </span>
                 </div>
                 <h3
-                  className="font-heading font-semibold text-white mb-6 leading-tight"
-                  style={{ fontSize: 'clamp(28px, 3.2vw, 44px)' }}
+                  className="font-heading font-semibold text-white mb-5 md:mb-6 leading-tight"
+                  style={{ fontSize: 'clamp(24px, 3.2vw, 44px)' }}
                 >
                   Bấm Một Nút — Được Tư Vấn Ngay
                 </h3>
-                <p className="text-white/70 text-[16px] leading-relaxed mb-10">
+                <p className="text-white/70 text-[14px] md:text-[16px] leading-relaxed mb-8 md:mb-10">
                   Chọn cách bạn muốn liên hệ. Tư vấn viên sẽ phản hồi trong vòng 15 phút (giờ hành chính).
                 </p>
               </div>
@@ -116,12 +116,12 @@ export default function ContactSection() {
                   <p className="font-mono text-[11px] uppercase tracking-widest text-white/50 mb-2">
                     Hotline 24/7
                   </p>
-                  <p className="font-heading font-bold text-white text-[clamp(36px,4.5vw,56px)] leading-none group-hover:text-accent transition-colors">
+                  <p className="font-heading font-bold text-white whitespace-nowrap leading-none group-hover:text-accent transition-colors" style={{ fontSize: 'clamp(28px, 4.5vw, 56px)' }}>
                     {HOTLINE_DISPLAY}
                   </p>
                 </a>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 md:mt-4">
                   <a
                     href={ZALO_URL}
                     target="_blank"

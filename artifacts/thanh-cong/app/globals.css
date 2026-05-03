@@ -69,6 +69,23 @@ html {
 body {
   background-color: #FAFAF9;
   color: #3C3937;
+  /* Avoid horizontal scroll on mobile */
+  overflow-x: hidden;
+}
+
+/* iOS safe-area helpers */
+.safe-pb {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.safe-mb {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+/* Mobile: leave room above sticky CTA bar (~64px) so floating buttons & content don't get hidden — safe-area aware for iOS notch */
+@media (max-width: 767px) {
+  body.has-sticky-cta {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
 }
 
 @layer utilities {
@@ -76,12 +93,19 @@ body {
     max-width: 1440px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: clamp(24px, 5vw, 80px);
-    padding-right: clamp(24px, 5vw, 80px);
+    padding-left: clamp(20px, 5vw, 80px);
+    padding-right: clamp(20px, 5vw, 80px);
   }
 
+  /* Mobile-friendly section padding: 64px on phones → 200px on desktop */
   .section-padding {
-    padding-top: clamp(96px, 14vw, 200px);
-    padding-bottom: clamp(96px, 14vw, 200px);
+    padding-top: clamp(64px, 11vw, 200px);
+    padding-bottom: clamp(64px, 11vw, 200px);
+  }
+
+  /* Touch target ≥ 44px */
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
   }
 }

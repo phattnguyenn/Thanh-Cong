@@ -105,9 +105,9 @@ export default async function CourseDetailPage({ params }: Props) {
       />
 
       {/* Breadcrumb */}
-      <section className="bg-bg-primary pt-[120px] pb-6">
+      <section className="bg-bg-primary pt-[80px] md:pt-[120px] pb-4 md:pb-6">
         <div className="container-wide">
-          <nav className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-dim">
+          <nav className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.12em] text-text-dim flex flex-wrap items-center">
             <Link href="/" className="hover:text-accent transition-colors">Trang Chủ</Link>
             <span className="mx-2">/</span>
             <Link href="/khoa-hoc" className="hover:text-accent transition-colors">Khóa Học</Link>
@@ -118,12 +118,12 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* HERO */}
-      <section className="bg-bg-primary pt-8 pb-24">
+      <section className="bg-bg-primary pt-6 md:pt-8 pb-16 md:pb-24">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center">
             {/* Left */}
             <div>
-              <div className="flex items-center gap-2 mb-6 flex-wrap">
+              <div className="flex items-center gap-2 mb-5 md:mb-6 flex-wrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                 <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
                   {course.shortName}
@@ -134,49 +134,49 @@ export default async function CourseDetailPage({ params }: Props) {
                   </span>
                 )}
               </div>
-              <RevealText className="mb-6">
+              <RevealText className="mb-5 md:mb-6">
                 <h1
                   className="font-heading font-semibold text-ink"
-                  style={{ fontSize: 'clamp(44px, 6vw, 96px)', lineHeight: 1.05, letterSpacing: '-0.02em' }}
+                  style={{ fontSize: 'clamp(32px, 6vw, 96px)', lineHeight: 1.05, letterSpacing: '-0.02em' }}
                 >
                   {course.title}
                 </h1>
               </RevealText>
-              <p className="text-text-muted text-[20px] leading-snug mb-4">{course.subtitle}</p>
-              <p className="text-text-dim text-[16px] leading-relaxed max-w-md mb-8">
+              <p className="text-text-muted text-[16px] md:text-[20px] leading-snug mb-3 md:mb-4">{course.subtitle}</p>
+              <p className="text-text-dim text-[14px] md:text-[16px] leading-relaxed max-w-md mb-6 md:mb-8">
                 {course.description}
               </p>
 
-              <div className="border-t border-bg-tertiary my-8" />
+              <div className="border-t border-bg-tertiary my-6 md:my-8" />
 
-              <div className="grid grid-cols-3 gap-6 mb-10">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 mb-8 md:mb-10">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                  <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Thời Gian
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[20px] sm:text-[28px] md:text-[36px] leading-none">
                     {course.duration}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                  <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Thời Lượng
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[20px] sm:text-[28px] md:text-[36px] leading-none">
                     {course.hours}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                  <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim mb-1.5 md:mb-2">
                     Độ Tuổi
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[20px] sm:text-[28px] md:text-[36px] leading-none">
                     Từ {course.minAge}+
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 md:gap-4">
                 <PillButton variant="primary" icon={ArrowRight} href={ZALO}>
                   Đăng Ký Khóa Này
                 </PillButton>
@@ -188,7 +188,7 @@ export default async function CourseDetailPage({ params }: Props) {
 
             {/* Right — image */}
             <div className="relative">
-              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-bg-tertiary">
+              <div className="relative aspect-[4/3] md:aspect-[4/5] rounded-3xl overflow-hidden border border-bg-tertiary">
                 <Image
                   src={course.image}
                   alt={course.title}
@@ -211,9 +211,9 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 1 — WHAT IS THIS LICENSE */}
-      <section className="bg-bg-secondary py-24">
+      <section className="bg-bg-secondary py-14 md:py-24">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
             <div className="lg:col-span-4">
               <div className="flex items-center gap-2 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -224,7 +224,7 @@ export default async function CourseDetailPage({ params }: Props) {
               <RevealText>
                 <h2
                   className="font-heading font-semibold text-ink"
-                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                  style={{ fontSize: 'clamp(24px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
                 >
                   Bằng Lái Hạng {course.licenseType} Là Gì?
                 </h2>
@@ -283,7 +283,7 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 2 — VEHICLES ALLOWED */}
-      <section className="bg-bg-primary py-24">
+      <section className="bg-bg-primary py-14 md:py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -294,7 +294,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <RevealText className="mb-4">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(26px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Bằng {course.shortName} Lái Được Xe Gì?
             </h2>
@@ -326,9 +326,9 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 3 — MATERIAL & VALIDITY */}
-      <section className="bg-bg-secondary py-24">
+      <section className="bg-bg-secondary py-14 md:py-24">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-2 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -339,7 +339,7 @@ export default async function CourseDetailPage({ params }: Props) {
               <RevealText className="mb-6">
                 <h2
                   className="font-heading font-semibold text-ink"
-                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                  style={{ fontSize: 'clamp(24px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
                 >
                   Thẻ PET Bền Bỉ, Thời Hạn Rõ Ràng
                 </h2>
@@ -393,7 +393,7 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 4 — DOCUMENTS */}
-      <section className="bg-bg-primary py-24">
+      <section className="bg-bg-primary py-14 md:py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -404,13 +404,13 @@ export default async function CourseDetailPage({ params }: Props) {
           <RevealText className="mb-12 max-w-3xl">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(26px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Thủ Tục Hồ Sơ Cần Chuẩn Bị
             </h2>
           </RevealText>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 md:gap-12">
             <div className="lg:col-span-2">
               <div className="lg:sticky lg:top-32 space-y-6">
                 <p className="text-text-muted text-[17px] leading-relaxed">
@@ -447,7 +447,7 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 5 — SCHEDULE */}
-      <section className="bg-bg-secondary py-24">
+      <section className="bg-bg-secondary py-14 md:py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -458,7 +458,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <RevealText className="mb-12 max-w-3xl">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(26px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Lịch Học Phù Hợp Mọi Lịch Cá Nhân
             </h2>
@@ -466,7 +466,7 @@ export default async function CourseDetailPage({ params }: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Theory */}
-            <div className="bg-bg-primary rounded-2xl p-10 border border-bg-tertiary">
+            <div className="bg-bg-primary rounded-2xl p-6 md:p-10 border border-bg-tertiary">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                   <BookOpen size={22} className="text-accent" />
@@ -499,7 +499,7 @@ export default async function CourseDetailPage({ params }: Props) {
             </div>
 
             {/* Practice */}
-            <div className="bg-bg-primary rounded-2xl p-10 border border-bg-tertiary">
+            <div className="bg-bg-primary rounded-2xl p-6 md:p-10 border border-bg-tertiary">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                   <Car size={22} className="text-accent" />
@@ -535,7 +535,7 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 6 — FEATURES */}
-      <section className="bg-bg-primary py-24">
+      <section className="bg-bg-primary py-14 md:py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -546,7 +546,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <RevealText className="mb-12">
             <h2
               className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(26px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Vì Sao Chọn Khóa {course.shortName} Tại Thành Công?
             </h2>
@@ -556,7 +556,7 @@ export default async function CourseDetailPage({ params }: Props) {
             {course.features.map((f, i) => (
               <div
                 key={f}
-                className="group bg-bg-secondary rounded-2xl p-10 border border-bg-tertiary hover:border-accent hover:-translate-y-1 transition-all duration-500"
+                className="group bg-bg-secondary rounded-2xl p-6 md:p-10 border border-bg-tertiary hover:border-accent hover:-translate-y-1 transition-all duration-500"
               >
                 <p className="font-heading font-bold text-accent/30 text-[64px] leading-none mb-6">
                   {String(i + 1).padStart(2, '0')}
@@ -569,9 +569,9 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* SECTION 7 — COMMITMENTS */}
-      <section className="bg-bg-secondary py-24">
+      <section className="bg-bg-secondary py-14 md:py-24">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-2 mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
@@ -582,7 +582,7 @@ export default async function CourseDetailPage({ params }: Props) {
               <RevealText className="mb-6">
                 <h2
                   className="font-heading font-semibold text-ink"
-                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                  style={{ fontSize: 'clamp(24px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
                 >
                   Cam Kết Của Chúng Tôi
                 </h2>
@@ -615,7 +615,7 @@ export default async function CourseDetailPage({ params }: Props) {
       {/* SECTION 8 — ADDRESS */}
       <section className="bg-bg-primary py-20">
         <div className="container-wide">
-          <div className="bg-bg-secondary rounded-3xl p-10 md:p-14 border border-bg-tertiary">
+          <div className="bg-bg-secondary rounded-3xl p-6 md:p-14 border border-bg-tertiary">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
@@ -683,7 +683,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <RevealText className="mb-6">
             <h2
               className="font-heading font-semibold text-white max-w-3xl mx-auto"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+              style={{ fontSize: 'clamp(26px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
               Đăng Ký Khóa {course.shortName} Hôm Nay
             </h2>
@@ -720,7 +720,7 @@ export default async function CourseDetailPage({ params }: Props) {
       </section>
 
       {/* RELATED */}
-      <section className="bg-bg-primary py-24">
+      <section className="bg-bg-primary py-14 md:py-24">
         <div className="container-wide">
           <div className="flex items-center justify-between mb-12 flex-wrap gap-6">
             <div>
@@ -732,7 +732,7 @@ export default async function CourseDetailPage({ params }: Props) {
               </div>
               <h2
                 className="font-heading font-semibold text-ink"
-                style={{ fontSize: 'clamp(32px, 4vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                style={{ fontSize: 'clamp(24px, 4vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
               >
                 Khám Phá Các Khóa Khác
               </h2>

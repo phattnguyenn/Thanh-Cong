@@ -44,31 +44,31 @@ export default function WhyUsStats() {
         </div>
 
         {/* H2 */}
-        <RevealText className="mb-16 max-w-3xl">
+        <RevealText className="mb-10 md:mb-16 max-w-3xl">
           <h2
             className="font-heading font-semibold text-ink leading-none"
-            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Tại Sao Hơn 10.000<br />Học Viên Tin Chọn Thành Công?
           </h2>
         </RevealText>
 
         {/* Stats row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-20 border border-bg-tertiary rounded-2xl overflow-hidden bg-bg-secondary">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-12 md:mb-20 border border-bg-tertiary rounded-2xl overflow-hidden bg-bg-secondary">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
-              className={`flex flex-col items-center py-10 px-6 ${
+              className={`flex flex-col items-center py-7 md:py-10 px-4 md:px-6 ${
                 i > 0 ? 'border-l border-bg-tertiary' : ''
               } ${i >= 2 ? 'border-t lg:border-t-0 border-bg-tertiary' : ''}`}
             >
               <span
-                className="font-heading font-semibold text-ink leading-none mb-3 whitespace-nowrap"
-                style={{ fontSize: 'clamp(32px, 4.2vw, 64px)' }}
+                className="font-heading font-semibold text-ink leading-none mb-2 md:mb-3 whitespace-nowrap"
+                style={{ fontSize: 'clamp(26px, 4.2vw, 64px)' }}
               >
                 <CountUp end={stat.value} suffix={stat.suffix} />
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-widest text-text-dim text-center">
+              <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-text-dim text-center">
                 {stat.label}
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function WhyUsStats() {
         </div>
 
         {/* Pillars grid — reveal-on-hover cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {pillars.map((p) => {
             const Icon = p.icon
             return (
@@ -85,28 +85,28 @@ export default function WhyUsStats() {
                 className="reveal-card group relative overflow-hidden rounded-3xl border-2 border-bg-tertiary hover:border-accent transition-colors duration-300"
               >
                 {/* Base layer (light) */}
-                <div className="bg-bg-secondary p-8 flex flex-col h-full min-h-[280px]">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-                    <Icon size={24} className="text-accent" />
+                <div className="bg-bg-secondary p-6 md:p-8 flex flex-col h-full min-h-[220px] md:min-h-[280px]">
+                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 md:mb-6">
+                    <Icon size={22} className="text-accent" />
                   </div>
-                  <h3 className="font-heading font-semibold text-ink text-lg mb-3 leading-tight">
+                  <h3 className="font-heading font-semibold text-ink text-base md:text-lg mb-2 md:mb-3 leading-tight">
                     {p.title}
                   </h3>
-                  <p className="text-text-dim text-[14px] leading-relaxed">{p.desc}</p>
+                  <p className="text-text-dim text-[13px] md:text-[14px] leading-relaxed">{p.desc}</p>
                 </div>
 
                 {/* Reveal overlay (accent) — expands from icon position on hover */}
                 <div
                   aria-hidden
-                  className="reveal-overlay absolute inset-0 bg-accent p-8 flex flex-col"
+                  className="reveal-overlay absolute inset-0 bg-accent p-6 md:p-8 flex flex-col"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-white/15 ring-1 ring-white/30 flex items-center justify-center mb-6">
-                    <Icon size={24} className="text-white" />
+                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-white/15 ring-1 ring-white/30 flex items-center justify-center mb-5 md:mb-6">
+                    <Icon size={22} className="text-white" />
                   </div>
-                  <h3 className="font-heading font-semibold text-white text-lg mb-3 leading-tight">
+                  <h3 className="font-heading font-semibold text-white text-base md:text-lg mb-2 md:mb-3 leading-tight">
                     {p.title}
                   </h3>
-                  <p className="text-white/90 text-[14px] leading-relaxed">{p.desc}</p>
+                  <p className="text-white/90 text-[13px] md:text-[14px] leading-relaxed">{p.desc}</p>
                 </div>
               </div>
             )

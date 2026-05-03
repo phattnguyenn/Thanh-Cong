@@ -35,8 +35,8 @@ function useCountdown() {
 
 function CountdownBlock({ value, label }: { value: number; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 min-w-[52px]">
-      <span className="font-heading font-semibold text-ink leading-none" style={{ fontSize: '48px' }}>
+    <div className="flex flex-col items-center gap-1 min-w-[40px] md:min-w-[52px]">
+      <span className="font-heading font-semibold text-ink leading-none text-[34px] md:text-[48px]">
         {String(value).padStart(2, '0')}
       </span>
       <span className="font-mono text-[10px] uppercase tracking-widest text-text-dim">{label}</span>
@@ -93,6 +93,16 @@ export default function PopupSystem() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [handleScroll])
 
+  // Toggle body padding so floating buttons & content don't sit under sticky bar (mobile only via CSS)
+  useEffect(() => {
+    if (stickyVisible) {
+      document.body.classList.add('has-sticky-cta')
+    } else {
+      document.body.classList.remove('has-sticky-cta')
+    }
+    return () => document.body.classList.remove('has-sticky-cta')
+  }, [stickyVisible])
+
   // Show main popup after 25s if not shown
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -133,14 +143,15 @@ export default function PopupSystem() {
       {/* Main Popup */}
       {mainOpen && (
         <div className={modalBase} onClick={() => setMainOpen(false)}>
-          <div className={`${cardBase} p-10`} onClick={(e) => e.stopPropagation()}>
+          <div className={`${cardBase} p-6 md:p-10`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setMainOpen(false)}
-              className="absolute top-4 right-4 text-text-dim hover:text-ink transition-colors"
+              className="absolute top-3 right-3 inline-flex items-center justify-center w-10 h-10 text-text-dim hover:text-ink transition-colors"
+              aria-label="Đóng"
             >
               <X size={20} />
             </button>
-            <h3 className="font-heading font-semibold text-ink text-[28px] mb-6 leading-tight">
+            <h3 className="font-heading font-semibold text-ink text-[22px] md:text-[28px] mb-5 md:mb-6 leading-tight pr-8">
               Đăng Ký Sớm — Giữ Chỗ Lớp Gần Nhất
             </h3>
 
@@ -158,13 +169,13 @@ export default function PopupSystem() {
             </p>
 
             {/* Countdown */}
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-2 md:gap-4 mb-7 md:mb-8">
               <CountdownBlock value={countdown.days} label="Ngày" />
-              <span className="text-ink font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-xl md:text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.hours} label="Giờ" />
-              <span className="text-ink font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-xl md:text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.minutes} label="Phút" />
-              <span className="text-ink font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-xl md:text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.seconds} label="Giây" />
             </div>
 
@@ -190,10 +201,10 @@ export default function PopupSystem() {
           <div className={`${cardBase} overflow-hidden`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setExitOpen(false)}
-              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
+              className="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
               aria-label="Đóng"
             >
-              <X size={16} />
+              <X size={18} />
             </button>
 
             {/* Image — focal */}
@@ -245,17 +256,35 @@ export default function PopupSystem() {
       {/* Sticky Bottom Bar */}
       {stickyVisible && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
-          style={{ padding: '12px clamp(24px, 5vw, 80px)' }}
+          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)] safe-pb"
+          style={{ paddingTop: '10px', paddingLeft: 'clamp(12px, 5vw, 80px)', paddingRight: 'clamp(12px, 5vw, 80px)' }}
         >
-          <div className="flex items-center justify-between gap-4">
+          {/* Mobile layout: dual-CTA Zalo + Gọi */}
+          <div className="flex md:hidden items-center gap-2">
+            <a
+              href="https://zalo.me/0867741919"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-accent text-white rounded-full h-11 font-mono text-[12px] uppercase tracking-widest active:bg-accent-hover transition-colors"
+            >
+              <MessageCircle size={15} />
+              Nhắn Zalo
+            </a>
+            <a
+              href="tel:0867741919"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-ink text-white rounded-full h-11 font-mono text-[12px] uppercase tracking-widest active:opacity-90 transition-opacity"
+            >
+              <Phone size={15} />
+              Gọi Ngay
+            </a>
+          </div>
+
+          {/* Desktop / tablet layout */}
+          <div className="hidden md:flex items-center justify-between gap-4 pb-3">
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse flex-shrink-0" />
-              <p className="font-mono text-[12px] uppercase tracking-widest text-ink hidden sm:block">
+              <p className="font-mono text-[12px] uppercase tracking-widest text-ink">
                 Liên hệ ngay để được xếp lịch học sớm nhất
-              </p>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-ink sm:hidden">
-                Đăng ký giữ chỗ ngay
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -274,10 +303,10 @@ export default function PopupSystem() {
         </div>
       )}
 
-      {/* Floating Buttons */}
+      {/* Floating Buttons — hidden on mobile when sticky CTA is visible (Zalo+Gọi already in bar) */}
       <div
-        className="fixed z-[150] flex flex-col gap-3 items-center"
-        style={{ right: '20px', bottom: stickyVisible ? '80px' : '24px' }}
+        className={`fixed z-[150] flex flex-col gap-3 items-center ${stickyVisible ? 'hidden md:flex' : 'flex'}`}
+        style={{ right: '16px', bottom: stickyVisible ? '88px' : 'max(20px, env(safe-area-inset-bottom))' }}
       >
         <RipplePhone />
 

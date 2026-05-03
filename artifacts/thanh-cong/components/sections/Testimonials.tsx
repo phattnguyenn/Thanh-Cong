@@ -41,10 +41,10 @@ export default function Testimonials() {
           </span>
         </div>
 
-        <RevealText className="mb-16 max-w-2xl">
+        <RevealText className="mb-10 md:mb-16 max-w-2xl">
           <h2
             className="font-heading font-semibold text-ink"
-            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
             Câu Chuyện Thật<br />Từ Học Viên Thành Công
           </h2>
@@ -52,26 +52,26 @@ export default function Testimonials() {
 
         {/* Carousel */}
         <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-6">
+          <div className="flex gap-4 md:gap-6">
             {testimonials.map((t, i) => (
               <div
                 key={i}
                 className="flex-shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
               >
-                <div className="relative bg-bg-secondary rounded-2xl p-10 md:p-12 border border-bg-tertiary h-full">
+                <div className="relative bg-bg-secondary rounded-2xl p-6 md:p-12 border border-bg-tertiary h-full">
                   {/* Giant quote mark */}
                   <span
-                    className="absolute top-4 right-6 font-heading font-semibold text-ink leading-none pointer-events-none"
-                    style={{ fontSize: '120px', opacity: 0.08 }}
+                    className="absolute top-4 right-5 md:right-6 font-heading font-semibold text-ink leading-none pointer-events-none"
+                    style={{ fontSize: 'clamp(72px, 12vw, 120px)', opacity: 0.08 }}
                     aria-hidden
                   >
                     "
                   </span>
-                  <p className="font-heading text-ink text-xl leading-relaxed mb-10 relative z-10">
+                  <p className="font-heading text-ink text-base md:text-xl leading-relaxed mb-6 md:mb-10 relative z-10">
                     "{t.quote}"
                   </p>
-                  <div className="border-t border-bg-tertiary pt-6">
-                    <p className="font-heading font-semibold text-ink text-[17px]">{t.name}</p>
+                  <div className="border-t border-bg-tertiary pt-5 md:pt-6">
+                    <p className="font-heading font-semibold text-ink text-[16px] md:text-[17px]">{t.name}</p>
                     <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mt-1">
                       {t.role}
                     </p>
@@ -83,7 +83,7 @@ export default function Testimonials() {
         </div>
 
         {/* Nav buttons */}
-        <div className="flex items-center gap-3 mt-10">
+        <div className="flex items-center gap-3 mt-8 md:mt-10">
           <button
             onClick={scrollPrev}
             className="group inline-flex items-center gap-1 cursor-pointer"

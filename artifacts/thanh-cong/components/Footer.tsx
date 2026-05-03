@@ -3,20 +3,20 @@ import { Facebook, MessageCircle, Phone } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="bg-dark-bg" style={{ paddingTop: 'clamp(80px, 12vw, 120px)', paddingBottom: '48px' }}>
+    <footer className="bg-dark-bg" style={{ paddingTop: 'clamp(56px, 10vw, 120px)', paddingBottom: '40px' }}>
       <div className="container-wide">
         {/* Giant Title */}
-        <div className="mb-16 pb-16 border-b border-dark-border">
+        <div className="mb-10 md:mb-16 pb-10 md:pb-16 border-b border-dark-border">
           <div className="flex flex-wrap items-end gap-3">
             <h2
               className="font-heading font-semibold text-white leading-none tracking-tight"
-              style={{ fontSize: 'clamp(40px, 7vw, 96px)' }}
+              style={{ fontSize: 'clamp(28px, 7vw, 96px)' }}
             >
               TRUNG TÂM THÀNH CÔNG
             </h2>
             <span
               className="text-white font-heading font-semibold leading-none"
-              style={{ fontSize: 'clamp(32px, 5vw, 64px)', marginBottom: '0.05em' }}
+              style={{ fontSize: 'clamp(24px, 5vw, 64px)', marginBottom: '0.05em' }}
             >
               ↗
             </span>
@@ -24,7 +24,7 @@ export default function Footer() {
         </div>
 
         {/* 4-col grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16">
           <div>
             <p className="text-white/80 text-[15px] leading-relaxed mb-4">
               Trung Tâm Giáo Dục Nghề Nghiệp Lái Xe Thành Công

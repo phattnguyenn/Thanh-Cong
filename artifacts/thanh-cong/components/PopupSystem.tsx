@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { X, Phone, MessageCircle, ArrowUp, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
@@ -69,29 +69,53 @@ export default function PopupSystem() {
 
   const countdown = useCountdown()
 
-  const handleScroll = useCallback(() => {
-    const scrollY = window.scrollY
-    const docHeight = document.body.scrollHeight - window.innerHeight
-    const progress = Math.min(100, (scrollY / docHeight) * 100)
-    setScrollProgress(progress)
-    setStickyVisible(scrollY > 400)
-    setScrollToTopVisible(scrollY > 600)
+  useEffect(() => {
+    let ticking = false
+    let docHeight = document.documentElement.scrollHeight - window.innerHeight
 
-    // Show main popup at 60% scroll
-    if (!mainShown.current && progress >= 60) {
-      const shown = sessionStorage.getItem('main-shown')
-      if (!shown) {
-        setMainOpen(true)
-        mainShown.current = true
-        sessionStorage.setItem('main-shown', '1')
-      }
+    const recalcDocHeight = () => {
+      docHeight = document.documentElement.scrollHeight - window.innerHeight
+    }
+
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY
+        const progress = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0
+
+        setScrollProgress((prev) => (Math.abs(prev - progress) < 0.5 ? prev : progress))
+        setStickyVisible((prev) => {
+          const next = scrollY > 400
+          return prev === next ? prev : next
+        })
+        setScrollToTopVisible((prev) => {
+          const next = scrollY > 600
+          return prev === next ? prev : next
+        })
+
+        if (!mainShown.current && progress >= 60) {
+          const shown = sessionStorage.getItem('main-shown')
+          if (!shown) {
+            setMainOpen(true)
+            mainShown.current = true
+            sessionStorage.setItem('main-shown', '1')
+          }
+        }
+        ticking = false
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', recalcDocHeight, { passive: true })
+    // Recalc once after mount in case layout settles late.
+    const t = setTimeout(recalcDocHeight, 500)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', recalcDocHeight)
+      clearTimeout(t)
     }
   }, [])
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [handleScroll])
 
   // Show main popup after 25s if not shown
   useEffect(() => {
@@ -248,7 +272,7 @@ export default function PopupSystem() {
       {/* Sticky Bottom Bar */}
       {stickyVisible && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
           style={{ padding: '12px clamp(24px, 5vw, 80px)' }}
         >
           <div className="flex items-center justify-between gap-4">

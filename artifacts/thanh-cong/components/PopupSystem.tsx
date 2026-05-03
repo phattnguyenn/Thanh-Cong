@@ -48,7 +48,7 @@ function CountdownBlock({ value, label }: { value: number; label: string }) {
 function RipplePhone() {
   return (
     <a
-      href="tel:1900636836"
+      href="tel:0867741919"
       className="relative w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white shadow-lg"
       aria-label="Gọi điện"
     >
@@ -208,10 +208,10 @@ export default function PopupSystem() {
                 Nhắn Zalo Giữ Chỗ Ngay
               </PillButton>
               <a
-                href="tel:1900636836"
+                href="tel:0867741919"
                 className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
               >
-                Hoặc gọi 1900 636 836
+                Hoặc gọi 0867 741 919
               </a>
             </div>
           </div>

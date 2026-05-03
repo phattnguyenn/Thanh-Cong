@@ -77,7 +77,7 @@ export default async function CourseDetailPage({ params }: Props) {
     provider: {
       '@type': 'DrivingSchool',
       name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
-      telephone: '+841900636836',
+      telephone: '+840867741919',
       address: '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh',
       sameAs: 'https://laixethanhcong.vn',
     },
@@ -180,8 +180,8 @@ export default async function CourseDetailPage({ params }: Props) {
                 <PillButton variant="primary" icon={ArrowRight} href={ZALO}>
                   Đăng Ký Khóa Này
                 </PillButton>
-                <PillButton variant="outline" icon={Phone} href="tel:1900636836">
-                  Gọi 1900 636 836
+                <PillButton variant="outline" icon={Phone} href="tel:0867741919">
+                  Gọi 0867 741 919
                 </PillButton>
               </div>
             </div>
@@ -698,10 +698,10 @@ export default async function CourseDetailPage({ params }: Props) {
                 Hotline 24/7
               </p>
               <a
-                href="tel:1900636836"
+                href="tel:0867741919"
                 className="font-heading font-semibold text-white text-[44px] leading-none hover:text-accent transition-colors"
               >
-                1900 636 836
+                0867 741 919
               </a>
             </div>
             <div className="flex flex-col gap-3">
@@ -709,7 +709,7 @@ export default async function CourseDetailPage({ params }: Props) {
                 Nhắn Zalo Đăng Ký
               </PillButton>
               <a
-                href="tel:1900636836"
+                href="tel:0867741919"
                 className="font-mono text-[12px] uppercase tracking-widest text-white/70 hover:text-white transition-colors py-2"
               >
                 Hoặc gọi trực tiếp

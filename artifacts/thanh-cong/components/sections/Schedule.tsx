@@ -91,14 +91,14 @@ export default function Schedule() {
                   </p>
                 </div>
                 <a
-                  href="tel:1900636836"
+                  href="tel:0867741919"
                   className="font-heading font-bold text-white hover:text-accent transition-colors block whitespace-nowrap tabular-nums leading-none"
                   style={{
                     fontSize: 'clamp(24px, 3.6vw, 44px)',
                     letterSpacing: '-0.02em',
                   }}
                 >
-                  1900 636 836
+                  0867 741 919
                 </a>
               </div>
 
@@ -114,7 +114,7 @@ export default function Schedule() {
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </a>
                 <a
-                  href="tel:1900636836"
+                  href="tel:0867741919"
                   className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
                 >
                   <Phone size={16} />

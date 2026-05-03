@@ -122,11 +122,11 @@ export default function Header() {
               ))}
             </div>
             <a
-              href="tel:1900636836"
+              href="tel:0867741919"
               className="mt-4 mb-2 flex items-center justify-center gap-2 min-h-[44px] py-3 rounded-full border border-bg-tertiary text-ink font-mono text-[12px] uppercase tracking-widest"
               onClick={() => setMobileOpen(false)}
             >
-              Hotline · 1900 636 836
+              Hotline · 0867 741 919
             </a>
           </nav>
         </div>

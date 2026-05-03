@@ -44,15 +44,6 @@ export default function Schedule() {
           {/* Decorative backdrop */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
-              backgroundSize: '64px 64px',
-            }}
-          />
-          <div
-            aria-hidden
             className="pointer-events-none absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
             style={{ background: 'radial-gradient(circle, #DA251D 0%, transparent 70%)' }}
           />

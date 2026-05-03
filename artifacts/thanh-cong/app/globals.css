@@ -20,6 +20,18 @@
   animation: ticker 25s linear infinite;
 }
 
+/* Seamless marquee: container holds 2 identical tracks, translate -50% lands exactly on duplicate's start */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 :root {
   --bg-primary: #FAFAF9;
   --bg-secondary: #F5F5F4;

@@ -8,7 +8,26 @@ const partners = [
   { src: '/images/partner-dn-dt-laixe.png', alt: 'DN & ĐT Lái Xe' },
 ]
 
-const all = [...partners, ...partners]
+function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
+  return (
+    <div
+      className="flex shrink-0 items-center"
+      aria-hidden={ariaHidden || undefined}
+    >
+      {partners.map((p, i) => (
+        <div key={i} className="shrink-0 px-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.src}
+            alt={p.alt}
+            className="object-contain h-16 w-auto select-none"
+            draggable={false}
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function PartnersMarquee() {
   return (
@@ -22,22 +41,14 @@ export default function PartnersMarquee() {
         </div>
       </div>
 
-      {/* Marquee */}
+      {/* Marquee — two identical tracks side-by-side, animated as one. -50% lands exactly on duplicate's start → seamless loop. */}
       <div className="overflow-hidden">
-        <div className="flex items-center whitespace-nowrap animate-ticker-fast w-max">
-          {all.map((p, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 px-10"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.src}
-                alt={p.alt}
-                className="object-contain h-16 w-auto"
-              />
-            </div>
-          ))}
+        <div
+          className="flex w-max animate-marquee"
+          style={{ willChange: 'transform' }}
+        >
+          <LogoTrack />
+          <LogoTrack ariaHidden />
         </div>
       </div>
     </section>

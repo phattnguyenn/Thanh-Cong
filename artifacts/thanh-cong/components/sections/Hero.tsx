@@ -29,15 +29,15 @@ export default function Hero() {
       <ChevronTicker />
 
       {/* Main content */}
-      <div className="relative z-10 flex-1 flex items-center pt-32">
-        <div className="container-wide w-full py-20">
-          <div className="max-w-5xl">
+      <div className="relative z-10 flex-1 flex items-center pt-24">
+        <div className="container-wide w-full py-8">
+          <div className="max-w-6xl">
             {/* Eyebrow */}
             <motion.div
               variants={fadeUpVariants}
               initial="hidden"
               animate="visible"
-              className="flex items-center gap-2 mb-8"
+              className="flex items-center gap-2 mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
               <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
@@ -45,18 +45,17 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* H1 */}
+            {/* H1 — 2 dòng */}
             <h1
-              className="font-heading font-bold text-white mb-8"
+              className="font-heading font-bold text-white mb-5"
               style={{
-                fontSize: 'clamp(56px, 10vw, 152px)',
+                fontSize: 'clamp(44px, 7.2vw, 108px)',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.05,
               }}
             >
-              Hành Trình Đến<br />
-              Bằng Lái, Khởi<br />
-              <span className="text-white/70">Đầu Tại Đây.</span>
+              Hành Trình Đến Bằng Lái<br />
+              <span className="text-white/70">Khởi Đầu Tại Đây.</span>
             </h1>
 
             {/* Sub eyebrow with dot */}
@@ -65,7 +64,7 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.4 }}
-              className="flex items-center gap-3 mb-10"
+              className="flex items-center gap-3 mb-7"
             >
               <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0" />
               <span className="text-white/85 text-[16px] leading-relaxed">
@@ -89,7 +88,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom bar — single flex row, no overlap */}
-      <div className="relative z-10 hidden lg:block pb-12">
+      <div className="relative z-10 hidden lg:block pb-8">
         <div className="container-wide flex items-end justify-between gap-6">
           {/* Bottom left — short description */}
           <div className="max-w-[280px]">

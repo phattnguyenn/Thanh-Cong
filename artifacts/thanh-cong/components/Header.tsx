@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
 
@@ -15,8 +16,14 @@ const navLinks = [
 ]
 
 export default function Header() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Only the homepage has a dark hero behind the transparent header.
+  // All other pages have light backgrounds → header should always be in "light" (scrolled) style.
+  const hasDarkHero = pathname === '/'
+  const onLight = !hasDarkHero || scrolled
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -28,7 +35,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
+        onLight ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
       }`}
     >
       <div className="container-wide flex items-center justify-between h-20">
@@ -51,7 +58,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={`group relative font-mono text-[12px] uppercase tracking-[0.08em] transition-colors duration-200 ${
-                scrolled ? 'text-text-muted hover:text-ink' : 'text-white/90 hover:text-white'
+                onLight ? 'text-text-muted hover:text-ink' : 'text-white/90 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -72,7 +79,7 @@ export default function Header() {
 
         {/* Mobile Menu Button */}
         <button
-          className={`lg:hidden p-2 ${scrolled ? 'text-ink' : 'text-white'}`}
+          className={`lg:hidden p-2 ${onLight ? 'text-ink' : 'text-white'}`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
         >

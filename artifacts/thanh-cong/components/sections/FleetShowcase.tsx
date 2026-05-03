@@ -4,31 +4,27 @@ import RevealText from '@/components/RevealText'
 const tiles = [
   {
     src: '/images/fleet-red-cars-wide.png',
-    title: 'Đội Xe Sedan',
-    caption: 'Toyota Vios đời mới, đầy đủ tem chuẩn Bộ GTVT.',
-    span: 'md:col-span-2',
-    aspect: 'aspect-[4/3] md:aspect-[16/10]',
+    eyebrow: '01 / Đội Xe',
+    title: 'Đội Xe Sedan Đời Mới',
+    caption: 'Toyota Vios chuẩn Bộ GTVT — đồng bộ tem, an toàn tuyệt đối.',
   },
   {
     src: '/images/training-car-stop.png',
-    title: 'Bài Thi Sa Hình',
-    caption: 'Sân tập đạt chuẩn — đầy đủ biển báo, vạch dừng.',
-    span: '',
-    aspect: 'aspect-[4/3]',
+    eyebrow: '02 / Sân Tập',
+    title: 'Sa Hình Đạt Chuẩn',
+    caption: 'Đầy đủ biển báo, vạch dừng — luyện đúng môi trường thi.',
   },
   {
     src: '/images/yard-overview.png',
+    eyebrow: '03 / Cơ Sở',
     title: 'Sân Tập Quy Mô',
-    caption: 'Sân tập rộng rãi tại Hiệp Phước, TP. Hồ Chí Minh.',
-    span: '',
-    aspect: 'aspect-[4/3]',
+    caption: 'Sân rộng tại Hiệp Phước, TP.HCM — đủ tiêu chuẩn sát hạch.',
   },
   {
     src: '/images/fleet-yard-2.png',
+    eyebrow: '04 / Đội Xe',
     title: 'Đội Xe Tải Hạng C1',
-    caption: 'Xe tải Isuzu 3.5 tấn — đào tạo C1 chuyên nghiệp.',
-    span: 'md:col-span-2',
-    aspect: 'aspect-[4/3] md:aspect-[16/10]',
+    caption: 'Isuzu 3.5 tấn — đào tạo bằng C1 chuyên nghiệp.',
   },
 ]
 
@@ -76,6 +72,9 @@ export default function FleetShowcase() {
                 style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(28,24,23,0.95) 100%)' }}
               />
               <div className="absolute inset-0 p-5 flex flex-col justify-end">
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/60 mb-2">
+                  {tile.eyebrow}
+                </span>
                 <h3 className="font-heading font-semibold text-white text-lg mb-1 leading-tight">
                   {tile.title}
                 </h3>
@@ -85,26 +84,41 @@ export default function FleetShowcase() {
           ))}
         </div>
 
-        {/* Desktop: grid */}
-        <div className="hidden md:grid md:grid-cols-3 gap-3 md:gap-4">
+        {/* Desktop: uniform 2×2 bento grid for cohesion */}
+        <div className="hidden md:grid md:grid-cols-2 gap-4 lg:gap-5">
           {tiles.map((tile) => (
             <div
               key={tile.src}
-              className={`group relative ${tile.aspect} ${tile.span} rounded-2xl overflow-hidden border border-bg-tertiary`}
+              className="group relative aspect-[16/10] rounded-2xl overflow-hidden border border-bg-tertiary bg-bg-tertiary"
             >
               <Image
                 src={tile.src}
                 alt={tile.title}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-              <div className="absolute inset-0 p-5 md:p-6 flex flex-col justify-end">
-                <h3 className="font-heading font-semibold text-white text-lg md:text-xl mb-1 leading-tight">
+              {/* Unified gradient — strong bottom, subtle top */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(28,24,23,0.15) 0%, transparent 35%, transparent 50%, rgba(28,24,23,0.85) 100%)',
+                }}
+              />
+              {/* Top-right index chip for visual rhythm */}
+              <div className="absolute top-5 right-5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white">
+                  {tile.eyebrow}
+                </span>
+              </div>
+              <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
+                <h3 className="font-heading font-semibold text-white text-xl lg:text-2xl mb-1.5 leading-tight">
                   {tile.title}
                 </h3>
-                <p className="text-white/80 text-[12px] md:text-[13px] leading-relaxed">{tile.caption}</p>
+                <p className="text-white/85 text-[13px] lg:text-sm leading-relaxed max-w-md">
+                  {tile.caption}
+                </p>
               </div>
             </div>
           ))}

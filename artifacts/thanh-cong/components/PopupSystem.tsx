@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
-import { X, Phone, MessageCircle, ArrowUp, ArrowRight, Rocket } from 'lucide-react'
+import { X, Phone, MessageCircle, ArrowUp, ArrowRight, GraduationCap } from 'lucide-react'
 import PillButton from './PillButton'
 
 function useCountdown() {
@@ -296,8 +296,8 @@ export default function PopupSystem() {
             <div className="relative flex items-center gap-2.5 md:gap-3 pl-3 pr-2 py-2.5 md:px-5 md:py-3.5">
               {/* Icon */}
               <div className="flex-shrink-0 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-accent/10 ring-1 ring-accent/20">
-                <Rocket size={16} className="text-accent md:hidden" />
-                <Rocket size={18} className="text-accent hidden md:block" />
+                <GraduationCap size={16} className="text-accent md:hidden" />
+                <GraduationCap size={18} className="text-accent hidden md:block" />
               </div>
 
               {/* Text */}

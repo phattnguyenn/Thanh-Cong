@@ -27,9 +27,9 @@ export default function Schedule() {
         <RevealText className="mb-16 max-w-2xl">
           <h2
             className="font-heading font-semibold text-white"
-            style={{ fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.0, letterSpacing: '-0.01em' }}
+            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
-            Luôn Có Lớp Học Phù Hợp Với Thời Gian Của Bạn
+            Luôn Có Lớp Học<br />Phù Hợp Với Bạn
           </h2>
         </RevealText>
 
@@ -62,9 +62,8 @@ export default function Schedule() {
               <span className="font-mono text-white text-[15px] tracking-wider">{row.date}</span>
               <span className="font-heading font-semibold text-white text-[16px]">{row.course}</span>
               <span
-                className={`font-mono text-[12px] uppercase tracking-widest ${
-                  row.status === 'filling' ? 'text-gold-accent' : 'text-green-400'
-                }`}
+                className="font-mono text-[12px] uppercase tracking-widest"
+                style={{ color: row.status === 'filling' ? '#F0A500' : '#9CE3B4' }}
               >
                 {row.statusLabel} {row.status === 'available' ? '✓' : '⚠'}
               </span>

@@ -65,7 +65,7 @@ export default function ProcessTimeline() {
             <RevealText className="mb-6">
               <h2
                 className="font-heading font-semibold text-white leading-none"
-                style={{ fontSize: 'clamp(36px, 5vw, 64px)', letterSpacing: '-0.01em' }}
+                style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', letterSpacing: '-0.015em' }}
               >
                 Hành Trình<br />8 Bước Đến<br />Bằng Lái
               </h2>

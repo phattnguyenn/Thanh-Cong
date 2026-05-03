@@ -13,11 +13,11 @@ interface RevealTextProps {
 export default function RevealText({ children, className, delay = 0 }: RevealTextProps) {
   return (
     <motion.div
-      initial={{ clipPath: 'inset(0 100% 0 0)' }}
-      whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={defaultViewport}
-      transition={{ duration: 1.0, ease: 'easeOut', delay }}
-      className={cn('overflow-visible', className)}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
+      className={cn(className)}
     >
       {children}
     </motion.div>

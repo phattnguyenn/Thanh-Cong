@@ -303,7 +303,7 @@ export default function PopupSystem() {
                 cy="24"
                 r="18"
                 fill="none"
-                stroke="#C8102E"
+                stroke="#FF4A1C"
                 strokeWidth="2"
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}

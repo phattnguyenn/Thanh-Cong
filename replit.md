@@ -16,7 +16,7 @@ Full Next.js 15 marketing website for a Vietnamese driving school (Trung Tâm Đ
 - Embla Carousel, Lucide React
 - Port: 19846
 
-**Design tokens:** `#1C1817` bg-primary, `#363130` bg-secondary, `#46403F` bg-tertiary, `#C8102E` accent red
+**Design tokens:** `#1C1817` bg-primary, `#363130` bg-secondary, `#46403F` bg-tertiary, `#FF4A1C` accent (orange-red, LogiNord-style)
 
 **Fonts:** Urbanist (headings), Inter (body + Vietnamese), Sometype Mono (mono labels)
 
@@ -32,7 +32,11 @@ Full Next.js 15 marketing website for a Vietnamese driving school (Trung Tâm Đ
 9. PartnersMarquee — CSS marquee with partner logos (uses `<img>` not Next.js `<Image>` to avoid dimension warnings)
 10. ContactSection — Formspree form (endpoint: `https://formspree.io/f/myknkpjk`)
 
-**Components:** Header (transparent → blur on scroll), Footer, PopupSystem (main 25s/scroll 60%, exit-intent, sticky bar, floating phone/Messenger/Zalo buttons), PillButton, ChevronTicker (CSS), Marquee (CSS), CountUp (IntersectionObserver), RevealText (framer-motion clipPath whileInView)
+**Components:** Header (single "Thành Công ↗" wordmark, h-16, transparent → blur on scroll), Footer, PopupSystem (main 25s/scroll 60%, exit-intent, sticky bar, floating phone/Messenger/Zalo buttons), PillButton, ChevronTicker (now a static low-opacity decoration band above nav, not animated), Marquee (CSS), CountUp (IntersectionObserver), RevealText (framer-motion opacity+y whileInView — clipPath was unreliable after SSR hydration on anchor navigation)
+
+**Animation reliability:** `lib/motion.ts` `defaultViewport = { once: true, amount: 0, margin: '0px 0px -10% 0px' }`. The previous `margin: '-100px'` blocked already-in-view anchor-linked content from triggering. Hero H1 + bottom stats row are static (no motion wrapper) because Framer Motion `initial: opacity 0` was getting stuck after SSR hydration in some cases.
+
+**Section H2 ramp:** All section headings use `clamp(40px, 5.5vw, 80px)`, line-height 1.0, letter-spacing -0.015em (Schedule, Courses, Process, WhyUs, Testimonials, News). Contact uses slightly smaller `clamp(36px, 4.5vw, 64px)`.
 
 **SEO:** `app/sitemap.ts`, `app/robots.ts`, JSON-LD structured data (DrivingSchool schema) in layout
 

@@ -1,8 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react'
 import PillButton from './PillButton'
 
 const navLinks = [
@@ -30,21 +29,17 @@ export default function Header() {
         scrolled ? 'backdrop-blur-xl bg-bg-primary/70' : ''
       }`}
     >
-      <div className="container-wide flex items-center justify-between h-20">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/images/logo-thanh-cong.png"
-            alt="Thành Công"
-            width={48}
-            height={48}
-            className="object-contain h-10 w-auto"
-          />
-          <span
-            className="font-heading font-semibold text-white text-[17px] tracking-tight hidden sm:block"
-          >
-            TRUNG TÂM THÀNH CÔNG
+      <div className="container-wide flex items-center justify-between h-16">
+        {/* Wordmark */}
+        <Link href="/" className="inline-flex items-baseline gap-0.5 group">
+          <span className="font-heading font-bold text-white text-[22px] tracking-tight leading-none">
+            Thành Công
           </span>
+          <ArrowUpRight
+            size={14}
+            className="text-accent -mb-0.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={2.5}
+          />
         </Link>
 
         {/* Desktop Nav */}

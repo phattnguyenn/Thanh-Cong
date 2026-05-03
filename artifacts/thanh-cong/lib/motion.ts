@@ -55,4 +55,4 @@ export const maskRevealVariants: Variants = {
   },
 }
 
-export const defaultViewport = { once: true, margin: '-100px' }
+export const defaultViewport = { once: true, amount: 0, margin: '0px 0px -10% 0px' }

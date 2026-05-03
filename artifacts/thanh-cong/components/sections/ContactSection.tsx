@@ -47,6 +47,7 @@ export default function ContactSection() {
 
   const inputCls =
     'w-full bg-transparent border-0 border-b border-bg-tertiary text-white text-[16px] placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors duration-300 font-body'
+  const inputProps = { suppressHydrationWarning: true, autoComplete: 'off' as const }
   const labelCls = 'font-mono text-[11px] uppercase tracking-widest text-text-dim block mb-2'
 
   return (
@@ -65,7 +66,7 @@ export default function ContactSection() {
             <RevealText className="mb-8">
               <h2
                 className="font-heading font-semibold text-white"
-                style={{ fontSize: 'clamp(32px, 4vw, 56px)', lineHeight: 1.05, letterSpacing: '-0.01em' }}
+                style={{ fontSize: 'clamp(36px, 4.5vw, 64px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
               >
                 Một Quyết Định Thay Đổi Sự Tự Do Di Chuyển
               </h2>
@@ -147,6 +148,7 @@ export default function ContactSection() {
                   <div>
                     <label className={labelCls}>Họ và Tên *</label>
                     <input
+                      {...inputProps}
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
@@ -158,6 +160,7 @@ export default function ContactSection() {
                   <div>
                     <label className={labelCls}>Số Điện Thoại *</label>
                     <input
+                      {...inputProps}
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
@@ -171,6 +174,7 @@ export default function ContactSection() {
                   <div>
                     <label className={labelCls}>Email</label>
                     <input
+                      {...inputProps}
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
@@ -182,6 +186,7 @@ export default function ContactSection() {
                   <div>
                     <label className={labelCls}>Khóa Học Quan Tâm</label>
                     <select
+                      suppressHydrationWarning
                       name="course"
                       value={formData.course}
                       onChange={handleChange}
@@ -197,6 +202,8 @@ export default function ContactSection() {
                   <div>
                     <label className={labelCls}>Ghi Chú</label>
                     <textarea
+                      suppressHydrationWarning
+                      autoComplete="off"
                       name="note"
                       value={formData.note}
                       onChange={handleChange}

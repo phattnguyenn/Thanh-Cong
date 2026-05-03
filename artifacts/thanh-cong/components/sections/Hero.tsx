@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import ChevronTicker from '@/components/ChevronTicker'
 import CountUp from '@/components/CountUp'
 import PillButton from '@/components/PillButton'
-import { fadeUpVariants, defaultViewport } from '@/lib/motion'
+import { fadeUpVariants } from '@/lib/motion'
 
 export default function Hero() {
   return (
@@ -21,19 +21,17 @@ export default function Hero() {
           sizes="100vw"
         />
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/40 via-bg-primary/60 to-bg-primary/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/50 via-bg-primary/55 to-bg-primary/95" />
         <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/70 via-transparent to-transparent" />
       </div>
 
-      {/* Chevron ticker - below nav */}
-      <div className="relative z-10 mt-20 pt-4">
-        <ChevronTicker />
-      </div>
+      {/* Static chevron decoration above nav */}
+      <ChevronTicker />
 
       {/* Main content */}
-      <div className="relative z-10 flex-1 flex items-center">
+      <div className="relative z-10 flex-1 flex items-center pt-32">
         <div className="container-wide w-full py-20">
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             {/* Eyebrow */}
             <motion.div
               variants={fadeUpVariants}
@@ -42,38 +40,40 @@ export default function Hero() {
               className="flex items-center gap-2 mb-8"
             >
               <span className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
-              <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-accent">
+              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-accent">
                 Đào Tạo Lái Xe TP.HCM
               </span>
             </motion.div>
 
             {/* H1 */}
-            <div className="overflow-hidden mb-8">
-              <motion.h1
-                initial={{ clipPath: 'inset(0 100% 0 0)' }}
-                animate={{ clipPath: 'inset(0 0% 0 0)' }}
-                transition={{ duration: 1.0, ease: 'easeOut', delay: 0.1 }}
-                className="font-heading font-semibold text-white leading-none tracking-tight"
-                style={{ fontSize: 'clamp(52px, 9vw, 120px)', letterSpacing: '-0.02em', lineHeight: 0.95 }}
-              >
-                Hành Trình Đến<br />
-                <span className="text-white">Bằng Lái Xe</span><br />
-                <span className="text-text-muted">Bắt Đầu Tại Đây</span>
-              </motion.h1>
-            </div>
+            <h1
+              className="font-heading font-bold text-white mb-8"
+              style={{
+                fontSize: 'clamp(56px, 10.5vw, 152px)',
+                letterSpacing: '-0.025em',
+                lineHeight: 0.92,
+              }}
+            >
+              Hành Trình Đến<br />
+              Bằng Lái, Khởi<br />
+              <span className="text-text-muted">Đầu Tại Đây.</span>
+            </h1>
 
-            {/* Sub */}
-            <motion.p
+            {/* Sub eyebrow with dot */}
+            <motion.div
               variants={fadeUpVariants}
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.4 }}
-              className="text-text-muted text-[17px] leading-relaxed max-w-[560px] mb-10 font-body"
+              className="flex items-center gap-3 mb-10"
             >
-              Hơn 15 năm kinh nghiệm đào tạo, tỷ lệ đậu sát hạch trên 92%. Chúng tôi không chỉ dạy lái xe — chúng tôi xây dựng những người lái xe an toàn cho TP.HCM.
-            </motion.p>
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0" />
+              <span className="text-text-muted text-[16px] leading-relaxed">
+                Tại 4 cơ sở khắp TP.HCM.
+              </span>
+            </motion.div>
 
-            {/* CTA */}
+            {/* Primary CTA */}
             <motion.div
               variants={fadeUpVariants}
               initial="hidden"
@@ -88,61 +88,48 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Stats - bottom right */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.8 }}
-        className="absolute bottom-20 right-0 z-10 hidden lg:flex items-stretch"
-        style={{ right: 'clamp(24px, 5vw, 80px)' }}
-      >
-        {[
-          { value: 15, suffix: '+', label: 'Năm' },
-          { value: 92, suffix: '%', label: 'Đậu Sát Hạch' },
-          { value: 4, suffix: '', label: 'Cơ Sở' },
-        ].map((stat, i) => (
-          <div
-            key={i}
-            className={`flex flex-col items-center px-8 py-4 ${i > 0 ? 'border-l border-bg-tertiary' : ''}`}
-          >
-            <span className="font-heading font-semibold text-white text-4xl leading-none">
-              <CountUp end={stat.value} suffix={stat.suffix} />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-text-dim mt-2">
-              {stat.label}
-            </span>
+      {/* Bottom bar — single flex row, no overlap */}
+      <div className="relative z-10 hidden lg:block pb-12">
+        <div className="container-wide flex items-end justify-between gap-6">
+          {/* Bottom left — short description */}
+          <div className="max-w-[280px]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-dim leading-relaxed">
+              Tin cậy. Minh bạch. Tận tâm.
+            </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-text-dim leading-relaxed mt-1">
+              Khai giảng định kỳ tại 4 cơ sở.
+            </p>
           </div>
-        ))}
-      </motion.div>
 
-      {/* Bottom left text */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.0, duration: 0.8 }}
-        className="absolute bottom-20 left-0 z-10 hidden lg:block"
-        style={{ left: 'clamp(24px, 5vw, 80px)' }}
-      >
-        <p className="font-mono text-[12px] uppercase tracking-widest text-text-dim leading-relaxed">
-          Tin cậy. Minh bạch. Tận tâm.
-        </p>
-        <p className="font-mono text-[12px] uppercase tracking-widest text-text-dim leading-relaxed">
-          Khai giảng định kỳ tại 4 cơ sở TP.HCM.
-        </p>
-      </motion.div>
+          {/* Center — outline CTA */}
+          <div className="hidden xl:block">
+            <PillButton variant="outline" icon={ArrowRight} href="#khoa-hoc">
+              Khám Phá Khóa Học
+            </PillButton>
+          </div>
 
-      {/* Bottom right button */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.0, duration: 0.8 }}
-        className="absolute bottom-20 z-10 hidden xl:block"
-        style={{ right: 'calc(clamp(24px, 5vw, 80px) + 340px)' }}
-      >
-        <PillButton variant="outline" icon={ArrowRight} href="#khoa-hoc">
-          Khám Phá Khóa Học
-        </PillButton>
-      </motion.div>
+          {/* Right — stats */}
+          <div className="flex items-stretch">
+            {[
+              { value: 15, suffix: '+', label: 'Năm' },
+              { value: 92, suffix: '%', label: 'Đậu Sát Hạch' },
+              { value: 4, suffix: '', label: 'Cơ Sở' },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                className={`flex flex-col items-center px-7 ${i > 0 ? 'border-l border-bg-tertiary' : ''}`}
+              >
+                <span className="font-heading font-bold text-white text-[40px] leading-none">
+                  <CountUp end={stat.value} suffix={stat.suffix} />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-text-dim mt-2">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

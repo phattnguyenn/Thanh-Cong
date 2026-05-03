@@ -47,7 +47,7 @@ export default function Testimonials() {
         <RevealText className="mb-16 max-w-2xl">
           <h2
             className="font-heading font-semibold text-white"
-            style={{ fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.0, letterSpacing: '-0.01em' }}
+            style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Câu Chuyện Thật<br />Từ Học Viên Thành Công
           </h2>

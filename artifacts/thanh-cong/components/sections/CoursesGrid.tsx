@@ -76,8 +76,69 @@ export default function CoursesGrid() {
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+        {/* Grid (desktop) / horizontal scroll (mobile) */}
+        <div className="h-scroll md:hidden">
+          {courses.map((course) => (
+            <div key={course.slug}>
+              <Link href={`/khoa-hoc/${course.slug}`}>
+                <div className="group relative bg-bg-primary rounded-2xl overflow-hidden border border-bg-tertiary cursor-pointer">
+                  {course.badge && (
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className="font-mono text-[11px] uppercase tracking-widest bg-accent text-white px-3 py-1.5 rounded-full">
+                        {course.badge}
+                      </span>
+                    </div>
+                  )}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={course.image}
+                      alt={course.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 85vw, 320px"
+                    />
+                    <div className="absolute inset-0 bg-black/15" />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="font-mono text-[11px] text-ink tracking-[0.08em]">
+                        {course.number}
+                      </span>
+                      <span className="font-mono text-[11px] text-text-dim tracking-[0.08em] uppercase">
+                        / {course.title}
+                      </span>
+                    </div>
+                    <h3 className="font-heading font-semibold text-ink text-[20px] mb-1.5 leading-tight">
+                      {course.title}
+                    </h3>
+                    <p className="text-text-dim text-[13px] mb-4">{course.subtitle}</p>
+                    <div className="border-t border-bg-tertiary pt-4 mb-4">
+                      <ul className="flex flex-col gap-1.5">
+                        {course.features.slice(0, 3).map((f, i) => (
+                          <li key={i} className="flex items-start gap-2.5 text-text-muted text-[13px]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0 mt-1.5" />
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Clock size={13} className="text-text-dim" />
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-text-dim">
+                          <span className="text-ink">{course.duration}</span>
+                        </span>
+                      </div>
+                      <ArrowUpRight size={16} className="text-ink" />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:grid md:grid-cols-3 gap-5 md:gap-6">
           {courses.map((course) => (
             <div key={course.slug}>
               <Link href={`/khoa-hoc/${course.slug}`}>

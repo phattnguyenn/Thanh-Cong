@@ -64,7 +64,46 @@ export default function ProcessTimeline() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 lg:gap-20">
+        {/* MOBILE: header + horizontal scroll cards */}
+        <div className="lg:hidden">
+          <h2
+            className="font-heading font-semibold text-white leading-[1.05] mb-4"
+            style={{ fontSize: '32px', letterSpacing: '-0.015em' }}
+          >
+            Hành Trình 8 Bước Đến Bằng Lái
+          </h2>
+          <p className="text-white/65 text-[15px] leading-relaxed mb-6 max-w-md">
+            Quy trình minh bạch từng bước — vuốt ngang để xem.
+          </p>
+
+          <div className="h-scroll mb-7">
+            {steps.map((step) => (
+              <div
+                key={step.n}
+                className="rounded-2xl bg-dark-card border border-white/10 p-6"
+                style={{ flex: '0 0 78%', maxWidth: '280px' }}
+              >
+                <span
+                  className="font-heading font-bold leading-none block mb-3"
+                  style={{ fontSize: '64px', color: 'rgba(218,37,29,0.35)' }}
+                >
+                  {step.n}
+                </span>
+                <h3 className="font-heading font-semibold text-white text-[18px] mb-2 leading-tight">
+                  {step.title}
+                </h3>
+                <p className="text-white/60 text-[14px] leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
+            Đăng Ký Ngay
+          </PillButton>
+        </div>
+
+        {/* DESKTOP: original 2-col layout */}
+        <div className="hidden lg:grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 lg:gap-20">
           {/* Left sticky column */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <RevealText className="mb-4">

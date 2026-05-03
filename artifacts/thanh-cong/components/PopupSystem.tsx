@@ -137,10 +137,11 @@ export default function PopupSystem() {
     return () => document.removeEventListener('mouseleave', onMouseLeave)
   }, [])
 
+  // iOS-style bottom sheet on mobile, centered modal on md+
   const modalBase =
-    'fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm'
+    'fixed inset-0 z-[200] flex items-end md:items-center justify-center md:p-4 bg-black/60 backdrop-blur-sm'
   const cardBase =
-    'relative bg-bg-primary rounded-3xl border border-bg-tertiary shadow-2xl w-full max-w-md'
+    'relative bg-bg-primary rounded-t-3xl md:rounded-3xl border border-bg-tertiary shadow-2xl w-full max-w-md max-h-[88vh] md:max-h-none overflow-y-auto animate-in slide-in-from-bottom md:slide-in-from-bottom-0 duration-300'
 
   const circumference = 2 * Math.PI * 18
   const dashOffset = circumference - (scrollProgress / 100) * circumference
@@ -150,10 +151,12 @@ export default function PopupSystem() {
       {/* Main Popup */}
       {mainOpen && (
         <div className={modalBase} onClick={() => setMainOpen(false)}>
-          <div className={`${cardBase} p-6 md:p-10`} onClick={(e) => e.stopPropagation()}>
+          <div className={`${cardBase} p-6 md:p-10 pb-[calc(24px+env(safe-area-inset-bottom))]`} onClick={(e) => e.stopPropagation()}>
+            {/* Drag handle (mobile only) */}
+            <div className="md:hidden w-10 h-1 rounded-full bg-text-dim/30 mx-auto mb-4" aria-hidden />
             <button
               onClick={() => setMainOpen(false)}
-              className="absolute top-3 right-3 inline-flex items-center justify-center w-10 h-10 text-text-dim hover:text-ink transition-colors"
+              className="absolute top-3 right-3 inline-flex items-center justify-center w-11 h-11 text-text-dim hover:text-ink transition-colors"
               aria-label="Đóng"
             >
               <X size={20} />
@@ -205,7 +208,7 @@ export default function PopupSystem() {
       {/* Exit Intent Popup */}
       {exitOpen && (
         <div className={modalBase} onClick={() => setExitOpen(false)}>
-          <div className={`${cardBase} overflow-hidden`} onClick={(e) => e.stopPropagation()}>
+          <div className={`${cardBase} overflow-hidden pb-[calc(0px+env(safe-area-inset-bottom))]`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setExitOpen(false)}
               className="absolute top-3 right-3 z-20 w-11 h-11 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
@@ -214,8 +217,11 @@ export default function PopupSystem() {
               <X size={18} />
             </button>
 
+            {/* Drag handle (mobile only) */}
+            <div className="md:hidden absolute top-2 left-1/2 -translate-x-1/2 z-20 w-10 h-1 rounded-full bg-white/40" aria-hidden />
+
             {/* Image — focal */}
-            <div className="relative h-56 w-full overflow-hidden">
+            <div className="relative h-44 md:h-56 w-full overflow-hidden">
               <Image
                 src="/images/hero-fleet.png"
                 alt="Đội xe Thành Công"

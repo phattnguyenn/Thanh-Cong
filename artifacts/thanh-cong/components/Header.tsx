@@ -35,10 +35,13 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        onLight ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
+        onLight
+          ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary'
+          : 'lg:bg-transparent bg-dark-bg/40 backdrop-blur-md lg:backdrop-blur-0'
       }`}
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      <div className="container-wide flex items-center justify-between h-16 md:h-20">
+      <div className="container-wide flex items-center justify-between h-14 md:h-20">
         {/* Logo */}
         <Link href="/" className="inline-flex items-center group" aria-label="Trang chủ">
           <Image
@@ -47,7 +50,7 @@ export default function Header() {
             width={220}
             height={60}
             priority
-            className="h-9 md:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-8 md:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 

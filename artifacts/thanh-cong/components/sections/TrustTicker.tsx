@@ -13,8 +13,8 @@ export default function TrustTicker() {
     <div className="bg-accent py-3 md:py-4 overflow-hidden">
       <Marquee
         items={items}
-        speed="slow"
-        itemClassName="font-heading font-semibold text-white text-[15px] sm:text-base md:text-lg tracking-wide"
+        speed="medium"
+        itemClassName="font-heading font-semibold text-white text-[14px] sm:text-base md:text-lg tracking-wide"
         separatorClassName="text-white/50"
       />
     </div>

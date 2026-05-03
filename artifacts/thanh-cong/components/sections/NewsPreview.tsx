@@ -59,7 +59,41 @@ export default function NewsPreview() {
           </h2>
         </RevealText>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        {/* MOBILE: horizontal scroll */}
+        <div className="h-scroll sm:hidden">
+          {news.map((item) => (
+            <div key={item.slug} style={{ flex: '0 0 75%', maxWidth: '280px' }}>
+              <Link href={`/tin-tuc/${item.slug}`}>
+                <div className="bg-bg-secondary rounded-2xl overflow-hidden border border-bg-tertiary cursor-pointer h-full">
+                  <div className="relative overflow-hidden" style={{ aspectRatio: '4/3' }}>
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 75vw, 25vw"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                      {item.date}
+                    </p>
+                    <h3 className="font-heading font-semibold text-ink text-[16px] leading-tight mb-2 line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-text-dim text-[13px] leading-relaxed line-clamp-2">
+                      {item.excerpt}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* DESKTOP grid */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {news.map((item) => (
             <div key={item.slug}>
               <Link href={`/tin-tuc/${item.slug}`}>

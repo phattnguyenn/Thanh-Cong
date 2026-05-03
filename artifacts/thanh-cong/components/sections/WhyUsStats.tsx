@@ -58,13 +58,13 @@ export default function WhyUsStats() {
           {stats.map((stat, i) => (
             <div
               key={stat.label}
-              className={`flex flex-col items-center py-7 md:py-10 px-4 md:px-6 ${
+              className={`flex flex-col items-center py-6 md:py-10 px-4 md:px-6 ${
                 i > 0 ? 'border-l border-bg-tertiary' : ''
               } ${i >= 2 ? 'border-t lg:border-t-0 border-bg-tertiary' : ''}`}
             >
               <span
                 className="font-heading font-semibold text-ink leading-none mb-2 md:mb-3 whitespace-nowrap"
-                style={{ fontSize: 'clamp(26px, 4.2vw, 64px)' }}
+                style={{ fontSize: 'clamp(28px, 4.2vw, 64px)' }}
               >
                 <CountUp end={stat.value} suffix={stat.suffix} />
               </span>
@@ -78,8 +78,29 @@ export default function WhyUsStats() {
         {/* Divider between stats and pillars */}
         <div className="my-10 md:my-12 h-px bg-bg-tertiary" />
 
-        {/* Pillars grid — reveal-on-hover cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        {/* Pillars — h-scroll mobile, grid desktop */}
+        <div className="h-scroll sm:hidden">
+          {pillars.map((p) => {
+            const Icon = p.icon
+            return (
+              <div
+                key={p.title}
+                className="rounded-2xl border border-bg-tertiary border-t-2 border-t-accent bg-bg-secondary p-6 flex flex-col"
+                style={{ flex: '0 0 75%', maxWidth: '260px' }}
+              >
+                <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+                  <Icon size={20} className="text-accent" />
+                </div>
+                <h3 className="font-heading font-semibold text-ink text-[16px] mb-2 leading-tight">
+                  {p.title}
+                </h3>
+                <p className="text-text-dim text-[13px] leading-relaxed">{p.desc}</p>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
           {pillars.map((p) => {
             const Icon = p.icon
             return (

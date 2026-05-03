@@ -86,7 +86,7 @@ export default function ContactSection() {
             </div>
 
             {/* Map embed */}
-            <div className="mt-8 w-full h-[220px] rounded-xl overflow-hidden border border-bg-tertiary">
+            <div className="mt-8 w-full h-[180px] md:h-[220px] rounded-xl overflow-hidden border border-bg-tertiary">
               <iframe
                 src="https://maps.google.com/maps?q=1184+Nguyen+Van+Tao,+Hiep+Phuoc,+HCMC&output=embed"
                 width="100%"

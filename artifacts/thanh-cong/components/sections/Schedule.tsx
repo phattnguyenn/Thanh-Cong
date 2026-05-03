@@ -54,7 +54,7 @@ export default function Schedule() {
           />
 
           {/* Top: CTA */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10 md:p-14 lg:p-16">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 p-5 sm:p-10 md:p-14 lg:p-16">
             {/* Left — eyebrow + headline + sub */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 mb-5 md:mb-7 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
@@ -107,7 +107,7 @@ export default function Schedule() {
                   href="https://zalo.me/0867741919"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-all hover:shadow-lg hover:shadow-accent/30"
+                  className="press group flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-all hover:shadow-lg hover:shadow-accent/30"
                 >
                   <MessageCircle size={16} />
                   Chat Zalo
@@ -115,7 +115,7 @@ export default function Schedule() {
                 </a>
                 <a
                   href="tel:0867741919"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
+                  className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
                 >
                   <Phone size={16} />
                   Gọi Ngay

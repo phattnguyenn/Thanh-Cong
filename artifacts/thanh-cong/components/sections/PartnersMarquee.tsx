@@ -22,6 +22,7 @@ function LogoTrack({ ariaHidden = false }: { ariaHidden?: boolean }) {
             alt={p.alt}
             className="object-contain h-10 md:h-16 w-auto select-none"
             draggable={false}
+            loading="lazy"
           />
         </div>
       ))}

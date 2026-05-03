@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
+import Image from 'next/image'
 import { X, Phone, MessageCircle, ArrowUp, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
 
@@ -188,31 +189,49 @@ export default function PopupSystem() {
           <div className={`${cardBase} overflow-hidden`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setExitOpen(false)}
-              className="absolute top-4 right-4 z-10 text-white hover:text-white/80 transition-colors"
+              className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
+              aria-label="Đóng"
             >
-              <X size={20} />
+              <X size={16} />
             </button>
-            <div
-              className="relative h-48"
-              style={{
-                backgroundImage: 'url(/images/popup-fleet.png)',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bg-primary" />
+
+            {/* Image — focal */}
+            <div className="relative h-56 w-full overflow-hidden">
+              <Image
+                src="/images/hero-fleet.png"
+                alt="Đội xe Thành Công"
+                fill
+                className="object-cover"
+                sizes="448px"
+                priority={false}
+              />
+              {/* Subtle bottom fade for legibility, not full white-out */}
+              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-bg-primary to-transparent" />
+
+              {/* Eyebrow on image */}
+              <div className="absolute top-5 left-6 inline-flex items-center gap-2 bg-accent text-white px-3 py-1.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span className="font-mono text-[11px] uppercase tracking-widest">
+                  Còn 3 chỗ tháng 5
+                </span>
+              </div>
             </div>
-            <div className="p-8 pt-4">
-              <h3 className="font-heading font-semibold text-ink text-2xl mb-6 leading-tight">
+
+            {/* Body */}
+            <div className="px-8 pt-6 pb-8">
+              <h3 className="font-heading font-semibold text-ink text-[26px] mb-3 leading-tight">
                 Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 5
               </h3>
-              <div className="flex flex-col gap-3">
+              <p className="text-text-dim text-[14px] leading-relaxed mb-6">
+                Khai giảng 12/05/2026 — đăng ký ngay để nhận ưu đãi học phí trả góp 0% lãi suất.
+              </p>
+              <div className="flex flex-col gap-2">
                 <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
                   Giữ Chỗ Cho Tôi
                 </PillButton>
                 <button
                   onClick={() => setExitOpen(false)}
-                  className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
+                  className="font-mono text-[11px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
                 >
                   Để Tháng 6 Tính
                 </button>

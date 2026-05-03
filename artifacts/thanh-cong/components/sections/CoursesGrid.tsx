@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import RevealText from '@/components/RevealText'
-import PillButton from '@/components/PillButton'
 
 const courses = [
   {
@@ -60,13 +59,13 @@ export default function CoursesGrid() {
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
               03 Khóa Đào Tạo
             </span>
           </div>
           <RevealText className="mb-6">
             <h2
-              className="font-heading font-semibold text-white"
+              className="font-heading font-semibold text-ink"
               style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
             >
               Chọn Hạng Bằng Lái<br />Phù Hợp Với Bạn
@@ -101,20 +100,20 @@ export default function CoursesGrid() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
-                    <div className="absolute inset-0 bg-bg-primary/30 group-hover:bg-transparent transition-colors duration-500" />
+                    <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500" />
                   </div>
 
                   {/* Body */}
                   <div className="p-8">
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="font-mono text-[12px] text-white tracking-[0.08em]">
+                      <span className="font-mono text-[12px] text-ink tracking-[0.08em]">
                         {course.number}
                       </span>
                       <span className="font-mono text-[12px] text-text-dim tracking-[0.08em] uppercase">
                         / {course.title}
                       </span>
                     </div>
-                    <h3 className="font-heading font-semibold text-white text-2xl mb-2 leading-tight">
+                    <h3 className="font-heading font-semibold text-ink text-2xl mb-2 leading-tight">
                       {course.title}
                     </h3>
                     <p className="text-text-dim text-[14px] mb-6">{course.subtitle}</p>
@@ -135,11 +134,11 @@ export default function CoursesGrid() {
                         <Clock size={14} className="text-text-dim" />
                         <span className="font-mono text-[11px] uppercase tracking-widest text-text-dim">
                           Thời gian:{' '}
-                          <span className="text-white">{course.duration}</span>
+                          <span className="text-ink">{course.duration}</span>
                         </span>
                       </div>
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <ArrowUpRight size={18} className="text-white" />
+                        <ArrowUpRight size={18} className="text-ink" />
                       </div>
                     </div>
                   </div>

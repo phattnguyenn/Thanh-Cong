@@ -35,7 +35,7 @@ function useCountdown() {
 function CountdownBlock({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center gap-1 min-w-[52px]">
-      <span className="font-heading font-semibold text-white leading-none" style={{ fontSize: '48px' }}>
+      <span className="font-heading font-semibold text-ink leading-none" style={{ fontSize: '48px' }}>
         {String(value).padStart(2, '0')}
       </span>
       <span className="font-mono text-[10px] uppercase tracking-widest text-text-dim">{label}</span>
@@ -120,9 +120,9 @@ export default function PopupSystem() {
   }, [])
 
   const modalBase =
-    'fixed inset-0 z-[200] flex items-center justify-center p-4 bg-bg-primary/80 backdrop-blur-sm'
+    'fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm'
   const cardBase =
-    'relative bg-bg-secondary rounded-3xl border border-bg-tertiary shadow-2xl w-full max-w-md'
+    'relative bg-bg-primary rounded-3xl border border-bg-tertiary shadow-2xl w-full max-w-md'
 
   const circumference = 2 * Math.PI * 18
   const dashOffset = circumference - (scrollProgress / 100) * circumference
@@ -135,11 +135,11 @@ export default function PopupSystem() {
           <div className={`${cardBase} p-10`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setMainOpen(false)}
-              className="absolute top-4 right-4 text-text-dim hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-text-dim hover:text-ink transition-colors"
             >
               <X size={20} />
             </button>
-            <h3 className="font-heading font-semibold text-white text-[28px] mb-6 leading-tight">
+            <h3 className="font-heading font-semibold text-ink text-[28px] mb-6 leading-tight">
               Lớp Tháng 3 Đang Được Lấp Đầy
             </h3>
 
@@ -159,11 +159,11 @@ export default function PopupSystem() {
             {/* Countdown */}
             <div className="flex items-center gap-4 mb-8">
               <CountdownBlock value={countdown.days} label="Ngày" />
-              <span className="text-white font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.hours} label="Giờ" />
-              <span className="text-white font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.minutes} label="Phút" />
-              <span className="text-white font-heading text-2xl mb-4">:</span>
+              <span className="text-ink font-heading text-2xl mb-4">:</span>
               <CountdownBlock value={countdown.seconds} label="Giây" />
             </div>
 
@@ -172,7 +172,7 @@ export default function PopupSystem() {
               <input
                 type="tel"
                 placeholder="Nhập số điện thoại..."
-                className="w-full bg-transparent border-b border-bg-tertiary text-white placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors text-[16px]"
+                className="w-full bg-transparent border-b border-bg-tertiary text-ink placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors text-[16px]"
               />
               <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
                 Giữ Chỗ Của Tôi Ngay
@@ -188,7 +188,7 @@ export default function PopupSystem() {
           <div className={`${cardBase} overflow-hidden`} onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setExitOpen(false)}
-              className="absolute top-4 right-4 z-10 text-text-dim hover:text-white transition-colors"
+              className="absolute top-4 right-4 z-10 text-white hover:text-white/80 transition-colors"
             >
               <X size={20} />
             </button>
@@ -200,10 +200,10 @@ export default function PopupSystem() {
                 backgroundPosition: 'center',
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bg-secondary" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bg-primary" />
             </div>
             <div className="p-8 pt-4">
-              <h3 className="font-heading font-semibold text-white text-2xl mb-6 leading-tight">
+              <h3 className="font-heading font-semibold text-ink text-2xl mb-6 leading-tight">
                 Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 3
               </h3>
               <div className="flex flex-col gap-3">
@@ -212,7 +212,7 @@ export default function PopupSystem() {
                 </PillButton>
                 <button
                   onClick={() => setExitOpen(false)}
-                  className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-white transition-colors text-center py-2"
+                  className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-ink transition-colors text-center py-2"
                 >
                   Để Tháng 4 Tính
                 </button>
@@ -225,25 +225,25 @@ export default function PopupSystem() {
       {/* Sticky Bottom Bar */}
       {stickyVisible && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/90 backdrop-blur-xl border-t border-accent"
+          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
           style={{ padding: '12px clamp(24px, 5vw, 80px)' }}
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse flex-shrink-0" />
-              <p className="font-mono text-[12px] uppercase tracking-widest text-white hidden sm:block">
+              <p className="font-mono text-[12px] uppercase tracking-widest text-ink hidden sm:block">
                 Còn 3 chỗ tháng 3 — Khai giảng 10/03/2026
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-white sm:hidden">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-ink sm:hidden">
                 Còn 3 chỗ — 10/03
               </p>
             </div>
             <div className="flex items-center gap-4">
               <div className="hidden md:flex items-center gap-3 font-mono text-[13px] text-text-dim">
                 <span>{String(countdown.days).padStart(2,'0')}d</span>
-                <span className="text-white">:</span>
+                <span className="text-ink">:</span>
                 <span>{String(countdown.hours).padStart(2,'0')}h</span>
-                <span className="text-white">:</span>
+                <span className="text-ink">:</span>
                 <span>{String(countdown.minutes).padStart(2,'0')}m</span>
               </div>
               <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>
@@ -287,7 +287,7 @@ export default function PopupSystem() {
         {scrollToTopVisible && (
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="relative w-12 h-12 rounded-full bg-bg-secondary border border-bg-tertiary flex items-center justify-center text-white hover:border-accent transition-all duration-300"
+            className="relative w-12 h-12 rounded-full bg-bg-primary border border-bg-tertiary flex items-center justify-center text-ink hover:border-accent transition-all duration-300 shadow-md"
             aria-label="Scroll to top"
           >
             <svg
@@ -301,7 +301,7 @@ export default function PopupSystem() {
                 cy="24"
                 r="18"
                 fill="none"
-                stroke="#46403F"
+                stroke="#E7E5E4"
                 strokeWidth="2"
               />
               <circle

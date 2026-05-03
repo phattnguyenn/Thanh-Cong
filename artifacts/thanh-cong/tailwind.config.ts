@@ -9,14 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'bg-primary': '#1C1817',
-        'bg-secondary': '#363130',
-        'bg-tertiary': '#46403F',
+        'bg-primary': '#FAFAF9',
+        'bg-secondary': '#F5F5F4',
+        'bg-tertiary': '#E7E5E4',
         accent: '#DA251D',
         'accent-hover': '#E84238',
-        'text-muted': '#CFCACA',
-        'text-dim': '#9E9694',
+        ink: '#0F0E0D',
+        'text-muted': '#3C3937',
+        'text-dim': '#78716C',
         'gold-accent': '#F0A500',
+        'dark-bg': '#1C1817',
+        'dark-card': '#363130',
+        'dark-border': '#46403F',
       },
       fontFamily: {
         heading: ['var(--font-urbanist)', 'sans-serif'],

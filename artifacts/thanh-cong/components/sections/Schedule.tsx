@@ -16,14 +16,14 @@ export default function Schedule() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Lịch Khai Giảng
           </span>
         </div>
 
         <RevealText className="mb-16 max-w-2xl">
           <h2
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Luôn Có Lớp Học Phù Hợp Với Thời Gian Của Bạn
@@ -31,7 +31,7 @@ export default function Schedule() {
         </RevealText>
 
         {/* Table */}
-        <div className="rounded-2xl border border-bg-tertiary overflow-hidden">
+        <div className="rounded-2xl border border-bg-tertiary overflow-hidden bg-bg-primary">
           {/* Header */}
           <div className="grid grid-cols-4 gap-4 px-8 py-4 border-b border-bg-tertiary">
             {['Ngày', 'Khóa Học', 'Trạng Thái', ''].map((h) => (
@@ -44,16 +44,16 @@ export default function Schedule() {
           {schedules.map((row, i) => (
             <div
               key={i}
-              className="group grid grid-cols-4 gap-4 items-center px-8 py-6 border-b border-bg-tertiary last:border-b-0 hover:bg-bg-primary/50 transition-colors duration-200 relative"
+              className="group grid grid-cols-4 gap-4 items-center px-8 py-6 border-b border-bg-tertiary last:border-b-0 hover:bg-bg-secondary transition-colors duration-200 relative"
             >
               {/* Active dot */}
               <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-accent rounded-r opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
-              <span className="font-mono text-white text-[15px] tracking-wider">{row.date}</span>
-              <span className="font-heading font-semibold text-white text-[16px]">{row.course}</span>
+              <span className="font-mono text-ink text-[15px] tracking-wider">{row.date}</span>
+              <span className="font-heading font-semibold text-ink text-[16px]">{row.course}</span>
               <span
                 className="font-mono text-[12px] uppercase tracking-widest"
-                style={{ color: row.status === 'filling' ? '#F0A500' : '#9CE3B4' }}
+                style={{ color: row.status === 'filling' ? '#B45309' : '#15803D' }}
               >
                 {row.statusLabel} {row.status === 'available' ? '✓' : '⚠'}
               </span>

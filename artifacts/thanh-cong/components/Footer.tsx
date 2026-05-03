@@ -3,10 +3,10 @@ import { Facebook, MessageCircle, Phone } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="bg-bg-primary" style={{ paddingTop: 'clamp(80px, 12vw, 120px)', paddingBottom: '48px' }}>
+    <footer className="bg-dark-bg" style={{ paddingTop: 'clamp(80px, 12vw, 120px)', paddingBottom: '48px' }}>
       <div className="container-wide">
         {/* Giant Title */}
-        <div className="mb-16 pb-16 border-b border-bg-tertiary">
+        <div className="mb-16 pb-16 border-b border-dark-border">
           <div className="flex flex-wrap items-end gap-3">
             <h2
               className="font-heading font-semibold text-white leading-none tracking-tight"
@@ -26,16 +26,16 @@ export default function Footer() {
         {/* 4-col grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
-            <p className="text-text-muted text-[15px] leading-relaxed mb-4">
+            <p className="text-white/80 text-[15px] leading-relaxed mb-4">
               Trung Tâm Giáo Dục Nghề Nghiệp Lái Xe Thành Công
             </p>
-            <p className="font-mono text-[11px] text-text-dim uppercase tracking-widest leading-relaxed">
+            <p className="font-mono text-[11px] text-white/50 uppercase tracking-widest leading-relaxed">
               Quyết định thành lập số 773 — UBND TP.HCM — 27/02/2009
             </p>
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-dim mb-6">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50 mb-6">
               Điều Hướng
             </h4>
             <nav className="flex flex-col gap-3">
@@ -49,7 +49,7 @@ export default function Footer() {
                 <Link
                   key={label}
                   href={href}
-                  className="text-text-muted hover:text-white transition-colors text-[14px]"
+                  className="text-white/80 hover:text-white transition-colors text-[14px]"
                 >
                   {label}
                 </Link>
@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-dim mb-6">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50 mb-6">
               Khóa Học
             </h4>
             <nav className="flex flex-col gap-3">
@@ -71,7 +71,7 @@ export default function Footer() {
                 <Link
                   key={label}
                   href={href}
-                  className="text-text-muted hover:text-white transition-colors text-[14px]"
+                  className="text-white/80 hover:text-white transition-colors text-[14px]"
                 >
                   {label}
                 </Link>
@@ -80,7 +80,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-text-dim mb-6">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50 mb-6">
               Liên Hệ
             </h4>
             <div className="flex flex-col gap-4">
@@ -94,7 +94,7 @@ export default function Footer() {
                 href="https://maps.google.com/?q=1184+Nguyen+Van+Tao+Long+Thoi+Nha+Be+TPHCM"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text-muted text-[14px] leading-relaxed hover:text-white transition-colors"
+                className="text-white/80 text-[14px] leading-relaxed hover:text-white transition-colors"
               >
                 1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM
               </a>
@@ -103,7 +103,7 @@ export default function Footer() {
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-dark-border flex items-center justify-center text-white/60 hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <Facebook size={15} />
                 </a>
@@ -111,13 +111,13 @@ export default function Footer() {
                   href="https://zalo.me/0867741919"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-dark-border flex items-center justify-center text-white/60 hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <MessageCircle size={15} />
                 </a>
                 <a
                   href="tel:0867741919"
-                  className="w-9 h-9 rounded-full border border-bg-tertiary flex items-center justify-center text-text-dim hover:border-accent hover:text-white transition-all duration-300"
+                  className="w-9 h-9 rounded-full border border-dark-border flex items-center justify-center text-white/60 hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <Phone size={15} />
                 </a>
@@ -127,11 +127,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-bg-tertiary pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim">
+        <div className="border-t border-dark-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">
             © 2026 Trung Tâm Thành Công
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim text-center">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-white/50 text-center">
             Được Cấp Phép Bộ GTVT · Đã Thông Báo Bộ Công Thương
           </p>
         </div>

@@ -14,7 +14,7 @@ export default function TrustTicker() {
       <Marquee
         items={items}
         speed="slow"
-        itemClassName="font-heading font-semibold text-white text-2xl md:text-3xl"
+        itemClassName="font-heading font-semibold text-ink text-2xl md:text-3xl"
       />
     </div>
   )

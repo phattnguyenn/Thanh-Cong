@@ -20,6 +20,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -27,7 +28,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'backdrop-blur-xl bg-bg-primary/70' : ''
+        scrolled ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
       }`}
     >
       <div className="container-wide flex items-center justify-between h-20">
@@ -49,7 +50,9 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="group relative font-mono text-[12px] uppercase tracking-[0.08em] text-text-dim hover:text-white transition-colors duration-200"
+              className={`group relative font-mono text-[12px] uppercase tracking-[0.08em] transition-colors duration-200 ${
+                scrolled ? 'text-text-muted hover:text-ink' : 'text-white/90 hover:text-white'
+              }`}
             >
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent scale-0 group-hover:scale-100 transition-transform duration-200" />
@@ -69,7 +72,7 @@ export default function Header() {
 
         {/* Mobile Menu Button */}
         <button
-          className="lg:hidden text-white p-2"
+          className={`lg:hidden p-2 ${scrolled ? 'text-ink' : 'text-white'}`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
         >
@@ -85,7 +88,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-mono text-[13px] uppercase tracking-[0.08em] text-text-muted hover:text-white transition-colors flex items-center gap-2"
+                className="font-mono text-[13px] uppercase tracking-[0.08em] text-text-muted hover:text-ink transition-colors flex items-center gap-2"
                 onClick={() => setMobileOpen(false)}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />

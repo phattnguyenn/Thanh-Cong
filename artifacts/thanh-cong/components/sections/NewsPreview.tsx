@@ -43,14 +43,14 @@ export default function NewsPreview() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Tin Tức
           </span>
         </div>
 
         <RevealText className="mb-16">
           <h2
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Cập Nhật Mới Nhất
@@ -71,7 +71,7 @@ export default function NewsPreview() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 25vw"
                     />
-                    <div className="absolute inset-0 bg-bg-primary/30 group-hover:bg-transparent transition-colors duration-500" />
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
                   </div>
 
                   {/* Body */}
@@ -80,7 +80,7 @@ export default function NewsPreview() {
                       {item.date}
                     </p>
                     <h3
-                      className="font-heading font-semibold text-white text-[17px] leading-tight mb-3 line-clamp-2"
+                      className="font-heading font-semibold text-ink text-[17px] leading-tight mb-3 line-clamp-2"
                     >
                       {item.title}
                     </h3>

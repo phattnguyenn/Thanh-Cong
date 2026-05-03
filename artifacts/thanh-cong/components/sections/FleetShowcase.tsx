@@ -38,14 +38,14 @@ export default function FleetShowcase() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Cơ Sở &amp; Đội Xe
           </span>
         </div>
 
         <RevealText className="mb-16 max-w-3xl">
           <h2
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Sân Tập Hiện Đại,<br />Xe Đời Mới Nhất
@@ -65,12 +65,12 @@ export default function FleetShowcase() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
               <div className="absolute inset-0 p-6 flex flex-col justify-end">
                 <h3 className="font-heading font-semibold text-white text-xl mb-1 leading-tight">
                   {tile.title}
                 </h3>
-                <p className="text-text-dim text-[13px] leading-relaxed">{tile.caption}</p>
+                <p className="text-white/80 text-[13px] leading-relaxed">{tile.caption}</p>
               </div>
             </div>
           ))}

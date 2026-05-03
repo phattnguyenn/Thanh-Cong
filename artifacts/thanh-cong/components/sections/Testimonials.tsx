@@ -36,14 +36,14 @@ export default function Testimonials() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Học Viên Nói Gì
           </span>
         </div>
 
         <RevealText className="mb-16 max-w-2xl">
           <h2
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Câu Chuyện Thật<br />Từ Học Viên Thành Công
@@ -61,17 +61,17 @@ export default function Testimonials() {
                 <div className="relative bg-bg-secondary rounded-2xl p-10 md:p-12 border border-bg-tertiary h-full">
                   {/* Giant quote mark */}
                   <span
-                    className="absolute top-4 right-6 font-heading font-semibold text-white leading-none pointer-events-none"
+                    className="absolute top-4 right-6 font-heading font-semibold text-ink leading-none pointer-events-none"
                     style={{ fontSize: '120px', opacity: 0.08 }}
                     aria-hidden
                   >
                     "
                   </span>
-                  <p className="font-heading text-white text-xl leading-relaxed mb-10 relative z-10">
+                  <p className="font-heading text-ink text-xl leading-relaxed mb-10 relative z-10">
                     "{t.quote}"
                   </p>
                   <div className="border-t border-bg-tertiary pt-6">
-                    <p className="font-heading font-semibold text-white text-[17px]">{t.name}</p>
+                    <p className="font-heading font-semibold text-ink text-[17px]">{t.name}</p>
                     <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mt-1">
                       {t.role}
                     </p>
@@ -89,7 +89,7 @@ export default function Testimonials() {
             className="group inline-flex items-center gap-1 cursor-pointer"
             aria-label="Previous"
           >
-            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-white group-hover:border-accent transition-all duration-300 group-hover:scale-110">
+            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300 group-hover:scale-110">
               <ArrowLeft size={17} />
             </span>
           </button>
@@ -98,7 +98,7 @@ export default function Testimonials() {
             className="group inline-flex items-center gap-1 cursor-pointer"
             aria-label="Next"
           >
-            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-white group-hover:border-accent transition-all duration-300 group-hover:scale-110">
+            <span className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-bg-tertiary text-ink group-hover:border-accent transition-all duration-300 group-hover:scale-110">
               <ArrowRight size={17} />
             </span>
           </button>

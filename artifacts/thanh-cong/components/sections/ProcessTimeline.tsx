@@ -51,7 +51,7 @@ export default function ProcessTimeline() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-10">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Quy Trình Đào Tạo
           </span>
         </div>
@@ -61,7 +61,7 @@ export default function ProcessTimeline() {
           <div className="lg:sticky lg:top-24 lg:self-start">
             <RevealText className="mb-6">
               <h2
-                className="font-heading font-semibold text-white leading-none"
+                className="font-heading font-semibold text-ink leading-none"
                 style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', letterSpacing: '-0.015em' }}
               >
                 Hành Trình<br />8 Bước Đến<br />Bằng Lái
@@ -88,7 +88,7 @@ export default function ProcessTimeline() {
                 >
                   {/* Circle */}
                   <div className="relative z-10 flex-shrink-0">
-                    <div className="w-14 h-14 rounded-full border border-bg-tertiary bg-bg-secondary flex items-center justify-center group-hover:border-accent group-hover:bg-accent transition-all duration-300">
+                    <div className="w-14 h-14 rounded-full border border-bg-tertiary bg-bg-primary flex items-center justify-center group-hover:border-accent group-hover:bg-accent transition-all duration-300">
                       <span className="font-mono text-[13px] text-text-dim group-hover:text-white transition-colors duration-300">
                         {step.n}
                       </span>
@@ -97,7 +97,7 @@ export default function ProcessTimeline() {
 
                   {/* Content */}
                   <div className="pt-3 pb-2">
-                    <h3 className="font-heading font-semibold text-white text-xl mb-2 leading-tight">
+                    <h3 className="font-heading font-semibold text-ink text-xl mb-2 leading-tight">
                       {step.title}
                     </h3>
                     <p className="text-text-dim text-[15px] leading-relaxed">{step.desc}</p>

@@ -44,7 +44,7 @@ export default function ContactSection() {
   }
 
   const inputCls =
-    'w-full bg-transparent border-0 border-b border-bg-tertiary text-white text-[16px] placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors duration-300 font-body'
+    'w-full bg-transparent border-0 border-b border-bg-tertiary text-ink text-[16px] placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors duration-300 font-body'
   const inputProps = { suppressHydrationWarning: true, autoComplete: 'off' as const }
   const labelCls = 'font-mono text-[11px] uppercase tracking-widest text-text-dim block mb-2'
 
@@ -56,14 +56,14 @@ export default function ContactSection() {
           <div>
             <div className="flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+              <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
                 Đăng Ký Tư Vấn
               </span>
             </div>
 
             <RevealText className="mb-8">
               <h2
-                className="font-heading font-semibold text-white"
+                className="font-heading font-semibold text-ink"
                 style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
               >
                 Một Quyết Định Thay Đổi Sự Tự Do Di Chuyển
@@ -85,18 +85,18 @@ export default function ContactSection() {
 
             <div className="flex flex-col gap-4 pt-8 border-t border-bg-tertiary">
               <div className="flex items-center gap-3">
-                <Phone size={16} className="text-white flex-shrink-0" />
+                <Phone size={16} className="text-accent flex-shrink-0" />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Hotline
                   </p>
-                  <a href="tel:0867741919" className="font-heading font-semibold text-white text-xl hover:text-white transition-colors">
+                  <a href="tel:0867741919" className="font-heading font-semibold text-ink text-xl hover:text-accent transition-colors">
                     0867 741 919
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin size={16} className="text-white flex-shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-accent flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Địa Chỉ
@@ -115,9 +115,9 @@ export default function ContactSection() {
               {formState === 'success' ? (
                 <div className="flex flex-col items-center justify-center text-center py-12">
                   <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                    <ArrowUpRight size={28} className="text-white" />
+                    <ArrowUpRight size={28} className="text-accent" />
                   </div>
-                  <h3 className="font-heading font-semibold text-white text-2xl mb-3">
+                  <h3 className="font-heading font-semibold text-ink text-2xl mb-3">
                     Đăng Ký Thành Công!
                   </h3>
                   <p className="text-text-muted text-[16px]">
@@ -173,11 +173,11 @@ export default function ContactSection() {
                       onChange={handleChange}
                       className={`${inputCls} cursor-pointer`}
                     >
-                      <option value="" className="bg-bg-secondary">Chọn khóa học</option>
-                      <option value="B Tự Động" className="bg-bg-secondary">B Tự Động</option>
-                      <option value="B Cơ Khí" className="bg-bg-secondary">B Cơ Khí</option>
-                      <option value="C1" className="bg-bg-secondary">C1</option>
-                      <option value="Chưa quyết định" className="bg-bg-secondary">Chưa quyết định</option>
+                      <option value="">Chọn khóa học</option>
+                      <option value="B Tự Động">B Tự Động</option>
+                      <option value="B Cơ Khí">B Cơ Khí</option>
+                      <option value="C1">C1</option>
+                      <option value="Chưa quyết định">Chưa quyết định</option>
                     </select>
                   </div>
                   <div>
@@ -195,7 +195,7 @@ export default function ContactSection() {
                   </div>
 
                   {formState === 'error' && (
-                    <p className="text-red-400 font-mono text-[12px]">
+                    <p className="text-red-600 font-mono text-[12px]">
                       Có lỗi xảy ra. Vui lòng thử lại hoặc gọi hotline.
                     </p>
                   )}

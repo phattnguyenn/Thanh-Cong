@@ -38,7 +38,7 @@ export default function WhyUsStats() {
       <div className="container-wide">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
+          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
             Vì Sao Chọn Thành Công
           </span>
         </div>
@@ -46,15 +46,15 @@ export default function WhyUsStats() {
         {/* H2 */}
         <RevealText className="mb-16 max-w-3xl">
           <h2
-            className="font-heading font-semibold text-white leading-none"
+            className="font-heading font-semibold text-ink leading-none"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.0, letterSpacing: '-0.015em' }}
           >
             Tại Sao Hơn 10.000<br />Học Viên Tin Chọn Thành Công?
           </h2>
         </RevealText>
 
-        {/* Stats row — no motion wrapper to guarantee visibility */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-20 border border-bg-tertiary rounded-2xl overflow-hidden">
+        {/* Stats row */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0 mb-20 border border-bg-tertiary rounded-2xl overflow-hidden bg-bg-secondary">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
@@ -63,7 +63,7 @@ export default function WhyUsStats() {
               } ${i >= 2 ? 'border-t lg:border-t-0 border-bg-tertiary' : ''}`}
             >
               <span
-                className="font-heading font-semibold text-white leading-none mb-3"
+                className="font-heading font-semibold text-ink leading-none mb-3"
                 style={{ fontSize: 'clamp(48px, 6vw, 96px)' }}
               >
                 <CountUp end={stat.value} suffix={stat.suffix} />
@@ -85,9 +85,9 @@ export default function WhyUsStats() {
                 className="group bg-bg-secondary rounded-2xl p-8 border border-bg-tertiary hover:border-accent transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <Icon size={24} className="text-white" />
+                  <Icon size={24} className="text-accent" />
                 </div>
-                <h3 className="font-heading font-semibold text-white text-lg mb-3 leading-tight">
+                <h3 className="font-heading font-semibold text-ink text-lg mb-3 leading-tight">
                   {p.title}
                 </h3>
                 <p className="text-text-dim text-[14px] leading-relaxed">{p.desc}</p>

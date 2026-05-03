@@ -42,7 +42,7 @@ export default function PillButton({
           mini ? 'px-4 py-2 text-[11px]' : 'px-7 py-3.5 text-[13px]',
           isPrimary
             ? 'bg-accent text-white'
-            : 'bg-transparent border border-bg-tertiary text-white group-hover:border-accent'
+            : 'bg-transparent border border-bg-tertiary text-ink group-hover:border-accent'
         )}
       >
         {children}
@@ -53,7 +53,7 @@ export default function PillButton({
           mini ? 'w-8 h-8' : 'w-11 h-11',
           isPrimary
             ? 'bg-accent text-white'
-            : 'bg-transparent border border-bg-tertiary text-white group-hover:border-accent'
+            : 'bg-transparent border border-bg-tertiary text-ink group-hover:border-accent'
         )}
       >
         <Icon size={mini ? 13 : 17} />

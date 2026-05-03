@@ -1,22 +1,21 @@
-import { ArrowRight, Phone, Calendar, Clock } from 'lucide-react'
+import { ArrowRight, Phone, Calendar, Clock, MessageCircle } from 'lucide-react'
 import RevealText from '@/components/RevealText'
-import PillButton from '@/components/PillButton'
 
 const highlights = [
   {
     icon: Calendar,
-    title: 'Khai giảng liên tục',
-    desc: 'Mở lớp định kỳ trong tuần — bạn không phải chờ đợi.',
+    title: 'Khai Giảng Liên Tục',
+    desc: 'Mở lớp mới định kỳ — không phải chờ đợi.',
   },
   {
     icon: Clock,
-    title: 'Lịch học linh hoạt',
-    desc: 'Sáng, chiều, tối, cuối tuần — phù hợp với lịch của bạn.',
+    title: 'Lịch Học Linh Hoạt',
+    desc: 'Sáng / chiều / tối / cuối tuần — chọn giờ phù hợp.',
   },
   {
     icon: Phone,
-    title: 'Tư vấn miễn phí',
-    desc: 'Gọi hotline để được xếp lịch học gần nhất với bạn.',
+    title: 'Tư Vấn Miễn Phí',
+    desc: 'Hotline 24/7 — phản hồi trong 15 phút.',
   },
 ]
 
@@ -31,7 +30,7 @@ export default function Schedule() {
           </span>
         </div>
 
-        <RevealText className="mb-16 max-w-3xl">
+        <RevealText className="mb-12 max-w-4xl">
           <h2
             className="font-heading font-semibold text-ink"
             style={{ fontSize: 'clamp(40px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
@@ -40,57 +39,86 @@ export default function Schedule() {
           </h2>
         </RevealText>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* Left: highlights */}
-          <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {highlights.map((h) => {
+        {/* Unified dark panel */}
+        <div className="bg-dark-bg rounded-3xl overflow-hidden">
+          {/* Top: CTA */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-10 md:p-14 lg:p-16">
+            {/* Left — eyebrow + headline + sub */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                <span className="font-mono text-[11px] uppercase tracking-widest text-white/70">
+                  Tư Vấn Miễn Phí 24/7
+                </span>
+              </div>
+              <h3
+                className="font-heading font-semibold text-white leading-[1.1] mb-5"
+                style={{ fontSize: 'clamp(32px, 4vw, 56px)' }}
+              >
+                Gọi Hoặc Nhắn Zalo — Tư Vấn Viên Trả Lời Trong 15 Phút
+              </h3>
+              <p className="text-white/70 text-[16px] leading-relaxed max-w-md">
+                Đội ngũ tư vấn giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu cá nhân.
+              </p>
+            </div>
+
+            {/* Right — hotline + buttons */}
+            <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-12 flex flex-col justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-white/50 mb-3">
+                Hotline
+              </p>
+              <a
+                href="tel:0867741919"
+                className="font-heading font-bold text-white leading-none hover:text-accent transition-colors mb-8 block"
+                style={{ fontSize: 'clamp(36px, 5vw, 64px)', letterSpacing: '-0.02em' }}
+              >
+                0867 741 919
+              </a>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://zalo.me/0867741919"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
+                >
+                  <MessageCircle size={16} />
+                  Chat Zalo
+                  <ArrowRight size={14} />
+                </a>
+                <a
+                  href="tel:0867741919"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
+                >
+                  <Phone size={16} />
+                  Gọi Ngay
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom strip: 3 highlights */}
+          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-white/10">
+            {highlights.map((h, i) => {
               const Icon = h.icon
               return (
                 <div
                   key={h.title}
-                  className="bg-bg-primary rounded-2xl border border-bg-tertiary p-7 flex flex-col"
+                  className={`flex items-start gap-4 p-8 lg:p-10 ${
+                    i < highlights.length - 1 ? 'md:border-r border-white/10' : ''
+                  } ${i > 0 ? 'border-t md:border-t-0 border-white/10' : ''}`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
-                    <Icon size={20} className="text-accent" />
+                  <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                    <Icon size={18} className="text-accent" />
                   </div>
-                  <h3 className="font-heading font-semibold text-ink text-[17px] mb-2 leading-tight">
-                    {h.title}
-                  </h3>
-                  <p className="text-text-dim text-[14px] leading-relaxed">{h.desc}</p>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-heading font-semibold text-white text-[16px] mb-1.5 leading-tight">
+                      {h.title}
+                    </h4>
+                    <p className="text-white/60 text-[13px] leading-relaxed">{h.desc}</p>
+                  </div>
                 </div>
               )
             })}
-          </div>
-
-          {/* Right: CTA card */}
-          <div className="lg:col-span-2">
-            <div className="h-full rounded-2xl bg-dark-bg p-10 flex flex-col justify-between">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-white/60 mb-4">
-                  Tư Vấn Miễn Phí 24/7
-                </p>
-                <h3
-                  className="font-heading font-semibold text-white leading-tight mb-4"
-                  style={{ fontSize: 'clamp(28px, 3vw, 40px)' }}
-                >
-                  Gọi ngay để giữ chỗ lớp gần nhất
-                </h3>
-                <p className="text-white/70 text-[15px] leading-relaxed mb-8">
-                  Đội ngũ tư vấn sẽ giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu của bạn.
-                </p>
-              </div>
-              <div className="flex flex-col gap-4">
-                <a
-                  href="tel:0867741919"
-                  className="font-heading font-semibold text-white text-[36px] leading-none hover:text-accent transition-colors"
-                >
-                  0867 741 919
-                </a>
-                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
-                  Đăng Ký Tư Vấn
-                </PillButton>
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -161,7 +161,7 @@ export const PRACTICE_SCHEDULE = [
 
 export const COMMITMENTS = [
   'Tư vấn miễn phí, không ràng buộc',
-  'Hỗ trợ học phí trả góp linh hoạt',
+  'Học phí công khai, không phát sinh',
   'Bảo hành thi lại miễn phí nếu chưa đậu',
   'Tỷ lệ đậu sát hạch trên 92%',
   'Sân tập riêng tại Hiệp Phước, không di chuyển xa',

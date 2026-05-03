@@ -242,7 +242,7 @@ export default function PopupSystem() {
                 Khoan Đã — Liên Hệ Ngay Để Giữ Chỗ
               </h3>
               <p className="text-text-dim text-[14px] leading-relaxed mb-6">
-                Đăng ký hôm nay để được xếp lịch học sớm nhất và nhận ưu đãi học phí trả góp 0% lãi suất.
+                Đăng ký hôm nay để được xếp lịch học sớm nhất và nhận tư vấn lộ trình học phù hợp.
               </p>
               <div className="flex flex-col gap-2">
                 <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>

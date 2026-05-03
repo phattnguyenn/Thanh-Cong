@@ -33,7 +33,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-4 mb-10">
               {[
                 'Tư vấn hoàn toàn miễn phí, không ràng buộc',
-                'Hỗ trợ học phí trả góp linh hoạt',
+                'Học phí công khai, không phát sinh chi phí ẩn',
                 'Bảo hành thi lại miễn phí nếu chưa đậu',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">

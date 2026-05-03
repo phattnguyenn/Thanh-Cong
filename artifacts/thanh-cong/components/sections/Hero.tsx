@@ -49,9 +49,9 @@ export default function Hero() {
             <h1
               className="font-heading font-bold text-white mb-8"
               style={{
-                fontSize: 'clamp(56px, 10.5vw, 152px)',
+                fontSize: 'clamp(56px, 10vw, 152px)',
                 letterSpacing: '-0.025em',
-                lineHeight: 0.92,
+                lineHeight: 0.9,
               }}
             >
               Hành Trình Đến<br />

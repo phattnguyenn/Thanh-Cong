@@ -1,0 +1,144 @@
+You are a senior frontend designer. Fix the whitespace and visual flow issues across the entire landing page. DO NOT change any text content, colors, fonts, or component logic. Only fix spacing, layout density, and section transitions.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROBLEM SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+The page has excessive vertical whitespace between and within sections, making it feel disconnected and empty. Fix all of the following:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. GLOBAL SPACING — globals.css / tailwind.config.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Change ALL section vertical padding from clamp(96px, 14vw, 200px) → clamp(64px, 8vw, 120px)
+- This single change affects every section. Apply globally via a CSS variable:
+  :root { --section-py: clamp(64px, 8vw, 120px); }
+  Then replace all instances of the old clamp value with var(--section-py)
+- Between-section gap (where sections are visually adjacent, same bg color): add a connecting element — a 1px divider line color #2E2928 OR merge into one continuous block by removing the gap entirely
+- Eyebrow-to-H2 margin: reduce from whatever it currently is to 12px
+- H2-to-subtitle margin: 16px max
+- Subtitle-to-content gap: 40px (not 64px+)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. HERO SECTION — components/sections/Hero.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+The hero feels empty. Add density without changing the copy:
+
+a) The 3 stat blocks (15+ NĂM | 92% ĐẬU | 4 CƠ SỞ) — move them from "right-middle" to a FULL-WIDTH bar pinned at the BOTTOM of the hero, spanning 100% width, background rgba(28,24,23,0.7) backdrop-blur-md, border-top 1px #46403F, padding 20px 0. Each stat separated by a 1px vertical divider. This fills the bottom dead zone.
+
+b) Add a secondary image column on the RIGHT side of the hero (desktop only, hidden mobile): a tall image strip showing "fleet-red-cars.png" with object-cover, height 100%, width 35vw, clipped with clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%). Overlay gradient left-to-right: from #1C1817 to transparent. This fills the empty right side of the hero.
+
+c) The H1 text: add a thin red underline decoration (2px, color #C8102E, width 60px) below "Tại Đây" — use a ::after pseudo or a <span> with border-bottom
+
+d) Below the subtitle, add a horizontal row of 3 "trust badges" (inline flex, gap 24px, mono 12px, text-dim):
+   [✓ Được cấp phép Sở GTVT]  [✓ Thành lập 2009]  [✓ Cam kết thi lại miễn phí]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. TRUST TICKER — components/sections/TrustTicker.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Remove top/bottom margin entirely. This section must be "glued" directly below the hero with zero gap — it acts as a visual connector.
+- Change bg to #C8102E (accent red) instead of #1C1817 — text white, dot separator changes to white/opacity-50
+- This creates a bold red stripe that visually separates hero from the rest of the page (like a racing stripe)
+- Font size: reduce from 32px to 18px for tighter feel, keep Urbanist 600
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. COURSES GRID — components/sections/CoursesGrid.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Card aspect ratio image: change from 4/5 to 16/9 — the cards are too tall and create too much vertical space
+- Card body padding: reduce from 32px to 24px
+- The 3-column grid gap: keep at 24px but make cards fill the full container width with no side gaps
+- Add a background: section bg should be #363130 (slightly different from #1C1817) to create visual contrast with adjacent sections — this makes the section "pop" instead of blending into void
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. PROCESS TIMELINE — components/sections/ProcessTimeline.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+The timeline feels extremely sparse. Fix:
+- Reduce vertical gap between each step from whatever it is to 32px
+- Step circle: reduce from 56px to 44px
+- The sticky left column (H2 + CTA): add a real image below the CTA button — use "bg-decor-1.png" or "fleet-red-cars.png" as a tall portrait image with rounded-2xl, height ~400px, object-cover. This fills the empty sticky column that currently shows only text.
+- Add a faint background texture to this section: bg-[#1C1817] with a radial-gradient overlay at top-right: radial-gradient(ellipse 600px 600px at 100% 0%, rgba(200,16,46,0.06) 0%, transparent 70%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. WHY US STATS — components/sections/WhyUsStats.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- The giant stat numbers feel isolated. Add a horizontal rule (1px, #2E2928) between the stats row and the 4-card row
+- Reduce gap between H2 and stats from whatever it is to 48px
+- 4-card row: reduce card padding from default to 24px, add border-top 2px #C8102E on each card (top accent line)
+- Section background: alternate to #363130 to break monotony from adjacent sections
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. SCHEDULE — components/sections/Schedule.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Reduce section padding by 30%
+- Add a right-side column beside the table (desktop 2-col grid: table left 60%, right 40%):
+  Right column content:
+  - Box bg #363130 rounded-2xl p-8 border 1px #46403F
+  - Icon Calendar (Lucide, 32px, color #C8102E)
+  - H3 "Không Tìm Được Lịch Phù Hợp?"
+  - Body text-muted "Liên hệ trực tiếp để được tư vấn lịch học riêng theo thời gian biểu của bạn."
+  - Hotline: "0867 741 919" in Urbanist 32px white
+  - PillButton outline "Gọi Ngay"
+  This fills the empty right side and adds a CTA.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. TESTIMONIALS — components/sections/Testimonials.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Show ALL 3 cards simultaneously on desktop (grid-cols-3) instead of carousel
+- Keep carousel only for mobile (grid-cols-1 with embla)
+- Reduce card padding from 48px to 32px
+- Add star rating row (5 stars, color #F0A500, size 16px) above each quote
+- Section bg: #1C1817 with a subtle top border 1px #2E2928
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. CONTACT SECTION — components/sections/ContactSection.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- The left column feels empty after the bullet points. Below the info block (HOTLINE + ADDRESS), add:
+  - A small Google Maps embed OR a static map image placeholder box:
+    <div class="w-full h-[200px] rounded-xl overflow-hidden border border-[#46403F] mt-6">
+      <iframe src="https://maps.google.com/maps?q=1184+Nguyen+Van+Tao,+Nha+Be,+HCMC&output=embed" 
+        width="100%" height="100%" style="border:0" loading="lazy" />
+    </div>
+  This fills dead space and adds real utility.
+- Reduce section-level top padding by 20px
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. NEWS PREVIEW — components/sections/NewsPreview.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Change card aspect-ratio from 4/5 to 3/2 — news cards should be landscape, not portrait
+- Section background: #363130 to alternate rhythm
+- Add a "Xem Tất Cả Tin Tức →" PillButton outline centered below the grid
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. PARTNERS MARQUEE — components/sections/PartnersMarquee.tsx  
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Reduce section padding: py-12 max (this is a small connector section, not a hero)
+- Add a border-top and border-bottom 1px #2E2928 to frame it
+- Logo height: keep 64px, but add a subtle bg strip: bg-[#252120] (slightly lighter than bg-primary)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. SECTION TRANSITION CONNECTORS (NEW — add globally)
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Between every pair of adjacent sections that share the same background color (#1C1817), add a subtle visual break. Choose one of these for each transition:
+  Option A: A thin 1px full-width divider: <div class="w-full h-px bg-[#2E2928]" />
+  Option B: A decorative dot row: 5 dots (4px each, color #46403F) centered, gap 8px
+  Option C: Change the section background to alternate between #1C1817 and #363130
+
+Implement Option C as the primary strategy — alternate section backgrounds:
+  Hero: #1C1817 (dark)
+  TrustTicker: #C8102E (red stripe — already done above)
+  CoursesGrid: #363130 (medium)
+  ProcessTimeline: #1C1817 (dark)
+  WhyUsStats: #363130 (medium)
+  Schedule: #1C1817 (dark)
+  Testimonials: #363130 (medium)
+  ContactSection: #1C1817 (dark)
+  NewsPreview: #363130 (medium)
+  PartnersMarquee: #252120 (very dark)
+  Footer: #1C1817 (dark)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Make ALL changes. Do not skip any section.
+- Do NOT change any Vietnamese text content.
+- Do NOT change color palette, font choices, or animation logic.
+- After all changes, run: npm run build — fix any TypeScript errors before finishing.
+- Test at 375px, 768px, 1440px viewport widths mentally and ensure no horizontal overflow.

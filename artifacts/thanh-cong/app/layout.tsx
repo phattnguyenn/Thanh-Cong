@@ -84,13 +84,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="vi"
       className={`${beVietnam.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
+      <body className="bg-bg-primary text-text-muted font-body antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="bg-bg-primary text-text-muted font-body antialiased" suppressHydrationWarning>
         <Header />
         <main>{children}</main>
         <Footer />

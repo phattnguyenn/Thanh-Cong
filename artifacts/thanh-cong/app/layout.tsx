@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
-import { Urbanist, Inter, Sometype_Mono } from 'next/font/google'
+import { Be_Vietnam_Pro, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import PopupSystem from '@/components/PopupSystem'
 
-const urbanist = Urbanist({
-  subsets: ['latin'],
+const beVietnam = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-urbanist',
   display: 'swap',
 })
@@ -17,8 +18,8 @@ const inter = Inter({
   display: 'swap',
 })
 
-const sometypeMono = Sometype_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'vietnamese'],
   variable: '--font-sometype',
   display: 'swap',
 })
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="vi"
-      className={`${urbanist.variable} ${inter.variable} ${sometypeMono.variable}`}
+      className={`${beVietnam.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script

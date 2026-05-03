@@ -1,0 +1,100 @@
+import type { Metadata } from 'next'
+import { Urbanist, Inter, Sometype_Mono } from 'next/font/google'
+import './globals.css'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import PopupSystem from '@/components/PopupSystem'
+
+const urbanist = Urbanist({
+  subsets: ['latin'],
+  variable: '--font-urbanist',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const sometypeMono = Sometype_Mono({
+  subsets: ['latin'],
+  variable: '--font-sometype',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s | Trung Tâm Lái Xe Thành Công',
+    default: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công — TP.HCM',
+  },
+  description:
+    'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. 4 cơ sở Nhà Bè, Tân Bình, Quận 4.',
+  keywords: [
+    'học lái xe TPHCM',
+    'sát hạch GPLX',
+    'bằng lái B1 B2 C1',
+    'trung tâm Thành Công',
+    'đào tạo lái xe Nhà Bè',
+  ],
+  openGraph: {
+    title: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công',
+    description:
+      'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%.',
+    type: 'website',
+    locale: 'vi_VN',
+    siteName: 'Trung Tâm Lái Xe Thành Công',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công',
+    description: 'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DrivingSchool',
+  name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1184 Nguyễn Văn Tạo',
+    addressLocality: 'Long Thới, Nhà Bè',
+    addressRegion: 'TP.HCM',
+    addressCountry: 'VN',
+  },
+  telephone: '+842867741919',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    reviewCount: '1200',
+    bestRating: '5',
+  },
+  foundingDate: '2009-02-27',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="vi"
+      className={`${urbanist.variable} ${inter.variable} ${sometypeMono.variable}`}
+    >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="bg-bg-primary text-text-muted font-body antialiased" suppressHydrationWarning>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <PopupSystem />
+      </body>
+    </html>
+  )
+}

@@ -1,0 +1,347 @@
+Tôi cần bạn tạo MỚI HOÀN TOÀN một dự án Next.js trên Replit để build landing page cho "Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công".
+
+⚠️ STACK BẮT BUỘC — KHÔNG ĐƯỢC SAI:
+- Next.js 14+ App Router + TypeScript + Tailwind CSS + Framer Motion.
+- KHÔNG dùng Vite, CRA, React Router, Wouter, hay bất kỳ template nào khác.
+- Cài: next, react, react-dom, typescript, tailwindcss, framer-motion, lucide-react, clsx, embla-carousel-react.
+- Font qua next/font/google: Urbanist (heading), Inter (body), Sometype Mono (nav/label).
+- lang="vi", mọi ảnh dùng next/image, mọi link nội bộ dùng next/link.
+- Mặc định Server Component; chỉ "use client" khi cần state/animation/event.
+
+🎨 DESIGN SYSTEM — CLONE 100% PHONG CÁCH https://loginord.framer.website/
+
+Đây là yêu cầu QUAN TRỌNG NHẤT. Phong cách phải minimal, tối giản, cinematic, dark mode chủ đạo với accent cam đỏ thương hiệu.
+
+▼ COLOR PALETTE (đặt trong tailwind.config.ts + CSS variables trong globals.css)
+- bg-primary:    #1C1817   (nền chính — đen ngả nâu ấm)
+- bg-secondary:  #363130   (nền card, section phân tách)
+- bg-tertiary:   #46403F   (hover state, border subtle)
+- accent:        #C8102E   (đỏ thương hiệu Thành Công — DÙNG THAY cam #F94006 của loginord, vì brand Thành Công là đỏ crimson)
+- accent-hover:  #E11936
+- text-white:    #FFFFFF
+- text-muted:    #CFCACA
+- text-dim:      #9E9694
+- gold-accent:   #F0A500   (chỉ dùng rất ít cho badge phụ, eyebrow)
+
+⚠️ Lưu ý: KHÔNG dùng cam #F94006 của loginord. Brand Thành Công là ĐỎ #C8102E. Còn lại bê nguyên cấu trúc dark theme + neutral warm như loginord.
+
+▼ TYPOGRAPHY (clone scale của loginord)
+- Heading display (H1 hero): Urbanist 600, font-size clamp(64px, 10vw, 140px), line-height 0.95, letter-spacing -0.02em, color white
+- H2 section: Urbanist 600, clamp(48px, 6vw, 80px), line-height 1.0, letter-spacing -0.01em
+- H3 card: Urbanist 600, 28-36px, line-height 1.1
+- Body: Inter 400, 17-18px, line-height 1.6, color text-muted
+- Eyebrow / nav / label / số liệu: Sometype Mono 400-500, UPPERCASE, 12-14px, letter-spacing 0.08em
+- Tất cả nav link: mono, uppercase, có dot tròn cam #C8102E nhỏ trước chữ khi active/hover
+
+▼ SPACING SYSTEM
+- Section padding dọc: clamp(96px, 14vw, 200px) — RẤT THOÁNG, đây là yếu tố then chốt của style minimal
+- Container max-width: 1440px, padding ngang clamp(24px, 5vw, 80px)
+- Gap card grid: 24px desktop, 16px mobile
+
+▼ BUTTON STYLE — "PILL + ATTACHED ICON" (đặc trưng loginord)
+Tạo component <PillButton variant="primary|outline" icon={ArrowUpRight}>
+Cấu trúc:
+[ pill phần text full bo tròn rounded-full px-7 py-3.5 ] [ một button tròn cùng màu, KÍCH HOẠT RIÊNG, gắn liền bên phải, chứa icon mũi tên ArrowUpRight 20px ]
+- variant primary: nền #C8102E, chữ trắng, icon trong vòng tròn cũng nền #C8102E + icon trắng. Hover: scale icon-circle 1.08, giữ nguyên màu.
+- variant outline: nền transparent, border 1px #46403F, chữ trắng. Icon-circle border riêng. Hover: border chuyển #C8102E.
+- Cả 2 phần (pill text + circle icon) cách nhau ĐÚNG 4px tạo cảm giác "2 viên gắn liền" — đây là dấu nhận diện.
+
+▼ DECORATIVE ARROW PATTERN (chevron strip phía trên hero — bê 100%)
+- Tạo component <ChevronTicker /> — một dải SVG mũi tên ">" lặp ngang vô hạn, opacity 0.15, màu trắng, đặt sticky trên hero behind navbar.
+- Animate: translateX(-100%) loop 40s linear infinite (Framer Motion `animate={{ x: [0, '-50%'] }}`).
+
+▼ NAV BAR (transparent fixed top, blur khi scroll)
+- Bên trái: logo-thanh-cong.png (40px) + chữ "TRUNG TÂM THÀNH CÔNG" (Urbanist 600, white, 18px, letter-spacing 0)
+- Giữa: 6 link mono UPPERCASE 13px: TRANG CHỦ • KHÓA HỌC • QUY TRÌNH • LỊCH KHAI GIẢNG • TIN TỨC • LIÊN HỆ
+  - Hover: slide-in dot tròn nhỏ (#C8102E, 6px) bên trái + underline 1px
+- Bên phải: <PillButton variant="primary" icon={ArrowRight}>Đăng Ký Ngay</PillButton>
+- Khi scroll >20px: thêm backdrop-blur-xl + bg-[#1C1817]/70
+
+▼ MOTION SYSTEM (Framer Motion — clone hệt loginord)
+Tạo file lib/motion.ts export các variants dùng chung:
+- fadeUp: initial { opacity: 0, y: 40 }, whileInView { opacity: 1, y: 0 }, transition { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
+- fadeUpStagger: dùng staggerChildren 0.08 cho parent
+- scaleIn: initial { opacity: 0, scale: 0.94 }, whileInView { opacity: 1, scale: 1 }, transition duration 0.7
+- slideInLeft / slideInRight: ±60px, 0.8s
+- maskReveal: cho chữ heading lớn — dùng clip-path inset(0 100% 0 0) → inset(0 0% 0 0), duration 1.0s ease-out
+- viewport mặc định: { once: true, margin: "-100px" }
+
+Dùng cho:
+- Mỗi heading H1/H2: maskReveal (chữ trượt từ trái sang phải kiểu "wipe")
+- Mỗi paragraph/body: fadeUp delay 0.2s
+- Grid card: fadeUpStagger với children 0.08s
+- Hero image: scale từ 1.1 → 1 trong 1.5s + opacity 0 → 1
+- Số liệu stats: count-up 1.2s khi vào viewport (dùng useMotionValue + animate)
+
+▼ CURSOR & MICRO-INTERACTION
+- Mọi hình ảnh trong card: hover → scale 1.05 trong 0.6s, có overlay đen mờ 20% biến mất
+- Mọi card: hover → translateY(-4px), border chuyển từ #46403F sang #C8102E
+- Link nội bộ trong text: underline-offset 4px, decoration-color #C8102E
+
+▼ IMAGE TREATMENT
+- Hero & section ảnh full-bleed: phủ linear-gradient(180deg, rgba(28,24,23,0.4) 0%, rgba(28,24,23,0.85) 100%) đảm bảo chữ readable
+- Ảnh trong card: object-cover, aspect-ratio 4/3, có overlay #1C1817 mờ 30% mặc định, hover mất overlay
+- Tất cả ảnh dùng next/image với sizes phù hợp + priority cho hero
+
+📁 CẤU TRÚC FILE PHẢI TẠO:
+app/
+  layout.tsx              ← lang="vi", font next/font, metadata gốc, <Header/>, <Footer/>, <PopupSystem/>, JSON-LD DrivingSchool
+  page.tsx                ← Trang chủ "/" — import các section component
+  globals.css             ← Tailwind + CSS variables + reset + scroll-smooth + custom utilities
+  sitemap.ts              ← / + /khoa-hoc/{hang-b1,hang-b2,hang-c} + /tin-tuc + /tin-tuc/[4 slug]
+  robots.ts               ← Allow all + sitemap
+
+components/
+  Header.tsx              ← "use client" — sticky, blur on scroll, mobile drawer
+  Footer.tsx
+  PopupSystem.tsx         ← "use client" — 4 popup (xem mục POPUP)
+  PillButton.tsx          ← Pill + attached circle icon
+  ChevronTicker.tsx       ← "use client" — dải mũi tên loop
+  Marquee.tsx             ← "use client" — generic marquee dùng cho partners
+  CountUp.tsx             ← "use client" — số liệu đếm khi vào viewport
+  RevealText.tsx          ← "use client" — mask reveal cho heading
+
+components/sections/
+  Hero.tsx                ← full-bleed image + chevron ticker + heading lớn
+  TrustTicker.tsx         ← marquee chữ ngang
+  CoursesGrid.tsx         ← 3 card khóa học, hover effect
+  ProcessTimeline.tsx     ← 8 bước — vertical timeline có scroll progress line
+  WhyUsStats.tsx          ← 4 trụ cột + counter số
+  Schedule.tsx            ← bảng lịch khai giảng kiểu danh sách monospace
+  Testimonials.tsx        ← 3 testimonial card layout cinematic
+  ContactSection.tsx      ← form + thông tin trái
+  NewsPreview.tsx         ← 4 card tin
+  PartnersMarquee.tsx     ← 7 logo marquee grayscale → màu khi hover
+
+lib/
+  motion.ts               ← variants Framer Motion dùng chung
+
+public/images/            ← copy 17 ảnh (đã có sẵn theo bảng cuối)
+
+🔍 SEO METADATA
+- app/layout.tsx default: 
+  - title.template: "%s | Trung Tâm Lái Xe Thành Công"
+  - title.default: "Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công — TP.HCM"
+  - description: "Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. 4 cơ sở Nhà Bè, Tân Bình, Quận 4."
+  - keywords: học lái xe TPHCM, sát hạch GPLX, bằng lái B1 B2 C1, trung tâm Thành Công, đào tạo lái xe Nhà Bè
+  - openGraph + twitter card đầy đủ + canonical
+- JSON-LD trong layout: schema.org "DrivingSchool" — name, address (1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM), telephone "+842867741919", aggregateRating 4.8/5 (1200 reviews), foundingDate "2009-02-27"
+
+═══════════════════════════════════════
+NỘI DUNG TRANG CHỦ — GIỮ NGUYÊN VĂN VIỆT, KHÔNG DỊCH, KHÔNG SỬA
+═══════════════════════════════════════
+
+═══ HERO (Hero.tsx) ═══
+Layout: 100vh, dark cinematic
+- Background: <Image src="/images/hero-fleet.png" fill priority /> + linear-gradient overlay nặng phía dưới
+- Top: <ChevronTicker /> chạy ngang phía sau navbar
+- Content căn giữa-trái, padding-left clamp(24px, 5vw, 80px), y-center:
+  - Eyebrow (mono uppercase, có dot tròn cam trước): "● ĐÀO TẠO LÁI XE TP.HCM"
+  - H1 (RevealText, Urbanist 600, clamp 64-140px, line-height 0.95, white):
+    "Hành Trình Đến Bằng Lái Xe Bắt Đầu Tại Đây"
+    (line break sau "Bằng Lái Xe" để tạo 2 dòng đẹp)
+  - Sub (Inter 18px, max-width 560px, color text-muted, fadeUp delay 0.4):
+    "Hơn 15 năm kinh nghiệm đào tạo, tỷ lệ đậu sát hạch trên 92%. Chúng tôi không chỉ dạy lái xe — chúng tôi xây dựng những người lái xe an toàn cho TP.HCM."
+- Bottom-left (absolute bottom 80px):
+  - 2 dòng mono nhỏ: "Tin cậy. Minh bạch. Tận tâm." / "Khai giảng định kỳ tại 4 cơ sở TP.HCM."
+- Bottom-right (absolute bottom 80px right 80px):
+  - <PillButton variant="outline" icon={ArrowRight}>Khám Phá Khóa Học</PillButton>
+- 3 stat block ở góc phải-giữa hero (mono, white, có line-divider giữa):
+  15+ NĂM | 92% ĐẬU | 4 CƠ SỞ
+  Mỗi số dùng <CountUp/>
+
+═══ TRUST TICKER (TrustTicker.tsx) ═══
+Marquee chạy ngang, nền #1C1817, py-6, font Urbanist 600 32px, white, gap 80px, dot cam giữa các item:
+"Thành lập 2009 — 15+ năm hoạt động • Được cấp phép Sở GTVT TP.HCM • Hơn 10.000 học viên đã tốt nghiệp • 4 cơ sở Nhà Bè - Tân Bình - Quận 4 • Tỷ lệ đậu sát hạch trên 92%"
+
+═══ COURSES GRID (CoursesGrid.tsx) ═══
+- Top: eyebrow mono "● 03 KHÓA ĐÀO TẠO" + H2 RevealText "Chọn Hạng Bằng Lái Phù Hợp Với Bạn"
+- Sub: "Từ xe số tự động đến xe tải hạng nặng — chúng tôi có đầy đủ chương trình đào tạo"
+- Grid 3 cột (mobile 1 cột), gap 24px, fadeUpStagger
+- Mỗi card (Link tới /khoa-hoc/{slug}):
+  - bg #363130, rounded-2xl, overflow-hidden, border 1px #46403F
+  - aspect-ratio 4/5 image phía trên với overlay
+  - Body padding 32px:
+    - Mono small: "01 / HẠNG B1" (số thứ tự cam)
+    - H3 Urbanist: tên khóa
+    - Body Inter dim: subtitle
+    - Divider line 1px #46403F
+    - Ul features 4 dòng, mỗi dòng có dot cam 4px
+    - Bottom row: text "THỜI GIAN" mono dim + duration mono white
+    - <PillButton variant="outline" icon={ArrowUpRight}>Tìm Hiểu</PillButton>
+  - Hover: card translateY(-6px), image scale 1.05, border → #C8102E
+  - Card 1 có badge góc trên-phải: "PHỔ BIẾN NHẤT" — pill nhỏ nền #C8102E mono uppercase 11px
+
+3 card NỘI DUNG (giữ nguyên văn):
+1. Hạng B Tự Động → /khoa-hoc/hang-b1, image course-b1-auto.png, badge "PHỔ BIẾN NHẤT"
+   Subtitle: "Xe ô tô số tự động dưới 9 chỗ"
+   Features: "292 giờ học theo chuẩn Bộ GTVT" / "Thực hành tại sân tập đạt chuẩn" / "Cabin điện tử mô phỏng hiện đại" / "Giáo viên chứng chỉ hành nghề quốc gia"
+   Duration: 3–4 THÁNG
+2. Hạng B Cơ Khí → /khoa-hoc/hang-b2, image course-b2-manual.png
+   Subtitle: "Xe ô tô số sàn dưới 9 chỗ"
+   Features: "352 giờ học theo chuẩn Bộ GTVT" / "Luyện kỹ năng sang số thành thạo" / "Thực hành trên xe đời mới nhất" / "Ôn luyện 450 câu lý thuyết pháp luật"
+   Duration: 4–5 THÁNG
+3. Hạng C1 → /khoa-hoc/hang-c, image course-c1-truck.png
+   Subtitle: "Xe tải trọng tải dưới 3,5 tấn"
+   Features: "Đào tạo lái xe tải hạng nhẹ" / "Kỹ năng xử lý xe tải chuyên biệt" / "Sân luyện tập xe tải chuẩn Bộ GTVT" / "Hỗ trợ hồ sơ thi sát hạch trọn gói"
+   Duration: 4–5 THÁNG
+
+═══ PROCESS TIMELINE (ProcessTimeline.tsx) ═══
+Eyebrow "● QUY TRÌNH ĐÀO TẠO"  +  H2 "Hành Trình 8 Bước Đến Bằng Lái"
+Layout: vertical timeline 2 cột:
+- Cột trái sticky: H2 + sub mô tả + <PillButton outline>Đăng Ký Ngay</PillButton>
+- Cột phải: 8 step nối nhau bằng line dọc 1px #46403F, mỗi step có circle 56px số mono trong vòng tròn (active state: nền #C8102E khi scroll vào viewport — dùng useScroll/useTransform tạo progress line từ trên xuống đè màu #C8102E lên line #46403F).
+Mỗi step: H3 + paragraph (giữ nguyên văn):
+1. Thủ Tục Đăng Ký — Điền form đăng ký, nộp hồ sơ, chọn lịch khai giảng phù hợp với lịch cá nhân.
+2. Nộp & Xử Lý Hồ Sơ — Trung tâm tiếp nhận và hoàn tất xử lý hồ sơ trong vòng 2–3 ngày làm việc.
+3. Nhận Thông Tin Lớp — Xác nhận lịch học, nhận tài liệu và thông tin lớp học đầy đủ.
+4. Học Lý Thuyết — Ôn 450 câu hỏi pháp luật giao thông, học trực tiếp kết hợp ứng dụng ôn tập.
+5. Học Cabin Điện Tử — Luyện lái xe mô phỏng trong cabin điện tử hiện đại trước khi ra sân thật.
+6. Học Thực Hành — Thực hành lái xe trên sân tập đạt chuẩn với giáo viên dày dạn kinh nghiệm.
+7. Thi Tốt Nghiệp — Thi đánh giá kỹ năng nội bộ trước khi đăng ký thi sát hạch chính thức.
+8. Thi Sát Hạch — Thi tại Trung tâm sát hạch, nhận bằng lái xe ngay sau khi đậu.
+
+═══ WHY US STATS (WhyUsStats.tsx) ═══
+2 hàng:
+- Hàng 1: H2 "Tại Sao Hơn 10.000 Học Viên Tin Chọn Thành Công?"
+- Hàng 2: 4 cột stat lớn (Urbanist 600, 80-120px, white, có CountUp):
+  10.000+ | 92% | 15+ | 4
+  Caption mono dim dưới mỗi số: HỌC VIÊN TỐT NGHIỆP | TỶ LỆ ĐẬU | NĂM KINH NGHIỆM | CƠ SỞ TP.HCM
+- Hàng 3: 4 card mô tả 4 trụ cột (grid 4 cột desktop, mỗi card có icon Lucide 32px cam, H3, paragraph):
+  - Cơ Sở Vật Chất Hiện Đại (icon Building2): "Sân tập đạt chuẩn Bộ GTVT, trang bị cabin điện tử mô phỏng, xe học đời mới nhất."
+  - Đội Ngũ Giáo Viên Giàu Kinh Nghiệm (icon GraduationCap): "100% giáo viên có chứng chỉ hành nghề quốc gia, kinh nghiệm giảng dạy trên 5 năm."
+  - Tỷ Lệ Đậu Sát Hạch Cao (icon Trophy): "Hơn 92% học viên đậu sát hạch ngay lần thi đầu tiên — chúng tôi cam kết chất lượng đầu ra."
+  - 4 Cơ Sở Thuận Tiện Đi Lại (icon MapPin): "Nhà Bè, Tân Bình, Quận 4 — dễ dàng tiếp cận từ mọi quận trong TP.HCM."
+
+═══ SCHEDULE (Schedule.tsx) ═══
+Eyebrow "● LỊCH KHAI GIẢNG"  +  H2 "Luôn Có Lớp Học Phù Hợp Với Thời Gian Của Bạn"
+Layout: bảng monospace minimal, mỗi dòng border-bottom 1px #46403F, padding y 24px:
+| 10/03 | B Tự Động | Còn chỗ ✓ | <PillButton outline mini>Đăng Ký</PillButton> |
+| 15/03 | B Cơ Khí  | Còn chỗ ✓ | ... |
+| 20/03 | C1        | Sắp đầy ⚠ (chữ accent gold) | ... |
+| 25/03 | B Tự Động | Còn chỗ ✓ | ... |
+| 01/04 | B Cơ Khí  | Còn chỗ ✓ | ... |
+Hover dòng: bg #363130, dot cam xuất hiện bên trái.
+
+═══ TESTIMONIALS (Testimonials.tsx) ═══
+Eyebrow "● HỌC VIÊN NÓI GÌ" + H2 "Câu Chuyện Thật Từ Học Viên Thành Công"
+Embla carousel 3 card, drag được, có 2 nút <PillButton outline icon={ArrowLeft/ArrowRight}> bên dưới:
+Mỗi card: bg #363130, padding 48px, rounded-2xl
+- Quote mark giant (Urbanist, 120px, opacity 10%, cam) ở góc
+- Body Urbanist 24px white: "..."
+- Bottom: tên + role mono uppercase dim
+3 testimonial (giữ nguyên văn):
+1. Nguyễn Thị Lan — HẠNG B TỰ ĐỘNG
+   "Tôi đã thử học ở chỗ khác nhưng trượt sát hạch. Chuyển sang Thành Công — đậu ngay lần đầu. Giáo viên tận tình và chuyên nghiệp lắm."
+2. Trần Văn Minh — HẠNG B CƠ KHÍ
+   "Cabin điện tử mô phỏng thực sự giúp ích rất nhiều. Khi ra sân thật mình đã tự tin hơn hẳn so với các bạn chưa học cabin. Cảm ơn Thành Công."
+3. Phạm Thị Hoa — HẠNG C1
+   "Hỗ trợ hồ sơ từ A đến Z, đăng ký nhanh, lịch học linh hoạt. Trung tâm đáng tin cậy nhất TP.HCM mà tôi từng gặp trong hơn 15 năm hoạt động."
+
+═══ CONTACT SECTION (ContactSection.tsx) ═══
+2 cột grid:
+Cột trái:
+- Eyebrow "● ĐĂNG KÝ TƯ VẤN"
+- H2 RevealText: "Một Quyết Định Thay Đổi Sự Tự Do Di Chuyển"
+- 3 bullet line, dot cam 6px:
+  ✓ Tư vấn hoàn toàn miễn phí, không ràng buộc
+  ✓ Hỗ trợ học phí trả góp linh hoạt
+  ✓ Bảo hành thi lại miễn phí nếu chưa đậu
+- Block info dưới (mono):
+  HOTLINE: 0867 741 919
+  ĐỊA CHỈ: 1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM
+
+Cột phải — ContactForm.tsx ("use client"):
+- Form bg #363130, padding 48px, rounded-2xl
+- Field minimal: input nền transparent, border-bottom 1px #46403F, focus → border #C8102E, không có border ngang/dọc khác (kiểu input Framer)
+- Label mono uppercase 12px dim phía trên input
+- Fields: Họ và Tên* / Số Điện Thoại* (regex VN) / Email / Khóa Học Quan Tâm (Select: B Tự Động / B Cơ Khí / C1 / Chưa quyết định) / Ghi Chú (textarea)
+- Submit: <PillButton primary fullWidth icon={ArrowUpRight}>Gửi Đăng Ký</PillButton>
+- POST tới: https://formspree.io/f/myknkpjk
+- Toast success/fail (custom dark theme)
+
+═══ NEWS PREVIEW (NewsPreview.tsx) ═══
+Eyebrow "● TIN TỨC" + H2 "Cập Nhật Mới Nhất"
+Grid 4 card, mobile 1 cột, tablet 2, desktop 4:
+- aspect-ratio 4/5 image
+- Body: mono date dim phía trên, H3 Urbanist 22px white, excerpt 2 dòng line-clamp
+- Hover: image scale 1.05, có overlay đen mờ → mất
+- Click toàn card link tới /tin-tuc/{slug}
+
+4 bài (giữ nguyên):
+1. "Khai giảng lớp học lái xe tháng 3/2026" — slug khai-giang-thang-3-2026
+   "Trung tâm Thành Công thông báo lịch khai giảng các lớp B tự động, B cơ khí và C1 trong tháng 3..."
+2. "Cập nhật quy định mới về sát hạch lái xe 2026" — slug quy-dinh-moi-sat-hach-2026
+   "Bộ GTVT ban hành thông tư mới về quy trình thi sát hạch, áp dụng từ tháng 01/2026..."
+3. "10 kỹ năng quan trọng cần nắm vững khi thi bằng B" — slug 10-ky-nang-thi-bang-b
+   "Chia sẻ từ giáo viên 15 năm kinh nghiệm về những điểm thường gặp trong kỳ thi sát hạch..."
+4. "Hình ảnh lễ trao bằng tốt nghiệp đợt tháng 2/2026" — slug le-trao-bang-thang-2-2026
+   "Hơn 120 học viên đã nhận bằng lái xe sau kỳ thi sát hạch thành công, tỷ lệ đậu đạt 94%..."
+
+═══ PARTNERS MARQUEE (PartnersMarquee.tsx) ═══
+Eyebrow giữa "● ĐỐI TÁC TIN CẬY"
+Marquee 7 logo grayscale opacity 60%, hover màu + opacity 100%, height 64px, gap 80px:
+partner-day-nghe-nha-be / partner-thanh-danh / partner-thai-son / partner-thien-tai / partner-day-nghe / partner-thong-nhat / partner-dn-dt-laixe
+
+═══ FOOTER ═══
+Nền #1C1817, padding-top 120px:
+- Hàng 1 (giant — kiểu loginord): logo + chữ "TRUNG TÂM THÀNH CÔNG" Urbanist 600 clamp(48-96px), white, có dấu "↗" cam ở cuối
+- Hàng 2 grid 4 cột:
+  Cột 1: "Trung Tâm Giáo Dục Nghề Nghiệp Lái Xe Thành Công" + "Quyết định thành lập số 773 — UBND TP.HCM — 27/02/2009"
+  Cột 2 (mono uppercase title "ĐIỀU HƯỚNG"): Trang chủ / Khóa học / Quy trình / Tin tức / Liên hệ
+  Cột 3 (title "KHÓA HỌC"): Hạng B1 / Hạng B2 / Hạng C1 / Lịch khai giảng
+  Cột 4 (title "LIÊN HỆ"): 0867 741 919 / 1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM (link Google Maps) / icon social Facebook + Zalo + Messenger
+- Hàng 3 border-top #46403F, mono dim 12px:
+  © 2026 Trung Tâm Thành Công  |  Được Cấp Phép Bộ GTVT  |  Đã Thông Báo Bộ Công Thương
+
+═══ POPUP SYSTEM (PopupSystem.tsx — "use client", mount trong layout.tsx) ═══
+Tất cả popup đều theo style dark: bg #363130, rounded-3xl, border 1px #46403F, padding 48px, shadow 2xl
+1. Main popup — trigger 25s HOẶC scroll 60% (sessionStorage flag "main-shown"):
+   Title Urbanist 36px: "Lớp Tháng 3 Đang Được Lấp Đầy"
+   Progress bar custom (track #46403F, fill #C8102E animated 0→88%): "22/25 học viên — Còn đúng 3 chỗ trống"
+   Countdown 4 ô (mono giant 56px) đếm tới 2026-03-10 00:00 Asia/Ho_Chi_Minh: NGÀY | GIỜ | PHÚT | GIÂY
+   Input phone (style như form) + <PillButton primary fullWidth icon={ArrowRight}>Giữ Chỗ Của Tôi Ngay</PillButton>
+2. Exit-intent popup — trigger mouseleave clientY <= 0:
+   Image popup-fleet.png nửa trên, overlay gradient
+   Title: "Khoan Đã — Bạn Sắp Bỏ Lỡ Lớp Học Tháng 3"
+   2 nút: <PillButton primary>Giữ Chỗ Cho Tôi</PillButton> + <PillButton outline>Để Tháng 4 Tính</PillButton>
+3. Sticky bottom bar — scroll > 400px:
+   bg #1C1817/90 backdrop-blur, border-top 1px #C8102E, padding 16px
+   Trái: dot pulse cam + "Còn 3 chỗ tháng 3 — Khai giảng 10/03/2026"
+   Phải: countdown mini mono + <PillButton primary mini>Đăng Ký</PillButton>
+4. Floating side buttons — fixed bottom-right, stack dọc gap 12px:
+   - tel:0867741919 (nền cam, icon Phone, có ripple animation 2s loop)
+   - Messenger (xanh)
+   - Zalo (xanh đậm)
+   - ScrollToTop (#363130, chỉ hiện scroll > 600px, có circular progress border thể hiện % đã scroll)
+
+📦 ẢNH (đã có sẵn trong attached_assets/, copy sang public/images/ và đổi tên):
+image_1773055619309.png → logo-thanh-cong.png
+image_1773056237351.png → hero-fleet.png
+image_1773055600948.png → fleet-red-cars.png
+image_1773055631232.png → course-b1-auto.png
+image_1773055627297.png → course-b2-manual.png
+image_1773055623145.png → course-c1-truck.png
+image_1773061360208.png → popup-fleet.png
+image_1773055587732.png → bg-decor-1.png
+image_1773055593409.png → bg-decor-2.png
+image_1773055597392.png → bg-decor-3.png
+image_1773056136813.png → partner-day-nghe-nha-be.png
+image_1773056140838.png → partner-thanh-danh.png
+image_1773056146795.png → partner-thai-son.png
+image_1773056150642.png → partner-thien-tai.png
+image_1773056154584.png → partner-day-nghe.png
+image_1773056159700.png → partner-thong-nhat.png
+image_1773056164314.png → partner-dn-dt-laixe.png
+
+🎯 CHECKLIST CUỐI:
+- npm run build PASS, không TypeScript error
+- Lighthouse SEO ≥ 95, Performance ≥ 85, Accessibility ≥ 90
+- Test 3 viewport: 375 / 768 / 1440
+- Mọi animation chạy mượt, không jank (test với CPU 4x slowdown)
+- Mọi <img> dùng next/image, mọi link nội bộ dùng next/link
+- Form Formspree submit OK
+- Popup chỉ hiện 1 lần/session
+- View-source verify metadata + JSON-LD render đúng
+
+REFERENCE STYLE: https://loginord.framer.website/ (clone 100% cảm giác minimal, dark cinematic, typography Urbanist + mono, animation framer-motion, pill button có icon-circle gắn liền, decorative chevron pattern). KHÔNG copy nội dung — nội dung 100% là Thành Công như đã ghi trên.

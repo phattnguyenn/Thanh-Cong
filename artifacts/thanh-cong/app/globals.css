@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker var(--ticker-speed, 30s) linear infinite;
+}
+.animate-ticker-slow {
+  animation: ticker 40s linear infinite;
+}
+.animate-ticker-medium {
+  animation: ticker 30s linear infinite;
+}
+.animate-ticker-fast {
+  animation: ticker 25s linear infinite;
+}
+
+:root {
+  --bg-primary: #1C1817;
+  --bg-secondary: #363130;
+  --bg-tertiary: #46403F;
+  --accent: #C8102E;
+  --accent-hover: #E11936;
+  --text-white: #FFFFFF;
+  --text-muted: #CFCACA;
+  --text-dim: #9E9694;
+  --gold-accent: #F0A500;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1C1817;
+  color: #CFCACA;
+}
+
+@layer utilities {
+  .container-wide {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(24px, 5vw, 80px);
+    padding-right: clamp(24px, 5vw, 80px);
+  }
+
+  .section-padding {
+    padding-top: clamp(96px, 14vw, 200px);
+    padding-bottom: clamp(96px, 14vw, 200px);
+  }
+}

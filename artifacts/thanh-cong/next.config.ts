@@ -5,6 +5,18 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     unoptimized: false,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'trungtamthanhcong.vn',
+        pathname: '/uploads/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'trungtamthanhcong.vn',
+        pathname: '/assets/**',
+      },
+    ],
   },
 }
 

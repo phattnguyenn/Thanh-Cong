@@ -3,41 +3,16 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
+import { posts } from '@/data/posts'
 
-const news = [
-  {
-    slug: 'khai-giang-lien-tuc',
-    date: 'Khai giảng liên tục',
-    title: 'Khai giảng liên tục các lớp B Tự Động, B Cơ Khí, C1',
-    excerpt:
-      'Trung tâm Thành Công mở lớp định kỳ trong tuần — liên hệ hotline để được xếp lịch học sớm nhất phù hợp với bạn...',
-    image: '/images/fleet-red-cars.png',
-  },
-  {
-    slug: 'quy-dinh-moi-sat-hach-2026',
-    date: '15/01/2026',
-    title: 'Cập nhật quy định mới về sát hạch lái xe 2026',
-    excerpt:
-      'Bộ GTVT ban hành thông tư mới về quy trình thi sát hạch, áp dụng từ tháng 01/2026...',
-    image: '/images/bg-decor-1.png',
-  },
-  {
-    slug: '10-ky-nang-thi-bang-b',
-    date: '20/12/2025',
-    title: '10 kỹ năng quan trọng cần nắm vững khi thi bằng B',
-    excerpt:
-      'Chia sẻ từ giáo viên 15 năm kinh nghiệm về những điểm thường gặp trong kỳ thi sát hạch...',
-    image: '/images/course-b1-auto.png',
-  },
-  {
-    slug: 'le-trao-bang-thang-2-2026',
-    date: '28/02/2026',
-    title: 'Hình ảnh lễ trao bằng tốt nghiệp đợt tháng 2/2026',
-    excerpt:
-      'Hơn 120 học viên đã nhận bằng lái xe sau kỳ thi sát hạch thành công, tỷ lệ đậu đạt 94%...',
-    image: '/images/bg-decor-3.png',
-  },
-]
+const news = posts.map((p) => ({
+  slug: p.slug,
+  date: p.date,
+  title: p.title,
+  excerpt: p.excerpt,
+  image: p.image,
+  imageAlt: p.imageAlt,
+}))
 
 export default function NewsPreview() {
   return (
@@ -68,7 +43,7 @@ export default function NewsPreview() {
                   <div className="relative overflow-hidden" style={{ aspectRatio: '4/3' }}>
                     <Image
                       src={item.image}
-                      alt={item.title}
+                      alt={item.imageAlt ?? item.title}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 75vw, 25vw"
@@ -102,7 +77,7 @@ export default function NewsPreview() {
                   <div className="relative overflow-hidden" style={{ aspectRatio: '3/2' }}>
                     <Image
                       src={item.image}
-                      alt={item.title}
+                      alt={item.imageAlt ?? item.title}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 25vw"

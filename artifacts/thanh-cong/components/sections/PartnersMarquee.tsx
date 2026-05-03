@@ -28,7 +28,7 @@ export default function PartnersMarquee() {
           {all.map((p, i) => (
             <div
               key={i}
-              className="group flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
+              className="group flex-shrink-0 opacity-100 transition-opacity duration-300"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

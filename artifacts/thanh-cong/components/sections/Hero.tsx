@@ -68,7 +68,7 @@ export default function Hero() {
             >
               <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0" />
               <span className="text-white/85 text-[16px] leading-relaxed">
-                Tại Hiệp Phước, TP. Hồ Chí Minh.
+                1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh.
               </span>
             </motion.div>
 
@@ -96,7 +96,7 @@ export default function Hero() {
               Tin cậy. Minh bạch. Tận tâm.
             </p>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/60 leading-relaxed mt-1">
-              Khai giảng định kỳ — Hiệp Phước, TP. HCM.
+              1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. HCM.
             </p>
           </div>
 

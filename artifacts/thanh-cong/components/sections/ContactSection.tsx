@@ -1,53 +1,13 @@
-'use client'
-import { useState } from 'react'
-import { ArrowUpRight, Phone, MapPin } from 'lucide-react'
+import { ArrowRight, Phone, MapPin, MessageCircle, Clock } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
 
-type FormState = 'idle' | 'submitting' | 'success' | 'error'
+const ZALO_URL = 'https://zalo.me/0867741919'
+const HOTLINE = '0867741919'
+const HOTLINE_DISPLAY = '0867 741 919'
+const MAP_URL = 'https://maps.app.goo.gl/sok6NzUsynGHz93J6'
 
 export default function ContactSection() {
-  const [formState, setFormState] = useState<FormState>('idle')
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    course: '',
-    note: '',
-  })
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setFormState('submitting')
-    try {
-      const res = await fetch('https://formspree.io/f/myknkpjk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
-      })
-      if (res.ok) {
-        setFormState('success')
-        setFormData({ name: '', phone: '', email: '', course: '', note: '' })
-      } else {
-        setFormState('error')
-      }
-    } catch {
-      setFormState('error')
-    }
-    setTimeout(() => setFormState('idle'), 5000)
-  }
-
-  const inputCls =
-    'w-full bg-transparent border-0 border-b border-bg-tertiary text-ink text-[16px] placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors duration-300 font-body'
-  const inputProps = { suppressHydrationWarning: true, autoComplete: 'off' as const }
-  const labelCls = 'font-mono text-[11px] uppercase tracking-widest text-text-dim block mb-2'
-
   return (
     <section id="lien-he" className="section-padding bg-bg-secondary">
       <div className="container-wide">
@@ -90,8 +50,11 @@ export default function ContactSection() {
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Hotline
                   </p>
-                  <a href="tel:0867741919" className="font-heading font-semibold text-ink text-xl hover:text-accent transition-colors">
-                    0867 741 919
+                  <a
+                    href={`tel:${HOTLINE}`}
+                    className="font-heading font-semibold text-ink text-xl hover:text-accent transition-colors"
+                  >
+                    {HOTLINE_DISPLAY}
                   </a>
                 </div>
               </div>
@@ -101,115 +64,83 @@ export default function ContactSection() {
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
                     Địa Chỉ
                   </p>
-                  <p className="text-text-muted text-[15px] leading-relaxed">
+                  <a
+                    href={MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-text-muted text-[15px] leading-relaxed hover:text-ink transition-colors"
+                  >
                     1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Clock size={16} className="text-accent flex-shrink-0" />
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
+                    Giờ Làm Việc
                   </p>
+                  <p className="text-text-muted text-[15px]">7:00 — 21:00 (Cả tuần)</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right - Form */}
+          {/* Right — CTA card */}
           <div>
-            <div className="bg-bg-primary rounded-2xl p-10 md:p-12 border border-bg-tertiary">
-              {formState === 'success' ? (
-                <div className="flex flex-col items-center justify-center text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-6">
-                    <ArrowUpRight size={28} className="text-accent" />
-                  </div>
-                  <h3 className="font-heading font-semibold text-ink text-2xl mb-3">
-                    Đăng Ký Thành Công!
-                  </h3>
-                  <p className="text-text-muted text-[16px]">
-                    Chúng tôi sẽ liên hệ với bạn trong vòng 24 giờ.
-                  </p>
+            <div className="bg-dark-bg rounded-2xl p-10 md:p-14 h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-6">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-white/70">
+                    Liên Hệ Trong 1 Phút
+                  </span>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-                  <div>
-                    <label className={labelCls}>Họ và Tên *</label>
-                    <input
-                      {...inputProps}
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Nhập họ và tên"
-                      className={inputCls}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Số Điện Thoại *</label>
-                    <input
-                      {...inputProps}
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      type="tel"
-                      pattern="(0[3|5|7|8|9])+([0-9]{8})\b"
-                      placeholder="0867 741 919"
-                      className={inputCls}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Email</label>
-                    <input
-                      {...inputProps}
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      type="email"
-                      placeholder="email@example.com"
-                      className={inputCls}
-                    />
-                  </div>
-                  <div>
-                    <label className={labelCls}>Khóa Học Quan Tâm</label>
-                    <select
-                      suppressHydrationWarning
-                      name="course"
-                      value={formData.course}
-                      onChange={handleChange}
-                      className={`${inputCls} cursor-pointer`}
-                    >
-                      <option value="">Chọn khóa học</option>
-                      <option value="B Tự Động">B Tự Động</option>
-                      <option value="B Cơ Khí">B Cơ Khí</option>
-                      <option value="C1">C1</option>
-                      <option value="Chưa quyết định">Chưa quyết định</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelCls}>Ghi Chú</label>
-                    <textarea
-                      suppressHydrationWarning
-                      autoComplete="off"
-                      name="note"
-                      value={formData.note}
-                      onChange={handleChange}
-                      rows={3}
-                      placeholder="Câu hỏi hoặc yêu cầu của bạn..."
-                      className={`${inputCls} resize-none`}
-                    />
-                  </div>
+                <h3
+                  className="font-heading font-semibold text-white mb-6 leading-tight"
+                  style={{ fontSize: 'clamp(28px, 3.2vw, 44px)' }}
+                >
+                  Bấm Một Nút — Được Tư Vấn Ngay
+                </h3>
+                <p className="text-white/70 text-[16px] leading-relaxed mb-10">
+                  Chọn cách bạn muốn liên hệ. Tư vấn viên sẽ phản hồi trong vòng 15 phút (giờ hành chính).
+                </p>
+              </div>
 
-                  {formState === 'error' && (
-                    <p className="text-red-600 font-mono text-[12px]">
-                      Có lỗi xảy ra. Vui lòng thử lại hoặc gọi hotline.
-                    </p>
-                  )}
+              <div className="flex flex-col gap-4">
+                {/* Hotline number — big */}
+                <a
+                  href={`tel:${HOTLINE}`}
+                  className="block group"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-white/50 mb-2">
+                    Hotline 24/7
+                  </p>
+                  <p className="font-heading font-bold text-white text-[clamp(36px,4.5vw,56px)] leading-none group-hover:text-accent transition-colors">
+                    {HOTLINE_DISPLAY}
+                  </p>
+                </a>
 
-                  <PillButton
-                    type="submit"
-                    variant="primary"
-                    icon={ArrowUpRight}
-                    fullWidth
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                  <a
+                    href={ZALO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
                   >
-                    {formState === 'submitting' ? 'Đang Gửi...' : 'Gửi Đăng Ký'}
-                  </PillButton>
-                </form>
-              )}
+                    <MessageCircle size={16} />
+                    Chat Zalo
+                    <ArrowRight size={14} />
+                  </a>
+                  <a
+                    href={`tel:${HOTLINE}`}
+                    className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors border border-white/15"
+                  >
+                    <Phone size={16} />
+                    Gọi Ngay
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

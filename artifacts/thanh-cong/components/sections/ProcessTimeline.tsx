@@ -70,7 +70,7 @@ export default function ProcessTimeline() {
             <p className="text-text-muted text-[16px] leading-relaxed mb-8 max-w-md">
               Quy trình được thiết kế rõ ràng, minh bạch từng bước giúp học viên an tâm học tập và đạt kết quả tốt nhất.
             </p>
-            <PillButton variant="outline" icon={ArrowRight} href="#lien-he">
+            <PillButton variant="outline" icon={ArrowRight} href="https://zalo.me/0867741919">
               Đăng Ký Ngay
             </PillButton>
           </div>

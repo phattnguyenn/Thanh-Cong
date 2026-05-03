@@ -86,7 +86,7 @@ export default function Schedule() {
                 >
                   0867 741 919
                 </a>
-                <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
+                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
                   Đăng Ký Tư Vấn
                 </PillButton>
               </div>

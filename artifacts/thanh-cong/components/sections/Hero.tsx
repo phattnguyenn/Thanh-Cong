@@ -79,7 +79,7 @@ export default function Hero() {
               animate="visible"
               transition={{ delay: 0.6 }}
             >
-              <PillButton variant="primary" icon={ArrowRight} href="#lien-he">
+              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
                 Đăng Ký Tư Vấn Miễn Phí
               </PillButton>
             </motion.div>

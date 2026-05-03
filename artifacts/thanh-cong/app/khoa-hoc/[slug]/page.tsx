@@ -157,7 +157,7 @@ export default async function CourseDetailPage({ params }: Props) {
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <PillButton variant="primary" icon={ArrowRight} href="#dang-ky">
+                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
                   Đăng Ký Khóa Này
                 </PillButton>
                 <PillButton variant="outline" icon={Phone} href="tel:0867741919">
@@ -399,7 +399,7 @@ export default async function CourseDetailPage({ params }: Props) {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <PillButton variant="primary" icon={ArrowRight} href="/#lien-he" fullWidth>
+              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
                 Để Lại Thông Tin
               </PillButton>
               <a

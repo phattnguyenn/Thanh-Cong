@@ -65,7 +65,7 @@ export default function Header() {
 
         {/* CTA */}
         <div className="hidden lg:block">
-          <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>
+          <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" mini>
             Đăng Ký Ngay
           </PillButton>
         </div>
@@ -96,7 +96,7 @@ export default function Header() {
               </Link>
             ))}
             <div className="pt-2">
-              <PillButton variant="primary" icon={ArrowRight} href="#lien-he">
+              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
                 Đăng Ký Ngay
               </PillButton>
             </div>

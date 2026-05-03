@@ -62,6 +62,19 @@ export default function PillButton({
   )
 
   if (href) {
+    const isExternal = /^https?:\/\//i.test(href) || href.startsWith('tel:') || href.startsWith('mailto:')
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          target={href.startsWith('http') ? '_blank' : undefined}
+          rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          className={fullWidth ? 'w-full block' : 'inline-block'}
+        >
+          {inner}
+        </a>
+      )
+    }
     return (
       <Link href={href} className={fullWidth ? 'w-full block' : 'inline-block'}>
         {inner}

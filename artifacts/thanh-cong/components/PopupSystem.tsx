@@ -168,16 +168,20 @@ export default function PopupSystem() {
               <CountdownBlock value={countdown.seconds} label="Giây" />
             </div>
 
-            {/* Phone input + CTA */}
-            <div className="flex flex-col gap-4">
-              <input
-                type="tel"
-                placeholder="Nhập số điện thoại..."
-                className="w-full bg-transparent border-b border-bg-tertiary text-ink placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors text-[16px]"
-              />
-              <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
-                Giữ Chỗ Của Tôi Ngay
+            {/* CTA — chat ngay qua Zalo */}
+            <div className="flex flex-col gap-3">
+              <p className="text-text-muted text-[14px] leading-relaxed">
+                Bấm nút bên dưới để chat trực tiếp với tư vấn viên qua Zalo và giữ chỗ ngay trong vài phút.
+              </p>
+              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
+                Chat Zalo Giữ Chỗ Ngay
               </PillButton>
+              <a
+                href="tel:0867741919"
+                className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-accent transition-colors text-center py-1"
+              >
+                Hoặc gọi 0867 741 919
+              </a>
             </div>
           </div>
         </div>
@@ -226,8 +230,8 @@ export default function PopupSystem() {
                 Đăng ký hôm nay để được xếp lịch học sớm nhất và nhận ưu đãi học phí trả góp 0% lãi suất.
               </p>
               <div className="flex flex-col gap-2">
-                <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
-                  Giữ Chỗ Cho Tôi
+                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
+                  Chat Zalo Giữ Chỗ
                 </PillButton>
                 <button
                   onClick={() => setExitOpen(false)}
@@ -265,7 +269,7 @@ export default function PopupSystem() {
                 <span className="text-ink">:</span>
                 <span>{String(countdown.minutes).padStart(2,'0')}m</span>
               </div>
-              <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>
+              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" mini>
                 Đăng Ký
               </PillButton>
             </div>

@@ -21,8 +21,8 @@ export default function Hero() {
           sizes="100vw"
         />
         {/* Overlay gradient — keep dark so white text reads */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/55 to-black/90" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />
       </div>
 
       {/* Static chevron decoration above nav */}

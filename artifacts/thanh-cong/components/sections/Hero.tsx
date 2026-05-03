@@ -102,6 +102,26 @@ export default function Hero() {
         <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
           Đăng Ký Tư Vấn Miễn Phí
         </PillButton>
+
+        {/* Two secondary CTAs */}
+        <div className="flex gap-3 mt-3">
+          <a
+            href="https://zalo.me/0867741919"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-white/25 text-white font-mono text-[12px] uppercase tracking-[0.08em]"
+          >
+            <MessageCircle size={15} />
+            Nhắn Zalo
+          </a>
+          <a
+            href="tel:0867741919"
+            className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-white/25 text-white font-mono text-[12px] uppercase tracking-[0.08em]"
+          >
+            <Phone size={15} />
+            Gọi Ngay
+          </a>
+        </div>
       </div>
 
       {/* ━━━ DESKTOP LAYOUT (md+) ━━━ */}

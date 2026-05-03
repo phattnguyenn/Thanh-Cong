@@ -1,0 +1,369 @@
+PROMPT DUY NHẤT — REBUILD TRANG CHI TIẾT KHÓA HỌC /khoa-hoc/[slug] BẰNG NEXT.JS
+Dán toàn bộ file này vào Replit Agent. Đây là prompt thứ hai (đi kèm PROMPT_LANDING_FULL_NEXTJS.md) để dựng trang chi tiết khóa học của Trung Tâm Đào Tạo Lái Xe Thành Công. Giữ y hệt giao diện, nội dung tiếng Việt nguyên văn, animations.
+
+1. MỤC TIÊU
+Tạo route động /khoa-hoc/[slug] trong Next.js 14 App Router với 3 slug:
+/khoa-hoc/hang-b1 → Hạng B Tự Động
+/khoa-hoc/hang-b2 → Hạng B Cơ Khí
+/khoa-hoc/hang-c → Hạng C1
+Dùng Static Site Generation (generateStaticParams) để tối ưu SEO — mỗi trang được pre-render.
+Mỗi trang có metadata riêng (title, description, OG, JSON-LD Course).
+Layout 2 cột: trái nội dung chính, phải sidebar sticky (CTA + địa chỉ + cam kết).
+Stack: Next.js 14+ App Router, TypeScript, Tailwind, Framer Motion, lucide-react, next/image.
+2. CẤU TRÚC FILE
+app/
+  khoa-hoc/
+    [slug]/
+      page.tsx              // server component — generateMetadata + generateStaticParams
+      CourseClient.tsx      // "use client" — UI + animations
+      data.ts               // dữ liệu COURSES (shared với metadata)
+public/images/
+  course-b-auto.png
+  course-b-manual.png
+  course-c1.png
+  logo.png
+
+Tái sử dụng app/layout.tsx, globals.css, MAPS_URL, fonts từ PROMPT_LANDING_FULL_NEXTJS.md — KHÔNG cấu hình lại.
+
+3. DỮ LIỆU — app/khoa-hoc/[slug]/data.ts
+export const PHONE = "0867741919";
+export const PHONE_DISPLAY = "0867 741 919";
+export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=1184+Nguyen+Van+Tao+Long+Thoi+Nha+Be+TPHCM";
+export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+export interface CourseData {
+  slug: string;
+  title: string;
+  badge: string;
+  img: string;
+  tagline: string;
+  licenseType: string;
+  what: string;
+  minAge: number;
+  vehicles: string[];
+  material: string;
+  validity: string;
+  hours: string;
+  duration: string;
+  color: string;
+}
+export const COURSES: Record<string, CourseData> = {
+  "hang-b1": {
+    slug: "hang-b1",
+    title: "Hạng B Tự Động (B1)",
+    badge: "PHỔ BIẾN NHẤT",
+    img: "/images/course-b-auto.png",
+    tagline: "Bằng lái xe ô tô số tự động — lựa chọn lý tưởng cho cá nhân và gia đình",
+    licenseType: "B1",
+    what: "Bằng lái xe B1 là hạng xe ưu tiên và dành riêng cho các bạn mua xe riêng để chở gia đình, hoặc tài xế công ty để chở công nhân viên đi làm công sở. Bằng B1 chỉ được phép lái các loại ô tô có hệ thống xe số tự động (từ 4 đến 9 chỗ), xe tải có tải trọng dưới 3,5 tấn. Lưu ý: Bằng B1 không lái được xe số sàn và không phục vụ cho các hoạt động kinh doanh như chạy Grab, taxi…",
+    minAge: 18,
+    vehicles: [
+      "Xe ô tô số tự động từ 4 đến 9 chỗ",
+      "Xe tải trọng tải dưới 3,5 tấn (số tự động)",
+    ],
+    material: "Bằng lái xe B1 được làm từ chất liệu nhựa PET có thể chịu đựng nhiệt độ lên đến 200°C và cực kỳ bền. Hình dáng tương tự thẻ ATM.",
+    validity: "Giấy phép lái xe hạng B1 có thời hạn đến khi người lái xe đủ 55 tuổi đối với nữ và đủ 60 tuổi đối với nam. Trường hợp người lái xe trên 45 tuổi (nữ) hoặc trên 50 tuổi (nam) thì giấy phép được cấp có thời hạn 10 năm kể từ ngày cấp.",
+    hours: "292 giờ học",
+    duration: "3–4 tháng",
+    color: "#C8102E",
+  },
+  "hang-b2": {
+    slug: "hang-b2",
+    title: "Hạng B Cơ Khí (B2)",
+    badge: "",
+    img: "/images/course-b-manual.png",
+    tagline: "Bằng lái xe ô tô số sàn — linh hoạt, đổi được bằng quốc tế",
+    licenseType: "B2",
+    what: "Bằng lái xe B2 là hạng xe được nhiều người chọn học hiện nay. Bằng B2 được phép lái xe số sàn (từ 4 đến 9 chỗ), xe số tự động (từ 4 đến 9 chỗ), xe tải có tải trọng dưới 3,5 tấn. Ngoài ra, bằng B2 có thể đổi sang bằng lái xe quốc tế khi đi nước ngoài.",
+    minAge: 18,
+    vehicles: [
+      "Xe ô tô số sàn từ 4 đến 9 chỗ",
+      "Xe ô tô số tự động từ 4 đến 9 chỗ",
+      "Xe tải trọng tải dưới 3,5 tấn",
+      "Đổi được bằng lái xe quốc tế (IDP)",
+    ],
+    material: "Bằng lái xe B2 được làm từ chất liệu nhựa PET có thể chịu đựng nhiệt độ lên đến 200°C và cực kỳ bền. Hình dáng tương tự thẻ ATM.",
+    validity: "Thời hạn bằng lái xe B2 là 10 năm kể từ ngày cấp.",
+    hours: "352 giờ học",
+    duration: "4–5 tháng",
+    color: "#1A1A2E",
+  },
+  "hang-c": {
+    slug: "hang-c",
+    title: "Hạng C1",
+    badge: "",
+    img: "/images/course-c1.png",
+    tagline: "Bằng lái xe tải hạng nặng — mở rộng cơ hội việc làm chuyên nghiệp",
+    licenseType: "C",
+    what: "Bằng lái xe C là hạng xe được nhiều người chọn học hiện nay để mở rộng cơ hội việc làm. Bằng C được phép lái xe số sàn (từ 4 đến 9 chỗ), xe số tự động (từ 4 đến 9 chỗ), xe tải có tải trọng 3,5 tấn trở lên. Ngoài ra, bằng C có thể đổi sang bằng lái xe quốc tế khi đi nước ngoài.",
+    minAge: 21,
+    vehicles: [
+      "Xe ô tô số sàn và số tự động từ 4 đến 9 chỗ",
+      "Xe tải trọng tải từ 3,5 tấn trở lên",
+      "Đổi được bằng lái xe quốc tế (IDP)",
+    ],
+    material: "Bằng lái xe C được làm từ chất liệu nhựa PET có thể chịu đựng nhiệt độ lên đến 200°C và cực kỳ bền. Hình dáng tương tự thẻ ATM.",
+    validity: "Thời hạn bằng lái xe C là 5 năm kể từ ngày cấp.",
+    hours: "420 giờ học",
+    duration: "4–5 tháng",
+    color: "#C8102E",
+  },
+};
+export const DOCUMENTS = [
+  "Đơn xin học theo mẫu (không cần xác nhận địa phương)",
+  "Phiếu khám sức khoẻ theo mẫu",
+  "12 tấm hình 3×4 (phông nền xanh dương)",
+  "1 bản photo CMND / CCCD (không cần thị thực)",
+  "1 bản photo bằng PET A1 (không cần thị thực)",
+];
+export const THEORY_SCHEDULE = [
+  { day: "Học lý thuyết", session: "Thứ 7 hàng tuần" },
+  { day: "Sáng",          session: "7h30 – 11h30" },
+  { day: "Chiều",         session: "13h30 – 17h30" },
+];
+export const PRACTICE_SCHEDULE = [
+  { ca: "Ca 1", time: "7h30 – 9h30" },
+  { ca: "Ca 2", time: "9h30 – 11h30" },
+  { ca: "Ca 3", time: "13h30 – 15h30" },
+  { ca: "Ca 4", time: "15h30 – 17h30" },
+];
+export const COMMITMENTS = [
+  "Tư vấn miễn phí, không ràng buộc",
+  "Hỗ trợ học phí trả góp linh hoạt",
+  "Bảo hành thi lại miễn phí nếu chưa đậu",
+  "Tỷ lệ đậu sát hạch trên 92%",
+];
+
+4. PAGE FILE — app/khoa-hoc/[slug]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { COURSES } from "./data";
+import CourseClient from "./CourseClient";
+export function generateStaticParams() {
+  return Object.keys(COURSES).map((slug) => ({ slug }));
+}
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const course = COURSES[params.slug];
+  if (!course) return {};
+  const title = `${course.title} | Trung Tâm Lái Xe Thành Công`;
+  const description = `${course.tagline}. ${course.hours}, thời gian ${course.duration}. Đăng ký ngay tại 1184 Nguyễn Văn Tạo, Nhà Bè, TP.HCM.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `https://trungtamthanhcong.vn/khoa-hoc/${course.slug}` },
+    openGraph: {
+      title, description, type: "article",
+      images: [{ url: course.img, width: 1200, height: 630 }],
+      locale: "vi_VN",
+    },
+  };
+}
+export default function Page({ params }: { params: { slug: string } }) {
+  const course = COURSES[params.slug];
+  if (!course) notFound();
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": course.title,
+    "description": course.tagline,
+    "provider": {
+      "@type": "DrivingSchool",
+      "name": "Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công",
+      "telephone": "+84867741919",
+      "address": "1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM"
+    },
+    "timeRequired": course.duration,
+    "educationalCredentialAwarded": `Giấy phép lái xe hạng ${course.licenseType}`
+  };
+  return (
+    <>
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
+      <CourseClient course={course} />
+    </>
+  );
+}
+
+5. CLIENT COMPONENT — app/khoa-hoc/[slug]/CourseClient.tsx
+"use client";
+// imports: framer-motion, next/link, next/image,
+// lucide-react: CheckCircle, ChevronRight, MapPin, Clock, Phone, ArrowLeft, FileText, Calendar, Users, Award
+// from "./data": CourseData, DOCUMENTS, THEORY_SCHEDULE, PRACTICE_SCHEDULE, COMMITMENTS, PHONE, PHONE_DISPLAY, MAPS_URL, EASE_OUT
+
+5.1 FadeUp helper (giống landing)
+function FadeUp({ children, delay = 0, className = "" }) {
+  return (
+    <motion.div className={className}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay, ease: EASE_OUT }}>
+      {children}
+    </motion.div>
+  );
+}
+
+5.2 Cấu trúc layout
+<div bg="#F8F6F2" min-h-screen>
+  <Nav sticky />
+  <Hero />
+  <Grid 2 cột>
+    <LeftColumn>
+      <Section1 — Bằng lái là gì />
+      <Section2 — Chất liệu & thời hạn />
+      <Section3 — Thủ tục hồ sơ />
+      <Section4 — Lịch học />
+    </LeftColumn>
+    <RightSidebar sticky>
+      <CTACard />
+      <AddressCard />
+      <CommitmentsCard />
+    </RightSidebar>
+  </Grid>
+  <FooterCTABand />
+  <MinimalFooter />
+</div>
+
+5.3 NAV (sticky top, bg trắng, h-16)
+sticky top-0 z-50 border-b, bg white, border #E5E7EB.
+Trái: Logo (h-10) link về /.
+Phải:
+Link "← Trang Chủ" (ẩn mobile, text gray, hover opacity-70).
+Pill SĐT: border 2 đỏ, text đỏ, icon Phone — tel:0867741919 — "0867 741 919".
+5.4 HERO (bg #1A1A2E, py-20 lg:py-28)
+Background: ảnh course.img opacity 20%, overlay linear-gradient(135deg, rgba(26,26,46,0.97) 40%, rgba(200,16,46,0.3) 100%).
+Animation container: initial={opacity:0, y:20} → animate, duration 0.6s.
+Breadcrumb: Link "← Tất cả khóa học" → /#courses (text trắng/80, opacity 70 hover 100).
+Badge (chỉ B1): PHỔ BIẾN NHẤT — bg gold, text navy, uppercase, tracking-widest.
+H1 serif text-4xl lg:text-6xl text trắng: course.title.
+Sub: course.tagline text trắng/75, max-w-2xl.
+3 pill stats (bg rgba(255,255,255,0.1), border rgba(255,255,255,0.2), icon vàng):
+Clock — course.duration
+Award — course.hours
+Users — Từ {minAge} tuổi
+5.5 LEFT COLUMN — lg:col-span-2 space-y-10
+Mỗi section là card trắng rounded-2xl p-8 shadow-sm border border-gray-100, bọc trong <FadeUp delay={...}>.
+
+Header pattern mỗi section:
+
+<div flex items-center gap-3 mb-5>
+  <div w-10 h-10 rounded-xl bg-{color} flex items-center justify-center>
+    <Icon className="w-5 h-5 text-{contrast}" />
+  </div>
+  <h2 font-serif text-2xl font-bold text-navy>{Tiêu đề}</h2>
+</div>
+
+Section 1 — Bằng Lái Xe Là Gì (delay 0)
+Icon container đỏ #C8102E + Award trắng.
+H2: Bằng Lái Xe Hạng {course.licenseType} Là Gì?
+Paragraph: course.what (text #374151, leading-relaxed).
+Grid 2 cột chips xe (bg cream, CheckCircle đỏ + text font-medium):
+Render course.vehicles (mảng string).
+Section 2 — Chất Liệu & Thời Hạn (delay 0.1)
+Icon container gold #F0A500 + FileText navy.
+H2: "Chất Liệu & Thời Hạn"
+Paragraph: course.material.
+Callout box vàng nhạt (bg #FFF8E6, border #F0A500, rounded-xl p-4):
+Label bold: "Thời Hạn Sử Dụng:"
+Text: course.validity
+Section 3 — Thủ Tục Hồ Sơ (delay 0.15)
+Icon container navy #1A1A2E + FileText trắng.
+H2: "Thủ Tục Hồ Sơ"
+Sub gray: Lưu ý: CMND phải còn rõ hình, rõ chữ, rõ số, không bong tróc, không quá 15 năm. Tuổi từ {course.minAge} tuổi trở lên.
+UL space-y-3: 5 items từ DOCUMENTS, mỗi item:
+Animation: initial={opacity:0, x:-15} → animate inView, stagger i*0.07.
+Số tròn đỏ #C8102E w-6 h-6 + text trắng + nội dung.
+5 items:
+
+Đơn xin học theo mẫu (không cần xác nhận địa phương)
+Phiếu khám sức khoẻ theo mẫu
+12 tấm hình 3×4 (phông nền xanh dương)
+1 bản photo CMND / CCCD (không cần thị thực)
+1 bản photo bằng PET A1 (không cần thị thực)
+Section 4 — Lịch Học (delay 0.2)
+Icon container đỏ + Calendar trắng.
+H2: "Lịch Học"
+Grid 2 cột:
+Lý Thuyết (Thứ 7 hàng tuần) — h3 nhỏ uppercase đỏ, border-b dưới:
+"Học lý thuyết" — "Thứ 7 hàng tuần"
+"Sáng" — "7h30 – 11h30"
+"Chiều" — "13h30 – 17h30"
+Thực Hành (Linh Động) — h3 đỏ:
+"Ca 1" — "7h30 – 9h30"
+"Ca 2" — "9h30 – 11h30"
+"Ca 3" — "13h30 – 15h30"
+"Ca 4" — "15h30 – 17h30"
+Mỗi row: flex justify-between, py-2, border-b nhạt last:none.
+Note box cuối (bg cream, p-4 rounded-xl):
+"Thực hành được sắp xếp linh động theo yêu cầu của học viên."
+5.6 RIGHT SIDEBAR — space-y-5, container <FadeUp> bọc <div sticky top-24>
+CTA Card
+Wrapper rounded-2xl overflow-hidden shadow-lg border-2 border-[#C8102E].
+Header bar đỏ #C8102E p-6:
+H3 trắng serif: "Đăng Ký Ngay Hôm Nay"
+Sub trắng/85: "Giữ chỗ trước khi lớp đầy — mỗi lớp giới hạn số học viên"
+Body trắng p-6 space-y-3:
+Button đỏ tel:0867741919: icon Phone + "Gọi 0867 741 919"
+Button outline navy → /#contact: "Đăng Ký Trực Tuyến →"
+Address Card (mt-5)
+Bg trắng rounded-2xl p-5 shadow-sm border border-gray-100.
+H4 uppercase navy: "Địa Chỉ Nộp Hồ Sơ"
+Link Maps (hover opacity-75):
+MapPin đỏ + 2 dòng: bold "1184 Nguyễn Văn Tạo, Xã Long Thới, Huyện Nhà Bè, TP.HCM" + nhỏ "Nhấn để xem trên Google Maps"
+Border-t pt-3:
+Bold: "Giờ làm việc:"
+Text: "7h30 – 11h30 và 13h30 – 18h00"
+"Làm việc cả Thứ 7 và Chủ Nhật"
+Commitments Card (mt-5)
+Bg trắng card.
+H4 uppercase: "Cam Kết Của Chúng Tôi"
+4 dòng (CheckCircle đỏ + text):
+"Tư vấn miễn phí, không ràng buộc"
+"Hỗ trợ học phí trả góp linh hoạt"
+"Bảo hành thi lại miễn phí nếu chưa đậu"
+"Tỷ lệ đậu sát hạch trên 92%"
+5.7 FOOTER CTA BAND (bg #1A1A2E py-14)
+Wrap trong <FadeUp>, text-center.
+H2 trắng serif: "Sẵn Sàng Bắt Đầu Hành Trình?"
+Sub trắng/70: Liên hệ ngay để được tư vấn miễn phí và đăng ký giữ chỗ lớp {course.licenseType}
+2 button:
+Đỏ tel: + Phone icon + "Gọi Ngay: 0867 741 919" — shadow đỏ 0 6px 24px rgba(200,16,46,0.35)
+Outline gold border → /#contact: "Đăng Ký Trực Tuyến →"
+5.8 MINIMAL FOOTER (bg #0F0F1E py-6 border-t white/8)
+Flex 3 cột:
+Logo (h-8 opacity-80)
+Center text: "© 2025 Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công. Được cấp phép Sở GTVT TP.HCM."
+Link "← Về Trang Chủ"
+6. RESPONSIVE
+Desktop (lg+): grid 3 cột (2 trái + 1 phải sticky).
+Tablet/Mobile: stack về 1 cột, sidebar hiện sau nội dung. CTA card vẫn hiển thị nhưng KHÔNG sticky trên mobile.
+Hero: H1 từ text-4xl (mobile) → text-6xl (lg).
+Schedule grid: grid-cols-1 sm:grid-cols-2.
+7. CHECKLIST NGHIỆM THU
+ 3 route /khoa-hoc/hang-b1, /khoa-hoc/hang-b2, /khoa-hoc/hang-c hoạt động.
+ Slug khác → trả notFound() → 404 page.
+ Mỗi page có metadata title + description riêng.
+ JSON-LD Course schema được render cho mỗi page.
+ Hero ảnh khóa hiển thị mờ (opacity 20%) + overlay gradient navy → đỏ.
+ Badge "PHỔ BIẾN NHẤT" chỉ hiện ở hang-b1.
+ 3 stat pills (Clock duration / Award hours / Users minAge) hiển thị đúng.
+ Section 1: heading "Bằng Lái Xe Hạng B1/B2/C Là Gì?" thay đổi theo slug.
+ Section 2: callout vàng "Thời Hạn Sử Dụng" hiển thị course.validity đầy đủ (B1: 55/60 tuổi rule; B2: 10 năm; C: 5 năm).
+ Section 3: 5 documents stagger fade-in từ trái, số tròn đỏ.
+ Section 4: lịch lý thuyết Thứ 7 + 4 ca thực hành hiển thị đúng.
+ Sidebar sticky top-24 trên desktop, scroll cùng nội dung trên mobile.
+ CTA buttons đều dẫn đúng: tel:0867741919 và /#contact (về form đăng ký landing).
+ Address link mở Google Maps tab mới.
+ Footer CTA band + minimal footer hiển thị đúng.
+ Tất cả data-testid được thêm cho button/link tương tác.
+ Lighthouse SEO ≥ 95 cho từng trang.
+8. LƯU Ý
+KHÔNG dịch hay rewrite nội dung tiếng Việt — copy nguyên văn từ file data.
+KHÔNG tạo lại fonts/globals — đã có từ landing page.
+KHÔNG thêm popup, sticky bar, loading screen — trang detail không có.
+Link "Tìm Hiểu Thêm" từ card khóa ở landing (#courses) phải dẫn sang đúng slug:
+b-auto → /khoa-hoc/hang-b1
+b-manual → /khoa-hoc/hang-b2
+c1 → /khoa-hoc/hang-c
+Dùng <Link> của next/link (KHÔNG dùng wouter).
+Dùng next/image cho ảnh khóa học trong hero (priority cho ảnh hero).
+Animation easing nhất quán với landing: [0.16, 1, 0.3, 1].

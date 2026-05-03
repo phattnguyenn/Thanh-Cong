@@ -12,10 +12,26 @@ import {
   BookOpen,
   Car,
   Clock,
+  XCircle,
+  ShieldCheck,
+  CreditCard,
+  CalendarDays,
+  MapPin,
+  FileText,
+  Users,
+  Award,
 } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
-import { COURSES, getCourse, getOtherCourses } from '@/data/courses'
+import {
+  COURSES,
+  DOCUMENTS,
+  THEORY_SCHEDULE,
+  PRACTICE_SCHEDULE,
+  COMMITMENTS,
+  getCourse,
+  getOtherCourses,
+} from '@/data/courses'
 
 export const dynamicParams = false
 
@@ -30,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourse(slug)
   if (!course) return {}
   return {
-    title: `${course.title} — Học Phí, Lịch Khai Giảng, Đăng Ký`,
-    description: course.description,
+    title: `${course.title} — Học Phí, Lịch Học, Hồ Sơ Đăng Ký`,
+    description: `${course.subtitle}. ${course.hours}, thời gian ${course.duration}. Đăng ký ngay tại 1184 Nguyễn Văn Tạo, Hiệp Phước, TP. Hồ Chí Minh.`,
     alternates: { canonical: `/khoa-hoc/${course.slug}` },
     openGraph: {
       title: `${course.title} — Trung Tâm Lái Xe Thành Công`,
@@ -41,13 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const documents = [
-  'Đơn xin học (theo mẫu trung tâm)',
-  'Phiếu khám sức khỏe (do trung tâm hỗ trợ)',
-  '12 ảnh 3x4 (nền xanh)',
-  'Photo CMND/CCCD (2 mặt)',
-  'Photo bằng PET A1 (nếu có — chỉ áp dụng nâng hạng)',
-]
+const ZALO = 'https://zalo.me/0867741919'
 
 export default async function CourseDetailPage({ params }: Props) {
   const { slug } = await params
@@ -62,11 +72,13 @@ export default async function CourseDetailPage({ params }: Props) {
     name: course.title,
     description: course.description,
     courseCode: course.slug,
-    educationalCredentialAwarded: `Giấy phép lái xe ${course.shortName}`,
+    educationalCredentialAwarded: `Giấy phép lái xe hạng ${course.licenseType}`,
     timeRequired: course.duration,
     provider: {
       '@type': 'DrivingSchool',
       name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
+      telephone: '+84867741919',
+      address: '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh',
       sameAs: 'https://laixethanhcong.vn',
     },
   }
@@ -111,7 +123,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left */}
             <div>
-              <div className="flex items-center gap-2 mb-6">
+              <div className="flex items-center gap-2 mb-6 flex-wrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                 <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
                   {course.shortName}
@@ -137,12 +149,12 @@ export default async function CourseDetailPage({ params }: Props) {
 
               <div className="border-t border-bg-tertiary my-8" />
 
-              <div className="grid grid-cols-2 gap-6 mb-10">
+              <div className="grid grid-cols-3 gap-6 mb-10">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
                     Thời Gian
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[40px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
                     {course.duration}
                   </p>
                 </div>
@@ -150,14 +162,22 @@ export default async function CourseDetailPage({ params }: Props) {
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
                     Thời Lượng
                   </p>
-                  <p className="font-heading font-semibold text-ink text-[40px] leading-none">
+                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
                     {course.hours}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                    Độ Tuổi
+                  </p>
+                  <p className="font-heading font-semibold text-ink text-[28px] md:text-[36px] leading-none">
+                    Từ {course.minAge}+
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
+                <PillButton variant="primary" icon={ArrowRight} href={ZALO}>
                   Đăng Ký Khóa Này
                 </PillButton>
                 <PillButton variant="outline" icon={Phone} href="tel:0867741919">
@@ -190,13 +210,85 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* VEHICLES */}
+      {/* SECTION 1 — WHAT IS THIS LICENSE */}
       <section className="bg-bg-secondary py-24">
+        <div className="container-wide">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+                  01 / Khái Niệm
+                </span>
+              </div>
+              <RevealText>
+                <h2
+                  className="font-heading font-semibold text-ink"
+                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                >
+                  Bằng Lái Hạng {course.licenseType} Là Gì?
+                </h2>
+              </RevealText>
+            </div>
+            <div className="lg:col-span-8 space-y-8">
+              <p className="text-text-muted text-[17px] leading-relaxed">
+                {course.what}
+              </p>
+
+              {/* Best for & Not allowed */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-bg-primary rounded-2xl p-8 border border-bg-tertiary">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <CheckCircle size={18} className="text-accent" />
+                    </div>
+                    <h3 className="font-heading font-semibold text-ink text-[18px]">
+                      Phù Hợp Với
+                    </h3>
+                  </div>
+                  <ul className="space-y-3">
+                    {course.bestFor.map((b) => (
+                      <li key={b} className="flex items-start gap-3 text-text-muted text-[15px] leading-relaxed">
+                        <span className="w-1 h-1 rounded-full bg-accent flex-shrink-0 mt-2.5" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {course.notAllowed && course.notAllowed.length > 0 && (
+                  <div className="bg-bg-primary rounded-2xl p-8 border border-bg-tertiary">
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className="w-9 h-9 rounded-lg bg-ink/5 flex items-center justify-center">
+                        <XCircle size={18} className="text-text-dim" />
+                      </div>
+                      <h3 className="font-heading font-semibold text-ink text-[18px]">
+                        Lưu Ý Hạn Chế
+                      </h3>
+                    </div>
+                    <ul className="space-y-3">
+                      {course.notAllowed.map((n) => (
+                        <li key={n} className="flex items-start gap-3 text-text-muted text-[15px] leading-relaxed">
+                          <span className="w-1 h-1 rounded-full bg-text-dim flex-shrink-0 mt-2.5" />
+                          {n}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2 — VEHICLES ALLOWED */}
+      <section className="bg-bg-primary py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
-              01 / Loại Xe Được Lái
+              02 / Loại Xe Được Lái
             </span>
           </div>
           <RevealText className="mb-4">
@@ -208,21 +300,21 @@ export default async function CourseDetailPage({ params }: Props) {
             </h2>
           </RevealText>
           <p className="text-text-dim text-[16px] mb-12">
-            Phạm vi điều khiển hợp pháp theo Bộ GTVT
+            Phạm vi điều khiển hợp pháp theo quy định Bộ GTVT
           </p>
 
           <div className="border-t border-bg-tertiary">
             {course.vehicles.map((v, i) => {
-              const Icon = i === course.vehicles.length - 1 && course.slug === 'hang-c' ? Truck : CarFront
+              const Icon = course.slug === 'hang-c' && i === 1 ? Truck : CarFront
               return (
                 <div
                   key={v}
-                  className="group flex items-center gap-6 py-8 border-b border-bg-tertiary hover:bg-bg-primary px-4 -mx-4 rounded-xl transition-colors"
+                  className="group flex items-center gap-6 py-8 border-b border-bg-tertiary hover:bg-bg-secondary px-4 -mx-4 rounded-xl transition-colors"
                 >
                   <span className="font-mono text-[20px] text-accent w-12">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <p className="flex-1 font-heading font-medium text-ink text-[24px] md:text-[32px] leading-snug">
+                  <p className="flex-1 font-heading font-medium text-ink text-[22px] md:text-[28px] leading-snug">
                     {v}
                   </p>
                   <Icon size={28} className="text-accent flex-shrink-0" />
@@ -233,13 +325,222 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* FEATURES */}
+      {/* SECTION 3 — MATERIAL & VALIDITY */}
+      <section className="bg-bg-secondary py-24">
+        <div className="container-wide">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+                  03 / Chất Liệu & Thời Hạn
+                </span>
+              </div>
+              <RevealText className="mb-6">
+                <h2
+                  className="font-heading font-semibold text-ink"
+                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                >
+                  Thẻ PET Bền Bỉ, Thời Hạn Rõ Ràng
+                </h2>
+              </RevealText>
+              <p className="text-text-muted text-[16px] leading-relaxed">
+                {course.material}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <div className="bg-bg-primary rounded-2xl p-8 border border-bg-tertiary">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <CreditCard size={20} className="text-accent" />
+                  </div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim">
+                    Đặc Điểm Thẻ
+                  </p>
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    'Nhựa PET cao cấp',
+                    'Chịu nhiệt 200°C',
+                    'Chống bong tróc, phai mực',
+                    'Kích thước như thẻ ATM',
+                  ].map((x) => (
+                    <li key={x} className="flex items-start gap-2 text-ink text-[15px]">
+                      <CheckCircle size={16} className="text-accent flex-shrink-0 mt-0.5" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-dark-bg rounded-2xl p-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+                    <Clock size={20} className="text-white" />
+                  </div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-white/60">
+                    Thời Hạn Sử Dụng
+                  </p>
+                </div>
+                <p className="text-white text-[16px] leading-relaxed">
+                  {course.validity}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4 — DOCUMENTS */}
       <section className="bg-bg-primary py-24">
         <div className="container-wide">
           <div className="flex items-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
-              02 / Điểm Nổi Bật
+              04 / Hồ Sơ Đăng Ký
+            </span>
+          </div>
+          <RevealText className="mb-12 max-w-3xl">
+            <h2
+              className="font-heading font-semibold text-ink"
+              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            >
+              Thủ Tục Hồ Sơ Cần Chuẩn Bị
+            </h2>
+          </RevealText>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            <div className="lg:col-span-2">
+              <div className="lg:sticky lg:top-32 space-y-6">
+                <p className="text-text-muted text-[17px] leading-relaxed">
+                  Trung tâm hỗ trợ học viên hoàn thiện hồ sơ trong vòng 2-3 ngày làm việc. Bạn chỉ cần chuẩn bị giấy tờ cá nhân — phần còn lại trung tâm lo trọn gói.
+                </p>
+                <div className="bg-bg-secondary border-l-4 border-accent rounded-r-xl p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">
+                    Lưu Ý Quan Trọng
+                  </p>
+                  <p className="text-ink text-[14px] leading-relaxed">
+                    CMND/CCCD phải còn rõ hình, rõ chữ, rõ số, không bong tróc, không quá 15 năm. Học viên từ <strong>{course.minAge} tuổi</strong> trở lên.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-3">
+              <ul className="border-t border-bg-tertiary">
+                {DOCUMENTS.map((doc, i) => (
+                  <li
+                    key={doc}
+                    className="flex items-center gap-5 py-5 border-b border-bg-tertiary"
+                  >
+                    <span className="w-8 h-8 rounded-full bg-accent text-white font-mono text-[13px] flex items-center justify-center flex-shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="flex-1 text-ink text-[16px] leading-snug">{doc}</span>
+                    <FileText size={18} className="text-text-dim flex-shrink-0" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — SCHEDULE */}
+      <section className="bg-bg-secondary py-24">
+        <div className="container-wide">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+              05 / Lịch Học Linh Hoạt
+            </span>
+          </div>
+          <RevealText className="mb-12 max-w-3xl">
+            <h2
+              className="font-heading font-semibold text-ink"
+              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+            >
+              Lịch Học Phù Hợp Mọi Lịch Cá Nhân
+            </h2>
+          </RevealText>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Theory */}
+            <div className="bg-bg-primary rounded-2xl p-10 border border-bg-tertiary">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                  <BookOpen size={22} className="text-accent" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim">
+                    Lý Thuyết
+                  </p>
+                  <p className="font-heading font-semibold text-ink text-[20px] leading-tight">
+                    Thứ 7 hàng tuần
+                  </p>
+                </div>
+              </div>
+              <div className="border-t border-bg-tertiary">
+                {THEORY_SCHEDULE.map((t) => (
+                  <div
+                    key={t.label}
+                    className="flex items-center justify-between py-3 border-b border-bg-tertiary last:border-b-0"
+                  >
+                    <span className="font-mono text-[12px] uppercase tracking-widest text-text-dim">
+                      {t.label}
+                    </span>
+                    <span className="font-heading text-ink text-[16px]">{t.value}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-text-muted text-[14px] leading-relaxed">
+                Học tại trung tâm + ứng dụng ôn 600 câu pháp luật giao thông trên điện thoại.
+              </p>
+            </div>
+
+            {/* Practice */}
+            <div className="bg-bg-primary rounded-2xl p-10 border border-bg-tertiary">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                  <Car size={22} className="text-accent" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim">
+                    Thực Hành
+                  </p>
+                  <p className="font-heading font-semibold text-ink text-[20px] leading-tight">
+                    4 ca / ngày — Linh động
+                  </p>
+                </div>
+              </div>
+              <div className="border-t border-bg-tertiary">
+                {PRACTICE_SCHEDULE.map((p) => (
+                  <div
+                    key={p.label}
+                    className="flex items-center justify-between py-3 border-b border-bg-tertiary last:border-b-0"
+                  >
+                    <span className="font-mono text-[12px] uppercase tracking-widest text-text-dim">
+                      {p.label}
+                    </span>
+                    <span className="font-heading text-ink text-[16px]">{p.value}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-text-muted text-[14px] leading-relaxed">
+                Đặt lịch theo yêu cầu của học viên — gọi hotline để đăng ký ca học phù hợp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 — FEATURES */}
+      <section className="bg-bg-primary py-24">
+        <div className="container-wide">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+              06 / Điểm Nổi Bật
             </span>
           </div>
           <RevealText className="mb-12">
@@ -247,7 +548,7 @@ export default async function CourseDetailPage({ params }: Props) {
               className="font-heading font-semibold text-ink"
               style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
             >
-              Điểm Nổi Bật Khóa {course.shortName}
+              Vì Sao Chọn Khóa {course.shortName} Tại Thành Công?
             </h2>
           </RevealText>
 
@@ -267,99 +568,104 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* DOCUMENTS */}
+      {/* SECTION 7 — COMMITMENTS */}
       <section className="bg-bg-secondary py-24">
         <div className="container-wide">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
-              03 / Hồ Sơ Đăng Ký
-            </span>
-          </div>
-          <RevealText className="mb-16 max-w-3xl">
-            <h2
-              className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
-            >
-              Hồ Sơ Đăng Ký Cần Chuẩn Bị
-            </h2>
-          </RevealText>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-            <div className="lg:col-span-2 lg:sticky lg:top-32 self-start">
-              <p className="text-text-muted text-[17px] leading-relaxed">
-                Trung tâm hỗ trợ học viên hoàn thiện hồ sơ trong vòng 2-3 ngày làm việc. Bạn chỉ cần chuẩn bị các giấy tờ cá nhân — phần còn lại trung tâm lo trọn gói.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
+                  07 / Cam Kết
+                </span>
+              </div>
+              <RevealText className="mb-6">
+                <h2
+                  className="font-heading font-semibold text-ink"
+                  style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
+                >
+                  Cam Kết Của Chúng Tôi
+                </h2>
+              </RevealText>
+              <p className="text-text-muted text-[16px] leading-relaxed mb-6">
+                15+ năm kinh nghiệm đào tạo, hơn 10.000 học viên đã thi đậu. Trung tâm đặt cam kết minh bạch lên hàng đầu.
               </p>
+              <div className="flex items-start gap-3 text-text-dim text-[14px]">
+                <ShieldCheck size={18} className="text-accent flex-shrink-0 mt-0.5" />
+                <span>Được cấp phép bởi Sở GTVT TP. Hồ Chí Minh</span>
+              </div>
             </div>
-            <div className="lg:col-span-3">
-              <ul className="border-t border-bg-tertiary">
-                {documents.map((doc) => (
-                  <li
-                    key={doc}
-                    className="flex items-center gap-4 py-5 border-b border-bg-tertiary"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                    <span className="flex-1 text-ink text-[16px]">{doc}</span>
-                    <CheckCircle size={18} className="text-text-dim flex-shrink-0" />
+            <div className="lg:col-span-7">
+              <ul className="bg-bg-primary rounded-2xl border border-bg-tertiary divide-y divide-bg-tertiary">
+                {COMMITMENTS.map((c, i) => (
+                  <li key={c} className="flex items-center gap-5 p-6">
+                    <span className="font-mono text-[13px] text-text-dim w-8">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <CheckCircle size={20} className="text-accent flex-shrink-0" />
+                    <span className="flex-1 text-ink text-[16px]">{c}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 bg-dark-bg rounded-xl p-6">
-                <p className="font-mono text-[12px] uppercase tracking-widest text-white">
-                  ⚡ Thẻ PET bền, chịu nhiệt 200°C — không bong tróc, không phai mực
-                </p>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SCHEDULE */}
-      <section className="bg-bg-primary py-24">
+      {/* SECTION 8 — ADDRESS */}
+      <section className="bg-bg-primary py-20">
         <div className="container-wide">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
-              04 / Lịch Học Linh Hoạt
-            </span>
-          </div>
-          <RevealText className="mb-16 max-w-3xl">
-            <h2
-              className="font-heading font-semibold text-ink"
-              style={{ fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
-            >
-              Lịch Học Phù Hợp Mọi Lịch Cá Nhân
-            </h2>
-          </RevealText>
+          <div className="bg-bg-secondary rounded-3xl p-10 md:p-14 border border-bg-tertiary">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <MapPin size={18} className="text-accent" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                    Địa Chỉ Nộp Hồ Sơ
+                  </p>
+                  <a
+                    href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-heading font-semibold text-ink text-[16px] leading-snug hover:text-accent transition-colors block"
+                  >
+                    1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                  </a>
+                  <p className="text-text-dim text-[13px] mt-1">Nhấn để xem trên Google Maps</p>
+                </div>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-bg-secondary p-12 rounded-2xl border-l-4 border-l-accent">
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-                <BookOpen size={22} className="text-accent" />
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <CalendarDays size={18} className="text-accent" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                    Giờ Làm Việc
+                  </p>
+                  <p className="font-heading font-semibold text-ink text-[16px] leading-snug">
+                    7h00 — 21h00
+                  </p>
+                  <p className="text-text-dim text-[13px] mt-1">Cả Thứ 7 và Chủ Nhật</p>
+                </div>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-3">
-                Lý Thuyết
-              </p>
-              <p className="font-heading font-semibold text-ink text-[32px] leading-tight mb-3">
-                Thứ 7 hàng tuần
-              </p>
-              <p className="text-text-muted text-[15px] leading-relaxed">
-                Học tại trung tâm + ứng dụng ôn 450 câu pháp luật.
-              </p>
-            </div>
-            <div className="bg-bg-secondary p-12 rounded-2xl border-l-4 border-l-accent">
-              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-                <Car size={22} className="text-accent" />
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <Users size={18} className="text-accent" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
+                    Tư Vấn Viên
+                  </p>
+                  <p className="font-heading font-semibold text-ink text-[16px] leading-snug">
+                    Hỗ trợ 24/7
+                  </p>
+                  <p className="text-text-dim text-[13px] mt-1">Phản hồi trong 15 phút</p>
+                </div>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-3">
-                Thực Hành
-              </p>
-              <p className="font-heading font-semibold text-ink text-[32px] leading-tight mb-3">
-                Linh động theo học viên
-              </p>
-              <p className="text-text-muted text-[15px] leading-relaxed">
-                Sáng / Chiều / Tối — đặt lịch qua hotline.
-              </p>
             </div>
           </div>
         </div>
@@ -371,7 +677,7 @@ export default async function CourseDetailPage({ params }: Props) {
           <div className="flex items-center justify-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-white">
-              05 / Đăng Ký Ngay
+              Sẵn Sàng Bắt Đầu
             </span>
           </div>
           <RevealText className="mb-6">
@@ -383,7 +689,7 @@ export default async function CourseDetailPage({ params }: Props) {
             </h2>
           </RevealText>
           <p className="text-white/70 text-[17px] leading-relaxed max-w-xl mx-auto mb-12">
-            Để lại thông tin, tư vấn viên sẽ liên hệ trong vòng 15 phút.
+            Bấm Zalo hoặc gọi hotline — tư vấn viên phản hồi trong 15 phút.
           </p>
 
           <div className="max-w-md mx-auto bg-white/5 backdrop-blur rounded-2xl p-8 border border-white/10">
@@ -399,16 +705,14 @@ export default async function CourseDetailPage({ params }: Props) {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
-                Để Lại Thông Tin
+              <PillButton variant="primary" icon={ArrowRight} href={ZALO} fullWidth>
+                Nhắn Zalo Đăng Ký
               </PillButton>
               <a
-                href="https://zalo.me/0867741919"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="tel:0867741919"
                 className="font-mono text-[12px] uppercase tracking-widest text-white/70 hover:text-white transition-colors py-2"
               >
-                Hoặc Chat Qua Zalo
+                Hoặc gọi trực tiếp
               </a>
             </div>
           </div>
@@ -464,9 +768,15 @@ export default async function CourseDetailPage({ params }: Props) {
                     </h3>
                     <p className="text-text-dim text-[14px] mb-6">{c.subtitle}</p>
                     <div className="flex items-center justify-between pt-6 border-t border-bg-tertiary mt-auto">
-                      <div className="flex items-center gap-2 text-text-dim text-[13px]">
-                        <Clock size={14} />
-                        <span>{c.duration}</span>
+                      <div className="flex items-center gap-4 text-text-dim text-[13px]">
+                        <span className="flex items-center gap-1.5">
+                          <Clock size={14} />
+                          {c.duration}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Award size={14} />
+                          {c.hours}
+                        </span>
                       </div>
                       <ArrowUpRight size={20} className="text-ink group-hover:text-accent transition-colors" />
                     </div>

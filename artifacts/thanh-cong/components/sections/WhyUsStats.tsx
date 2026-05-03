@@ -6,7 +6,7 @@ const stats = [
   { value: 10000, suffix: '+', label: 'Học Viên Tốt Nghiệp' },
   { value: 92, suffix: '%', label: 'Tỷ Lệ Đậu' },
   { value: 15, suffix: '+', label: 'Năm Kinh Nghiệm' },
-  { value: 4, suffix: '', label: 'Cơ Sở TP.HCM' },
+  { value: 24, suffix: '/7', label: 'Hỗ Trợ Học Viên' },
 ]
 
 const pillars = [
@@ -27,8 +27,8 @@ const pillars = [
   },
   {
     icon: MapPin,
-    title: '4 Cơ Sở Thuận Tiện Đi Lại',
-    desc: 'Nhà Bè, Tân Bình, Quận 4 — dễ dàng tiếp cận từ mọi quận trong TP.HCM.',
+    title: 'Sân Tập Quy Mô Tại Hiệp Phước',
+    desc: '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh — sân tập rộng rãi, đầy đủ tiêu chuẩn sát hạch.',
   },
 ]
 

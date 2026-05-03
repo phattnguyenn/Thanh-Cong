@@ -19,7 +19,7 @@ const tiles = [
   {
     src: '/images/yard-overview.png',
     title: 'Sân Tập Quy Mô',
-    caption: 'Bốn cơ sở rộng rãi khắp TP.HCM.',
+    caption: 'Sân tập rộng rãi tại Hiệp Phước, TP. Hồ Chí Minh.',
     span: '',
     height: 'h-[280px]',
   },
@@ -39,7 +39,7 @@ export default function FleetShowcase() {
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">
-            Cơ Sở &amp; Đội Xe
+            Sân Tập &amp; Đội Xe
           </span>
         </div>
 

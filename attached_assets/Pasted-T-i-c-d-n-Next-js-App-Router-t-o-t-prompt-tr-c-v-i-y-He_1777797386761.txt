@@ -1,0 +1,217 @@
+Tôi có dự án Next.js App Router (đã tạo từ prompt trước) với đầy đủ Header, Footer, Popup, design tokens, motion variants, và các component PillButton/RevealText/ChevronTicker/Marquee/CountUp. Giờ cần thêm module "Khóa Học".
+
+⚠️ STACK & STYLE (giống prompt 1, không được sai):
+- Next.js 14+ App Router + TypeScript + Tailwind + Framer Motion.
+- KHÔNG tạo lại Header/Footer/PopupSystem/PillButton — đã có. CHỈ import dùng lại.
+- Server Component + generateStaticParams (SSG hết 3 slug).
+- generateMetadata động.
+- next/image cho mọi ảnh, next/link cho mọi link nội bộ.
+- Giữ NGUYÊN văn tiếng Việt verbatim.
+
+🎨 STYLE GUIDE (clone 100% loginord.framer.website — tóm lại):
+- Color: bg #1C1817, card #363130, border #46403F, accent #C8102E, text white/#CFCACA/#9E9694
+- Font: Urbanist 600 (heading display lớn), Inter (body 17-18px), Sometype Mono UPPERCASE 12-14px (eyebrow/label/nav/số liệu)
+- Section padding dọc clamp(96px, 14vw, 200px) — RẤT THOÁNG
+- Heading H1 hero: clamp(64px, 10vw, 140px) line-height 0.95
+- PillButton có icon-circle gắn liền bên phải cách 4px
+- Eyebrow luôn có dot cam "●" đứng đầu, mono uppercase
+- Animation: maskReveal cho heading (clip-path wipe), fadeUp cho body, fadeUpStagger cho grid, scaleIn cho image, viewport once true margin -100px
+- Image cinematic: overlay gradient + hover scale 1.05
+
+📁 FILES CẦN TẠO:
+app/
+  khoa-hoc/
+    page.tsx               ← /khoa-hoc — listing 3 khóa
+    [slug]/
+      page.tsx             ← Chi tiết, SSG
+data/
+  courses.ts               ← const COURSES với 3 object
+components/sections/
+  CourseHero.tsx
+  CourseVehicles.tsx
+  CourseFeatures.tsx
+  CourseDocuments.tsx
+  CourseSchedule.tsx
+  CourseRelated.tsx
+
+🔍 SEO mỗi trang chi tiết:
+- title: "{course.title} — Học Phí, Lịch Khai Giảng, Đăng Ký"
+- description: course.description
+- canonical, OG image dùng /images/{course.image}
+- JSON-LD "Course" với provider DrivingSchool, courseCode = slug, educationalCredentialAwarded = "Giấy phép lái xe hạng X", timeRequired = course.duration
+- BreadcrumbList JSON-LD: Trang Chủ → Khóa Học → {course.title}
+
+📚 DỮ LIỆU (data/courses.ts) — copy NGUYÊN:
+
+const COURSES = [
+  {
+    slug: "hang-b1",
+    title: "Hạng B Tự Động (B1)",
+    shortName: "Hạng B Tự Động",
+    image: "/images/course-b1-auto.png",
+    badge: "PHỔ BIẾN NHẤT",
+    subtitle: "Xe ô tô số tự động dưới 9 chỗ",
+    description: "Bằng lái xe B1 dành cho cá nhân/gia đình, không kinh doanh vận tải. Lái xe số tự động 4-9 chỗ, tải dưới 3,5 tấn.",
+    duration: "3–4 tháng",
+    hours: "292 giờ",
+    vehicles: ["Xe ô tô số tự động 4-9 chỗ", "Xe tải dưới 3,5 tấn (số tự động)"],
+    features: [
+      "292 giờ học theo chuẩn Bộ GTVT",
+      "Thực hành tại sân tập đạt chuẩn",
+      "Cabin điện tử mô phỏng hiện đại",
+      "Giáo viên chứng chỉ hành nghề quốc gia"
+    ]
+  },
+  {
+    slug: "hang-b2",
+    title: "Hạng B Cơ Khí (B2)",
+    shortName: "Hạng B Cơ Khí",
+    image: "/images/course-b2-manual.png",
+    badge: null,
+    subtitle: "Xe ô tô số sàn dưới 9 chỗ",
+    description: "Bằng lái phổ biến, lái được cả số sàn và tự động, kinh doanh vận tải (Grab, taxi), đổi được bằng quốc tế IDP.",
+    duration: "4–5 tháng",
+    hours: "352 giờ",
+    vehicles: ["Xe ô tô số sàn 4-9 chỗ", "Xe ô tô số tự động 4-9 chỗ", "Xe tải dưới 3,5 tấn"],
+    features: [
+      "352 giờ học theo chuẩn Bộ GTVT",
+      "Luyện kỹ năng sang số thành thạo",
+      "Thực hành trên xe đời mới nhất",
+      "Ôn luyện 450 câu lý thuyết pháp luật"
+    ]
+  },
+  {
+    slug: "hang-c",
+    title: "Hạng C1",
+    shortName: "Hạng C1",
+    image: "/images/course-c1-truck.png",
+    badge: null,
+    subtitle: "Xe tải trọng tải dưới 3,5 tấn",
+    description: "Bằng lái xe tải hạng nặng (trên 3,5 tấn), lái được cả xe 4-9 chỗ, mở rộng cơ hội việc làm chuyên nghiệp.",
+    duration: "4–5 tháng",
+    hours: "420 giờ",
+    vehicles: ["Xe ô tô số sàn & tự động 4-9 chỗ", "Xe tải từ 3,5 tấn trở lên"],
+    features: [
+      "Đào tạo lái xe tải hạng nhẹ",
+      "Kỹ năng xử lý xe tải chuyên biệt",
+      "Sân luyện tập xe tải chuẩn Bộ GTVT",
+      "Hỗ trợ hồ sơ thi sát hạch trọn gói"
+    ]
+  }
+];
+
+═══════════════════════════════════════
+LAYOUT TRANG CHI TIẾT — 8 SECTION
+═══════════════════════════════════════
+
+═══ 1. BREADCRUMB (mini, mono uppercase) ═══
+Padding-top 120px (chừa Header), mono dim:
+"TRANG CHỦ / KHÓA HỌC / {course.title.toUpperCase()}"
+Có animation fadeUp.
+
+═══ 2. COURSE HERO (CourseHero.tsx) — full viewport, cinematic ═══
+2 cột grid 50/50, min-height 80vh:
+Cột trái (padding 80px):
+- Eyebrow "● {course.shortName.toUpperCase()}"
+- Nếu course.badge: pill nhỏ nền #C8102E mono UPPERCASE 11px hiển thị badge
+- H1 RevealText (Urbanist 600, clamp 56-120px, white, line-height 0.95): course.title
+- Sub Inter 22px text-muted: course.subtitle
+- Paragraph Inter 17px text-dim max-w-md: course.description
+- Divider 1px #46403F
+- 2 stat block (mono uppercase, label dim 12px, giá trị Urbanist 48px white):
+  THỜI GIAN: course.duration  |  THỜI LƯỢNG: course.hours
+- 2 PillButton:
+  <PillButton primary icon={ArrowRight}>Đăng Ký Khóa Này</PillButton> (scroll smooth tới #dang-ky)
+  <PillButton outline icon={Phone}>Gọi 0867 741 919</PillButton>
+
+Cột phải:
+- <Image src={course.image} fill /> với aspect ratio fit, object-cover, có overlay gradient nhẹ + decorative noise
+- Animation: scaleIn (1.1 → 1) + fade trong 1.4s
+- Có 1 frame bo tròn 24px, border 1px #46403F bao ngoài
+- Floating mono small dưới ảnh (góc trái-dưới): "● ĐÃ ĐÀO TẠO 10.000+ HỌC VIÊN"
+
+═══ 3. COURSE VEHICLES (CourseVehicles.tsx) ═══
+Eyebrow "● 01 / LOẠI XE ĐƯỢC LÁI"
+H2 (Urbanist clamp 48-80px): "Bằng {course.shortName} Lái Được Xe Gì?"
+Sub 1 dòng dim: "Phạm vi điều khiển hợp pháp theo Bộ GTVT"
+List course.vehicles: mỗi item là 1 row riêng, padding 32px y, border-bottom 1px #46403F
+- Trái: số mono "01 / 02 / 03" cam, size 24px
+- Giữa: tên xe Urbanist 28-36px white
+- Phải: icon Lucide CarFront/Truck cam 28px
+Hover row: bg #363130, dot cam slide-in trái.
+
+═══ 4. COURSE FEATURES (CourseFeatures.tsx) ═══
+Eyebrow "● 02 / ĐIỂM NỔI BẬT"
+H2: "Điểm Nổi Bật Khóa {course.shortName}"
+Grid 2x2 (desktop), 1 cột mobile, gap 24px:
+Mỗi feature card:
+- bg #363130, rounded-2xl, padding 40px, border 1px #46403F
+- Top: số "01" mono giant 64px cam, opacity 30%
+- H3 Urbanist 24px white: feature text
+- (không cần body text — chỉ tiêu đề lớn, minimal)
+- Hover: border → #C8102E, translateY(-4px)
+- Animation: fadeUpStagger
+
+═══ 5. COURSE DOCUMENTS (CourseDocuments.tsx) — chung cho cả 3 khóa ═══
+Eyebrow "● 03 / HỒ SƠ ĐĂNG KÝ"
+H2: "Hồ Sơ Đăng Ký Cần Chuẩn Bị"
+Layout 2 cột:
+Cột trái (sticky): paragraph hướng dẫn:
+"Trung tâm hỗ trợ học viên hoàn thiện hồ sơ trong vòng 2-3 ngày làm việc. Bạn chỉ cần chuẩn bị các giấy tờ cá nhân — phần còn lại trung tâm lo trọn gói."
+Cột phải: list 5 item:
+- Đơn xin học (theo mẫu trung tâm)
+- Phiếu khám sức khỏe (do trung tâm hỗ trợ)
+- 12 ảnh 3x4 (nền xanh)
+- Photo CMND/CCCD (2 mặt)
+- Photo bằng PET A1 (nếu có — chỉ áp dụng nâng hạng)
+Mỗi item: row có dot cam trái + text white + icon CheckCircle dim phải.
+
+Note box dưới — nền #46403F rounded-xl padding 24px, mono uppercase 13px:
+"⚡ THẺ PET BỀN, CHỊU NHIỆT 200°C — KHÔNG BONG TRÓC, KHÔNG PHAI MỰC"
+
+═══ 6. COURSE SCHEDULE (CourseSchedule.tsx) ═══
+Eyebrow "● 04 / LỊCH HỌC LINH HOẠT"
+H2: "Lịch Học Phù Hợp Mọi Lịch Cá Nhân"
+2 column card:
+- Card 1 "LÝ THUYẾT": icon BookOpen, "Thứ 7 hàng tuần" (Urbanist 36px), sub "Học tại trung tâm + ứng dụng ôn 450 câu pháp luật"
+- Card 2 "THỰC HÀNH": icon Car, "Linh động theo học viên" (Urbanist 36px), sub "Sáng / Chiều / Tối — đặt lịch qua hotline"
+Card style: bg #363130 padding 48px rounded-2xl border-l-4 border-l-#C8102E
+
+═══ 7. CTA FORM (id="dang-ky") ═══
+Eyebrow "● 05 / ĐĂNG KÝ NGAY"
+H2 RevealText: "Đăng Ký Khóa {course.shortName} Hôm Nay"
+Sub: "Để lại thông tin, tư vấn viên sẽ liên hệ trong vòng 15 phút"
+Tái sử dụng <ContactForm defaultCourse={course.shortName} /> đã có sẵn từ Prompt 1.
+Style: full-width section, bg #363130, padding 120px y.
+
+═══ 8. RELATED COURSES (CourseRelated.tsx) ═══
+Eyebrow "● CÓ THỂ BẠN QUAN TÂM"
+H2: "Khám Phá Các Khóa Khác"
+Grid 2 cột với 2 khóa còn lại (loại trừ slug hiện tại) — style giống CoursesGrid trang chủ ở Prompt 1.
+Có <PillButton outline icon={ArrowUpRight}>Xem Tất Cả Khóa Học</PillButton> link về /khoa-hoc
+
+═══════════════════════════════════════
+TRANG LISTING /khoa-hoc (page.tsx)
+═══════════════════════════════════════
+Metadata:
+- title: "Khóa Học Lái Xe — Hạng B1, B2, C1"
+- description: "Tất cả khóa đào tạo lái xe tại Trung Tâm Thành Công TP.HCM. Hạng B tự động, B cơ khí, C1. Học phí minh bạch, lịch linh hoạt, hỗ trợ hồ sơ trọn gói."
+
+Layout:
+- Padding-top 200px
+- Eyebrow "● 03 KHÓA ĐÀO TẠO"
+- H1 RevealText (Urbanist clamp 64-120px): "Tất Cả Khóa Học Lái Xe"
+- Sub max-w-2xl Inter 22px dim: "Chọn hạng bằng lái phù hợp với nhu cầu di chuyển và công việc của bạn. Tất cả khóa học đều theo chuẩn Bộ GTVT, có cabin điện tử mô phỏng và đội ngũ giáo viên chứng chỉ quốc gia."
+- Grid 3 cột (giống CoursesGrid trang chủ Prompt 1)
+- CTA cuối: section nhỏ "Chưa biết chọn khóa nào?" + <PillButton primary>Tư Vấn Miễn Phí</PillButton>
+
+🎯 CHECKLIST:
+- Build pass, type pass, generateStaticParams trả về 3 slug
+- Test cả 3 URL: /khoa-hoc/hang-b1, /khoa-hoc/hang-b2, /khoa-hoc/hang-c đều render đúng
+- Slug không tồn tại → notFound() (404)
+- View-source verify title + meta description + JSON-LD Course đúng cho từng slug
+- Lighthouse SEO ≥ 95
+- Tất cả animation maskReveal/fadeUp/fadeUpStagger chạy mượt
+- Hover effect card và button đúng spec
+
+REFERENCE STYLE: https://loginord.framer.website/ — minimal dark cinematic, Urbanist + mono, pill button + icon-circle, eyebrow có dot cam, section padding rất thoáng. Brand color đỏ #C8102E (KHÔNG cam). Nội dung 100% từ COURSES data.

@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     default: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công — TP.HCM',
   },
   description:
-    'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. 4 cơ sở Nhà Bè, Tân Bình, Quận 4.',
+    'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. Địa chỉ: 1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh.',
   keywords: [
     'học lái xe TPHCM',
     'sát hạch GPLX',
     'bằng lái B1 B2 C1',
     'trung tâm Thành Công',
-    'đào tạo lái xe Nhà Bè',
+    'đào tạo lái xe Hiệp Phước',
   ],
   openGraph: {
     title: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công',
@@ -63,9 +63,9 @@ const jsonLd = {
   name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '1184 Nguyễn Văn Tạo',
-    addressLocality: 'Long Thới, Nhà Bè',
-    addressRegion: 'TP.HCM',
+    streetAddress: '1184 Nguyễn Văn Tạo, Ấp 31',
+    addressLocality: 'Hiệp Phước',
+    addressRegion: 'TP. Hồ Chí Minh',
     addressCountry: 'VN',
   },
   telephone: '+842867741919',

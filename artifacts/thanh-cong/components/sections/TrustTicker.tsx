@@ -4,7 +4,7 @@ const items = [
   'Thành lập 2009 — 15+ năm hoạt động',
   'Được cấp phép Sở GTVT TP.HCM',
   'Hơn 10.000 học viên đã tốt nghiệp',
-  '4 cơ sở Nhà Bè - Tân Bình - Quận 4',
+  'Sân tập rộng tại Hiệp Phước, TP. Hồ Chí Minh',
   'Tỷ lệ đậu sát hạch trên 92%',
 ]
 

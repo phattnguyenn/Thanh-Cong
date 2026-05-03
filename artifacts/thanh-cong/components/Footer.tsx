@@ -91,12 +91,12 @@ export default function Footer() {
                 0867 741 919
               </a>
               <a
-                href="https://maps.google.com/?q=1184+Nguyen+Van+Tao+Long+Thoi+Nha+Be+TPHCM"
+                href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/80 text-[14px] leading-relaxed hover:text-white transition-colors"
               >
-                1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM
+                1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
               </a>
               <div className="flex items-center gap-3 mt-1">
                 <a

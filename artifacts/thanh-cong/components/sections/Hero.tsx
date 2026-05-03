@@ -69,7 +69,7 @@ export default function Hero() {
             >
               <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0" />
               <span className="text-white/85 text-[16px] leading-relaxed">
-                Tại 4 cơ sở khắp TP.HCM.
+                Tại Hiệp Phước, TP. Hồ Chí Minh.
               </span>
             </motion.div>
 
@@ -97,7 +97,7 @@ export default function Hero() {
               Tin cậy. Minh bạch. Tận tâm.
             </p>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/60 leading-relaxed mt-1">
-              Khai giảng định kỳ tại 4 cơ sở.
+              Khai giảng định kỳ — Hiệp Phước, TP. HCM.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function Hero() {
             {[
               { value: 15, suffix: '+', label: 'Năm' },
               { value: 92, suffix: '%', label: 'Đậu Sát Hạch' },
-              { value: 4, suffix: '', label: 'Cơ Sở' },
+              { value: 10, suffix: 'k+', label: 'Học Viên' },
             ].map((stat, i) => (
               <div
                 key={i}

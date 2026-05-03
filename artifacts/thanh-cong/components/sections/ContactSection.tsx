@@ -102,7 +102,7 @@ export default function ContactSection() {
                     Địa Chỉ
                   </p>
                   <p className="text-text-muted text-[15px] leading-relaxed">
-                    1184 Nguyễn Văn Tạo, Long Thới, Nhà Bè, TP.HCM
+                    1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
                   </p>
                 </div>
               </div>

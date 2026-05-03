@@ -68,7 +68,8 @@ const jsonLd = {
     addressRegion: 'TP. Hồ Chí Minh',
     addressCountry: 'VN',
   },
-  telephone: '+842867741919',
+  telephone: '+841900636836',
+  email: 'dangkyhoc@trungtamthanhcong.vn',
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.8',

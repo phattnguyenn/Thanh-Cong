@@ -1,34 +1,34 @@
-import { Building2, GraduationCap, Trophy, MapPin } from 'lucide-react'
+import { Target, MapPinned, Monitor, HeartHandshake } from 'lucide-react'
 import RevealText from '@/components/RevealText'
 import CountUp from '@/components/CountUp'
 
 const stats = [
-  { value: 10000, suffix: '+', label: 'Học Viên Tốt Nghiệp' },
+  { value: 1000, suffix: '+', label: 'Học Viên / Năm' },
   { value: 92, suffix: '%', label: 'Tỷ Lệ Đậu' },
-  { value: 15, suffix: '+', label: 'Năm Kinh Nghiệm' },
+  { value: 16, suffix: '+', label: 'Năm Kinh Nghiệm' },
   { value: 24, suffix: '/7', label: 'Hỗ Trợ Học Viên' },
 ]
 
 const pillars = [
   {
-    icon: Building2,
-    title: 'Cơ Sở Vật Chất Hiện Đại',
-    desc: 'Sân tập đạt chuẩn Bộ GTVT, trang bị cabin điện tử mô phỏng, xe học đời mới nhất.',
+    icon: Target,
+    title: 'Sân Tập Chuẩn Mẫu Sân Sát Hạch',
+    desc: 'Sân tập được thiết kế chuẩn mẫu theo sân sát hạch — học viên làm quen môi trường thi thực tế ngay từ buổi đầu.',
   },
   {
-    icon: GraduationCap,
-    title: 'Đội Ngũ Giáo Viên Giàu Kinh Nghiệm',
-    desc: '100% giáo viên có chứng chỉ hành nghề quốc gia, kinh nghiệm giảng dạy trên 5 năm.',
+    icon: MapPinned,
+    title: 'Sân Sát Hạch Tại Chỗ',
+    desc: 'Có sân sát hạch ngay tại trung tâm — học viên được dợt xe cảm ứng trước khi thi chính thức.',
   },
   {
-    icon: Trophy,
-    title: 'Tỷ Lệ Đậu Sát Hạch Cao',
-    desc: 'Hơn 92% học viên đậu sát hạch ngay lần thi đầu tiên — chúng tôi cam kết chất lượng đầu ra.',
+    icon: Monitor,
+    title: '10+ Cabin Mô Phỏng Đời Mới',
+    desc: 'Hệ thống cabin mô phỏng hiện đại theo chuẩn Bộ GTVT — luyện thao tác cơ bản trong môi trường an toàn.',
   },
   {
-    icon: MapPin,
-    title: 'Sân Tập Quy Mô Tại Hiệp Phước',
-    desc: '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh — sân tập rộng rãi, đầy đủ tiêu chuẩn sát hạch.',
+    icon: HeartHandshake,
+    title: 'Hỗ Trợ Trọn Vẹn',
+    desc: 'Hỗ trợ xuyên suốt từ đăng ký đến nhận bằng — lịch học linh hoạt theo nhu cầu cá nhân.',
   },
 ]
 
@@ -49,7 +49,7 @@ export default function WhyUsStats() {
             className="font-heading font-semibold text-ink leading-none"
             style={{ fontSize: 'clamp(28px, 5.5vw, 80px)', lineHeight: 1.12, letterSpacing: '-0.015em' }}
           >
-            Tại Sao Hơn 10.000<br />Học Viên Tin Chọn Thành Công?
+            Tại Sao Hơn 1.000 Học Viên<br />Mỗi Năm Tin Chọn Thành Công?
           </h2>
         </RevealText>
 

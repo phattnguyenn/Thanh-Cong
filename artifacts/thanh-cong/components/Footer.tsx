@@ -57,6 +57,9 @@ export default function Footer() {
               ↗
             </span>
           </div>
+          <p className="mt-3 md:mt-4 italic font-mono text-accent text-[14px] tracking-wide">
+            Thành Công — Vững Tin Tay Lái
+          </p>
         </div>
 
         {/* MOBILE: accordion */}
@@ -93,10 +96,10 @@ export default function Footer() {
               Liên Hệ
             </p>
             <a
-              href="tel:0867741919"
+              href="tel:1900636836"
               className="press inline-block font-heading font-semibold text-white text-[20px] mb-2"
             >
-              0867 741 919
+              1900 636 836
             </a>
             <a
               href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
@@ -124,7 +127,7 @@ export default function Footer() {
                 <MessageCircle size={16} />
               </a>
               <a
-                href="tel:0867741919"
+                href="tel:1900636836"
                 className="press w-11 h-11 rounded-full border border-dark-border flex items-center justify-center text-white/70"
               >
                 <Phone size={16} />
@@ -184,10 +187,10 @@ export default function Footer() {
             </h4>
             <div className="flex flex-col gap-4">
               <a
-                href="tel:0867741919"
+                href="tel:1900636836"
                 className="font-heading font-semibold text-white text-xl hover:text-white transition-colors"
               >
-                0867 741 919
+                1900 636 836
               </a>
               <a
                 href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
@@ -215,7 +218,7 @@ export default function Footer() {
                   <MessageCircle size={15} />
                 </a>
                 <a
-                  href="tel:0867741919"
+                  href="tel:1900636836"
                   className="w-9 h-9 rounded-full border border-dark-border flex items-center justify-center text-white/60 hover:border-accent hover:text-white transition-all duration-300"
                 >
                   <Phone size={15} />

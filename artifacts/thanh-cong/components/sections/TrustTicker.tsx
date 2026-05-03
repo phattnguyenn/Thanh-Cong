@@ -1,11 +1,13 @@
 import Marquee from '@/components/Marquee'
 
 const items = [
-  'Thành lập 2009 — 15+ năm hoạt động',
-  'Được cấp phép Sở GTVT TP.HCM',
-  'Hơn 10.000 học viên đã tốt nghiệp',
-  'Sân tập rộng tại Hiệp Phước, TP. Hồ Chí Minh',
-  'Tỷ lệ đậu sát hạch trên 92%',
+  '16 năm hoạt động',
+  'Top 3 TP.HCM',
+  'Sân sát hạch tại chỗ',
+  '10+ cabin mô phỏng đời mới',
+  'Sân tập chuẩn mẫu sân sát hạch',
+  'Cấp phép Sở GTVT TP.HCM',
+  'Thành Công — Vững Tin Tay Lái',
 ]
 
 export default function TrustTicker() {
@@ -16,6 +18,7 @@ export default function TrustTicker() {
         speed="medium"
         itemClassName="font-heading font-semibold text-white text-[14px] sm:text-base md:text-lg tracking-wide"
         separatorClassName="text-white/50"
+        separator="·"
       />
     </div>
   )

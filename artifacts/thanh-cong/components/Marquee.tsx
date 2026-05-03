@@ -6,9 +6,10 @@ interface MarqueeProps {
   className?: string
   itemClassName?: string
   separatorClassName?: string
+  separator?: string
 }
 
-export default function Marquee({ items, speed = 'medium', className, itemClassName, separatorClassName }: MarqueeProps) {
+export default function Marquee({ items, speed = 'medium', className, itemClassName, separatorClassName, separator = '●' }: MarqueeProps) {
   const all = [...items, ...items]
   const cls = speed === 'fast' ? 'animate-ticker-fast' : speed === 'slow' ? 'animate-ticker-slow' : 'animate-ticker-medium'
 
@@ -18,7 +19,7 @@ export default function Marquee({ items, speed = 'medium', className, itemClassN
         {all.map((item, i) => (
           <span key={i} className={cn('inline-flex items-center flex-shrink-0', itemClassName)}>
             {item}
-            <span className={cn('mx-10 text-sm', separatorClassName ?? 'text-accent')} aria-hidden>●</span>
+            <span className={cn('mx-10 text-sm', separatorClassName ?? 'text-accent')} aria-hidden>{separator}</span>
           </span>
         ))}
       </div>

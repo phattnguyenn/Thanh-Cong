@@ -77,9 +77,16 @@ export default function CoursesGrid() {
         </div>
 
         {/* Grid (desktop) / horizontal scroll (mobile) */}
-        <div className="h-scroll md:hidden">
-          {courses.map((course) => (
-            <div key={course.slug}>
+        <div className="h-scroll md:hidden" style={{ scrollPaddingInline: '20px' }}>
+          {courses.map((course, idx) => (
+            <div
+              key={course.slug}
+              style={{
+                flex: '0 0 calc(100vw - 80px)',
+                maxWidth: '340px',
+                scrollMarginInlineStart: idx === 0 ? '20px' : undefined,
+              }}
+            >
               <Link href={`/khoa-hoc/${course.slug}`}>
                 <div className="group relative bg-bg-primary rounded-2xl overflow-hidden border border-bg-tertiary cursor-pointer">
                   {course.badge && (

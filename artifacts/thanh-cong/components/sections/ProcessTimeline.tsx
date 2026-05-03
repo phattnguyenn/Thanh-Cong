@@ -76,23 +76,25 @@ export default function ProcessTimeline() {
             Quy trình minh bạch từng bước — vuốt ngang để xem.
           </p>
 
-          <div className="h-scroll mb-7">
-            {steps.map((step) => (
+          <div className="h-scroll mb-7" style={{ scrollPaddingInline: '20px' }}>
+            {steps.map((step, idx) => (
               <div
                 key={step.n}
-                className="rounded-2xl bg-dark-card border border-white/10 p-6"
-                style={{ flex: '0 0 78%', maxWidth: '280px' }}
+                className="flex-shrink-0 w-[280px] bg-dark-card rounded-2xl p-5 border border-dark-border"
+                style={{ scrollMarginInlineStart: idx === 0 ? '20px' : undefined }}
               >
-                <span
-                  className="font-heading font-bold leading-none block mb-3"
-                  style={{ fontSize: '64px', color: 'rgba(218,37,29,0.35)' }}
-                >
-                  {step.n}
-                </span>
-                <h3 className="font-heading font-semibold text-white text-[18px] mb-2 leading-tight">
+                <div className="flex items-baseline gap-3 mb-4">
+                  <span className="font-heading font-bold text-accent leading-none" style={{ fontSize: '40px' }}>
+                    {step.n}
+                  </span>
+                  <span className="font-mono text-[10px] text-white/55 uppercase tracking-wider">
+                    Bước {parseInt(step.n)}/8
+                  </span>
+                </div>
+                <h3 className="text-white font-semibold text-[17px] mb-2 leading-tight font-heading">
                   {step.title}
                 </h3>
-                <p className="text-white/60 text-[14px] leading-relaxed">{step.desc}</p>
+                <p className="text-white/60 text-[13px] leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>

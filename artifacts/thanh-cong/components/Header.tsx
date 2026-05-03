@@ -36,12 +36,12 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         onLight
-          ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary'
-          : 'lg:bg-transparent bg-dark-bg/40 backdrop-blur-md lg:backdrop-blur-0'
+          ? 'backdrop-blur-2xl saturate-150 bg-bg-primary/80 border-b border-bg-tertiary/60'
+          : 'lg:bg-transparent bg-dark-bg/70 backdrop-blur-2xl saturate-150 lg:backdrop-blur-0 lg:saturate-100 border-b border-white/[0.06] lg:border-b-0'
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      <div className="container-wide flex items-center justify-between h-14 md:h-20">
+      <div className="container-wide flex items-center justify-between h-[52px] md:h-20">
         {/* Logo */}
         <Link href="/" className="inline-flex items-center group" aria-label="Trang chủ">
           <Image
@@ -122,11 +122,11 @@ export default function Header() {
               ))}
             </div>
             <a
-              href="tel:0867741919"
+              href="tel:1900636836"
               className="mt-4 mb-2 flex items-center justify-center gap-2 min-h-[44px] py-3 rounded-full border border-bg-tertiary text-ink font-mono text-[12px] uppercase tracking-widest"
               onClick={() => setMobileOpen(false)}
             >
-              Hotline · 0867 741 919
+              Hotline · 1900 636 836
             </a>
           </nav>
         </div>

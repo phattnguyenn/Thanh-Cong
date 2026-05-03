@@ -52,7 +52,41 @@ export default function FleetShowcase() {
           </h2>
         </RevealText>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+        {/* Mobile: horizontal scroll (Apple App Store style) */}
+        <div className="md:hidden h-scroll" style={{ scrollPaddingInline: '20px' }}>
+          {tiles.map((tile, idx) => (
+            <div
+              key={tile.src}
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-bg-tertiary flex-shrink-0"
+              style={{
+                flex: '0 0 calc(100vw - 80px)',
+                maxWidth: '320px',
+                scrollMarginInlineStart: idx === 0 ? '20px' : undefined,
+              }}
+            >
+              <Image
+                src={tile.src}
+                alt={tile.title}
+                fill
+                className="object-cover"
+                sizes="100vw"
+              />
+              <div
+                className="absolute inset-0"
+                style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(28,24,23,0.95) 100%)' }}
+              />
+              <div className="absolute inset-0 p-5 flex flex-col justify-end">
+                <h3 className="font-heading font-semibold text-white text-lg mb-1 leading-tight">
+                  {tile.title}
+                </h3>
+                <p className="text-white/80 text-[12px] leading-relaxed">{tile.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: grid */}
+        <div className="hidden md:grid md:grid-cols-3 gap-3 md:gap-4">
           {tiles.map((tile) => (
             <div
               key={tile.src}

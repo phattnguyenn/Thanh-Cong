@@ -3,8 +3,8 @@ import RevealText from '@/components/RevealText'
 import PillButton from '@/components/PillButton'
 
 const ZALO_URL = 'https://zalo.me/0867741919'
-const HOTLINE = '0867741919'
-const HOTLINE_DISPLAY = '0867 741 919'
+const HOTLINE = '1900636836'
+const HOTLINE_DISPLAY = '1900 636 836'
 const MAP_URL = 'https://maps.app.goo.gl/sok6NzUsynGHz93J6'
 
 export default function ContactSection() {

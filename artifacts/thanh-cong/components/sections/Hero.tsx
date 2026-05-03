@@ -8,10 +8,18 @@ import PillButton from '@/components/PillButton'
 import { fadeUpVariants } from '@/lib/motion'
 
 export default function Hero() {
+  // Mobile stats now use string values (TOP 3 isn't a counted number)
+  const mobileStats: { display: string; label: string }[] = [
+    { display: '16', label: 'Năm' },
+    { display: 'TOP 3', label: 'TP.HCM' },
+    { display: '1000+', label: 'HV / Năm' },
+  ]
+
+  // Desktop stats (used in bottom bar)
   const stats = [
-    { value: 15, suffix: '+', label: 'Năm' },
+    { value: 16, suffix: '+', label: 'Năm' },
     { value: 92, suffix: '%', label: 'Đậu SH' },
-    { value: 10, suffix: 'k+', label: 'Học Viên' },
+    { value: 1000, suffix: '+', label: 'HV / Năm' },
   ]
 
   const badges = [
@@ -21,7 +29,7 @@ export default function Hero() {
   ]
 
   return (
-    <section className="relative flex flex-col overflow-hidden bg-dark-bg min-h-[calc(100svh-56px)] md:min-h-[100svh]">
+    <section className="relative flex flex-col overflow-hidden bg-dark-bg min-h-[calc(100svh-52px)] md:min-h-[100svh]">
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -47,11 +55,11 @@ export default function Hero() {
 
       {/* ━━━ MOBILE LAYOUT ━━━ */}
       <div className="md:hidden relative z-10 flex-1 flex flex-col pt-20 pb-6 px-5">
-        {/* Eyebrow */}
+        {/* Eyebrow — slogan */}
         <div className="flex items-center gap-2 mb-4">
           <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white">
-            Đào Tạo Lái Xe TP.HCM
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white">
+            Thành Công — Vững Tin Tay Lái
           </span>
         </div>
 
@@ -71,26 +79,29 @@ export default function Hero() {
         </h1>
         <span className="block w-[44px] h-[3px] bg-accent mt-3" aria-hidden />
 
-        {/* Address */}
-        <p className="mt-4 text-[13px] text-white/75 leading-snug">
-          1184 Nguyễn Văn Tạo, Hiệp Phước, TP.HCM
+        {/* Credibility lines (replaces address) */}
+        <p className="mt-4 text-[15px] text-white leading-snug font-medium">
+          Top 3 trung tâm đào tạo &amp; sát hạch lái xe TP.HCM
+        </p>
+        <p className="mt-1 text-[13px] text-white/65 leading-snug">
+          Thành lập 2009 · 1.000+ học viên/năm · Cấp phép Sở GTVT
         </p>
 
         {/* spacer pushes CTA stack down */}
         <div className="flex-1 min-h-[24px]" />
 
-        {/* Glass stats card (iOS) */}
+        {/* Glass stats card (iOS) — 16 NĂM / TOP 3 / 1000+ */}
         <div className="bg-white/[0.08] backdrop-blur-md rounded-2xl border border-white/15 p-3 mb-4">
           <div className="grid grid-cols-3">
-            {stats.map((stat, i) => (
+            {mobileStats.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`flex flex-col items-center text-center px-2 ${i > 0 ? 'border-l border-white/15' : ''}`}
+                className={`flex flex-col items-center text-center px-1 ${i > 0 ? 'border-l border-white/15' : ''}`}
               >
-                <span className="font-heading font-bold text-white leading-none whitespace-nowrap text-[22px]">
-                  <CountUp end={stat.value} suffix={stat.suffix} />
+                <span className="font-heading font-bold text-white leading-none whitespace-nowrap text-[20px]">
+                  {stat.display}
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 mt-1.5">
+                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 mt-1.5 text-center">
                   {stat.label}
                 </span>
               </div>
@@ -115,7 +126,7 @@ export default function Hero() {
             Nhắn Zalo
           </a>
           <a
-            href="tel:0867741919"
+            href="tel:1900636836"
             className="press flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-white/25 text-white font-mono text-[12px] uppercase tracking-[0.08em]"
           >
             <Phone size={15} />

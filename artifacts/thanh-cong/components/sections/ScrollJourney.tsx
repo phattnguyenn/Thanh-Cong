@@ -4,15 +4,15 @@ import { useRef, useState, useEffect } from 'react'
 import { ArrowRight } from 'lucide-react'
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useMotionValueEvent,
   useMotionValue,
   animate,
+  type MotionValue,
 } from 'framer-motion'
 import PillButton from '@/components/PillButton'
-import { processSteps } from '@/data/processSteps'
+import { processSteps, type ProcessStep } from '@/data/processSteps'
 import { useDesktopMotion } from '@/hooks/useDesktopMotion'
 
 const easing: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -23,7 +23,7 @@ function AnimatedStepNumber({ value }: { value: number }) {
 
   useEffect(() => {
     const controls = animate(mv, value, {
-      duration: 0.5,
+      duration: 0.4,
       ease: easing,
     })
     const unsub = mv.on('change', (latest) => {
@@ -95,6 +95,77 @@ function StaticTimeline() {
   )
 }
 
+interface StepPanelProps {
+  step: ProcessStep
+  index: number
+  total: number
+  scrollYProgress: MotionValue<number>
+}
+
+function StepPanel({ step, index, total, scrollYProgress }: StepPanelProps) {
+  const Icon = step.icon
+  // Each step occupies a slice of overall progress.
+  // Use small overlap regions (0.5/total wide) for smooth fade between adjacent steps.
+  const slot = 1 / total
+  const center = slot * (index + 0.5)
+  const fadeRange = slot * 0.5
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [center - slot, center - fadeRange, center + fadeRange, center + slot],
+    [0, 1, 1, 0]
+  )
+  const y = useTransform(
+    scrollYProgress,
+    [center - slot, center, center + slot],
+    [60, 0, -60]
+  )
+
+  return (
+    <motion.div
+      style={{
+        opacity,
+        y,
+        willChange: 'transform, opacity',
+      }}
+      className="absolute inset-0 flex flex-col justify-center"
+    >
+      <div
+        className="font-heading font-semibold text-accent leading-none mb-4 select-none"
+        style={{
+          fontSize: 'clamp(140px, 18vw, 260px)',
+          letterSpacing: '-0.04em',
+          opacity: 0.95,
+        }}
+      >
+        {step.n}
+      </div>
+
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+          <Icon size={18} className="text-accent" />
+        </div>
+        <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-text-dim">
+          Bước {step.n} / {String(total).padStart(2, '0')}
+        </div>
+      </div>
+
+      <h3
+        className="font-heading font-semibold text-ink mb-4"
+        style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
+      >
+        {step.title}
+      </h3>
+
+      <p className="text-text-muted text-[17px] leading-relaxed max-w-xl">
+        {step.desc}
+      </p>
+    </motion.div>
+  )
+}
+
+const STEP_VH = 70 // Each step takes 70vh of scroll. Total = total * 70vh.
+
 function ScrollJourneyDesktop() {
   const sectionRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
@@ -109,7 +180,7 @@ function ScrollJourneyDesktop() {
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     const idx = Math.min(total - 1, Math.max(0, Math.floor(v * total - 0.0001)))
-    if (idx !== activeIndex) setActiveIndex(idx)
+    setActiveIndex((prev) => (prev === idx ? prev : idx))
   })
 
   const scrollToStep = (i: number) => {
@@ -122,15 +193,12 @@ function ScrollJourneyDesktop() {
     window.scrollTo({ top: target, behavior: 'smooth' })
   }
 
-  const active = processSteps[activeIndex]
-  const ActiveIcon = active.icon
-
   return (
     <section
       id="quy-trinh"
       ref={sectionRef}
       className="relative bg-bg-secondary"
-      style={{ height: `${total * 100}vh` }}
+      style={{ height: `calc(100vh + ${total * STEP_VH}vh)` }}
     >
       <div className="sticky top-0 h-screen overflow-hidden flex items-center">
         <div className="container-wide w-full">
@@ -173,7 +241,7 @@ function ScrollJourneyDesktop() {
               <div className="relative h-[420px] w-px bg-bg-tertiary">
                 <motion.div
                   className="absolute left-0 top-0 w-px bg-accent origin-top"
-                  style={{ scaleY: progressScale, height: '100%' }}
+                  style={{ scaleY: progressScale, height: '100%', willChange: 'transform' }}
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-between">
                   {processSteps.map((step, i) => {
@@ -206,49 +274,17 @@ function ScrollJourneyDesktop() {
               </div>
             </div>
 
-            {/* Right: active step content */}
+            {/* Right: stacked step panels driven by scroll */}
             <div className="col-span-6 relative h-[520px]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active.n}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -40 }}
-                  transition={{ duration: 0.55, ease: easing }}
-                  className="absolute inset-0 flex flex-col justify-center"
-                >
-                  <div
-                    className="font-heading font-semibold text-accent leading-none mb-4 select-none"
-                    style={{
-                      fontSize: 'clamp(140px, 18vw, 260px)',
-                      letterSpacing: '-0.04em',
-                      opacity: 0.95,
-                    }}
-                  >
-                    {active.n}
-                  </div>
-
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                      <ActiveIcon size={18} className="text-accent" />
-                    </div>
-                    <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-text-dim">
-                      Bước {active.n} / {String(total).padStart(2, '0')}
-                    </div>
-                  </div>
-
-                  <h3
-                    className="font-heading font-semibold text-ink mb-4"
-                    style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
-                  >
-                    {active.title}
-                  </h3>
-
-                  <p className="text-text-muted text-[17px] leading-relaxed max-w-xl">
-                    {active.desc}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+              {processSteps.map((step, i) => (
+                <StepPanel
+                  key={step.n}
+                  step={step}
+                  index={i}
+                  total={total}
+                  scrollYProgress={scrollYProgress}
+                />
+              ))}
             </div>
           </div>
         </div>

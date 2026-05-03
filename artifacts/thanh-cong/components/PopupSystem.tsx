@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import { X, Phone, MessageCircle, ArrowUp, ArrowRight } from 'lucide-react'
 import PillButton from './PillButton'
@@ -69,53 +69,29 @@ export default function PopupSystem() {
 
   const countdown = useCountdown()
 
-  useEffect(() => {
-    let ticking = false
-    let docHeight = document.documentElement.scrollHeight - window.innerHeight
+  const handleScroll = useCallback(() => {
+    const scrollY = window.scrollY
+    const docHeight = document.body.scrollHeight - window.innerHeight
+    const progress = Math.min(100, (scrollY / docHeight) * 100)
+    setScrollProgress(progress)
+    setStickyVisible(scrollY > 400)
+    setScrollToTopVisible(scrollY > 600)
 
-    const recalcDocHeight = () => {
-      docHeight = document.documentElement.scrollHeight - window.innerHeight
-    }
-
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        const progress = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0
-
-        setScrollProgress((prev) => (Math.abs(prev - progress) < 0.5 ? prev : progress))
-        setStickyVisible((prev) => {
-          const next = scrollY > 400
-          return prev === next ? prev : next
-        })
-        setScrollToTopVisible((prev) => {
-          const next = scrollY > 600
-          return prev === next ? prev : next
-        })
-
-        if (!mainShown.current && progress >= 60) {
-          const shown = sessionStorage.getItem('main-shown')
-          if (!shown) {
-            setMainOpen(true)
-            mainShown.current = true
-            sessionStorage.setItem('main-shown', '1')
-          }
-        }
-        ticking = false
-      })
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', recalcDocHeight, { passive: true })
-    // Recalc once after mount in case layout settles late.
-    const t = setTimeout(recalcDocHeight, 500)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', recalcDocHeight)
-      clearTimeout(t)
+    // Show main popup at 60% scroll
+    if (!mainShown.current && progress >= 60) {
+      const shown = sessionStorage.getItem('main-shown')
+      if (!shown) {
+        setMainOpen(true)
+        mainShown.current = true
+        sessionStorage.setItem('main-shown', '1')
+      }
     }
   }, [])
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [handleScroll])
 
   // Show main popup after 25s if not shown
   useEffect(() => {
@@ -192,20 +168,16 @@ export default function PopupSystem() {
               <CountdownBlock value={countdown.seconds} label="Giây" />
             </div>
 
-            {/* CTA — chat ngay qua Zalo */}
-            <div className="flex flex-col gap-3">
-              <p className="text-text-muted text-[14px] leading-relaxed">
-                Bấm nút bên dưới để chat trực tiếp với tư vấn viên qua Zalo và giữ chỗ ngay trong vài phút.
-              </p>
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
-                Chat Zalo Giữ Chỗ Ngay
+            {/* Phone input + CTA */}
+            <div className="flex flex-col gap-4">
+              <input
+                type="tel"
+                placeholder="Nhập số điện thoại..."
+                className="w-full bg-transparent border-b border-bg-tertiary text-ink placeholder-text-dim py-3 focus:outline-none focus:border-accent transition-colors text-[16px]"
+              />
+              <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
+                Giữ Chỗ Của Tôi Ngay
               </PillButton>
-              <a
-                href="tel:0867741919"
-                className="font-mono text-[12px] uppercase tracking-widest text-text-dim hover:text-accent transition-colors text-center py-1"
-              >
-                Hoặc gọi 0867 741 919
-              </a>
             </div>
           </div>
         </div>
@@ -254,8 +226,8 @@ export default function PopupSystem() {
                 Đăng ký hôm nay để được xếp lịch học sớm nhất và nhận ưu đãi học phí trả góp 0% lãi suất.
               </p>
               <div className="flex flex-col gap-2">
-                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
-                  Chat Zalo Giữ Chỗ
+                <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
+                  Giữ Chỗ Cho Tôi
                 </PillButton>
                 <button
                   onClick={() => setExitOpen(false)}
@@ -272,7 +244,7 @@ export default function PopupSystem() {
       {/* Sticky Bottom Bar */}
       {stickyVisible && (
         <div
-          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+          className="fixed bottom-0 left-0 right-0 z-[100] bg-bg-primary/95 backdrop-blur-xl border-t border-accent shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
           style={{ padding: '12px clamp(24px, 5vw, 80px)' }}
         >
           <div className="flex items-center justify-between gap-4">
@@ -293,7 +265,7 @@ export default function PopupSystem() {
                 <span className="text-ink">:</span>
                 <span>{String(countdown.minutes).padStart(2,'0')}m</span>
               </div>
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" mini>
+              <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>
                 Đăng Ký
               </PillButton>
             </div>

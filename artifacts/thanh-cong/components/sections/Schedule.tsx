@@ -41,70 +41,56 @@ export default function Schedule() {
         </RevealText>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* Left: CTA card (centerpiece) */}
-          <div className="lg:col-span-3">
-            <div className="h-full rounded-2xl bg-dark-bg p-10 lg:p-12 flex flex-col justify-between gap-10 relative overflow-hidden">
-              {/* subtle accent corner */}
-              <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
-
-              <div className="relative">
-                <div className="flex items-center gap-2 mb-6">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-white/70">
-                    Tư Vấn Miễn Phí 24/7
-                  </p>
-                </div>
-                <h3
-                  className="font-heading font-semibold text-white mb-5"
-                  style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: 1.1, letterSpacing: '-0.01em' }}
-                >
-                  Gọi ngay để giữ chỗ lớp gần nhất
-                </h3>
-                <p className="text-white/70 text-[15px] leading-relaxed max-w-md">
-                  Đội ngũ tư vấn sẽ giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu.
-                </p>
-              </div>
-
-              <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-white/50 mb-2">
-                    Hotline
-                  </p>
-                  <a
-                    href="tel:0867741919"
-                    className="font-heading font-semibold text-white text-[40px] sm:text-[44px] leading-none hover:text-accent transition-colors tabular-nums"
-                  >
-                    0867 741 919
-                  </a>
-                </div>
-                <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
-                  Đăng Ký Tư Vấn
-                </PillButton>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: highlights stacked */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
+          {/* Left: highlights */}
+          <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
             {highlights.map((h) => {
               const Icon = h.icon
               return (
                 <div
                   key={h.title}
-                  className="group bg-bg-primary rounded-2xl border border-bg-tertiary p-6 flex items-start gap-5 hover:border-accent/40 transition-colors flex-1"
+                  className="bg-bg-primary rounded-2xl border border-bg-tertiary p-7 flex flex-col"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:scale-105 transition-all duration-300">
-                    <Icon size={20} className="text-accent group-hover:text-white transition-colors" />
+                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+                    <Icon size={20} className="text-accent" />
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="font-heading font-semibold text-ink text-[17px] mb-1.5 leading-tight">
-                      {h.title}
-                    </h3>
-                    <p className="text-text-dim text-[14px] leading-relaxed">{h.desc}</p>
-                  </div>
+                  <h3 className="font-heading font-semibold text-ink text-[17px] mb-2 leading-tight">
+                    {h.title}
+                  </h3>
+                  <p className="text-text-dim text-[14px] leading-relaxed">{h.desc}</p>
                 </div>
               )
             })}
+          </div>
+
+          {/* Right: CTA card */}
+          <div className="lg:col-span-2">
+            <div className="h-full rounded-2xl bg-dark-bg p-10 flex flex-col justify-between">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-white/60 mb-4">
+                  Tư Vấn Miễn Phí 24/7
+                </p>
+                <h3
+                  className="font-heading font-semibold text-white leading-tight mb-4"
+                  style={{ fontSize: 'clamp(28px, 3vw, 40px)' }}
+                >
+                  Gọi ngay để giữ chỗ lớp gần nhất
+                </h3>
+                <p className="text-white/70 text-[15px] leading-relaxed mb-8">
+                  Đội ngũ tư vấn sẽ giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu của bạn.
+                </p>
+              </div>
+              <div className="flex flex-col gap-4">
+                <a
+                  href="tel:0867741919"
+                  className="font-heading font-semibold text-white text-[36px] leading-none hover:text-accent transition-colors"
+                >
+                  0867 741 919
+                </a>
+                <PillButton variant="primary" icon={ArrowRight} href="#lien-he" fullWidth>
+                  Đăng Ký Tư Vấn
+                </PillButton>
+              </div>
+            </div>
           </div>
         </div>
       </div>

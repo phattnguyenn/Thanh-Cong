@@ -19,18 +19,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        setScrolled((prev) => {
-          const next = window.scrollY > 20
-          return prev === next ? prev : next
-        })
-        ticking = false
-      })
-    }
+    const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -38,8 +27,8 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-bg-primary/95 border-b border-bg-tertiary shadow-sm' : ''
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? 'backdrop-blur-xl bg-bg-primary/85 border-b border-bg-tertiary' : ''
       }`}
     >
       <div className="container-wide flex items-center justify-between h-20">
@@ -76,7 +65,7 @@ export default function Header() {
 
         {/* CTA */}
         <div className="hidden lg:block">
-          <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" mini>
+          <PillButton variant="primary" icon={ArrowRight} href="#lien-he" mini>
             Đăng Ký Ngay
           </PillButton>
         </div>
@@ -107,7 +96,7 @@ export default function Header() {
               </Link>
             ))}
             <div className="pt-2">
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
+              <PillButton variant="primary" icon={ArrowRight} href="#lien-he">
                 Đăng Ký Ngay
               </PillButton>
             </div>

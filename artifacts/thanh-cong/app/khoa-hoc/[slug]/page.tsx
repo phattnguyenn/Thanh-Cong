@@ -399,7 +399,7 @@ export default async function CourseDetailPage({ params }: Props) {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919" fullWidth>
+              <PillButton variant="primary" icon={ArrowRight} href="/#lien-he" fullWidth>
                 Để Lại Thông Tin
               </PillButton>
               <a

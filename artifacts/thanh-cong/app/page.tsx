@@ -1,7 +1,7 @@
 import Hero from '@/components/sections/Hero'
 import TrustTicker from '@/components/sections/TrustTicker'
 import CoursesGrid from '@/components/sections/CoursesGrid'
-import ScrollJourney from '@/components/sections/ScrollJourney'
+import ProcessTimeline from '@/components/sections/ProcessTimeline'
 import WhyUsStats from '@/components/sections/WhyUsStats'
 import FleetShowcase from '@/components/sections/FleetShowcase'
 import Schedule from '@/components/sections/Schedule'
@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <TrustTicker />
       <CoursesGrid />
-      <ScrollJourney />
+      <ProcessTimeline />
       <WhyUsStats />
       <FleetShowcase />
       <Schedule />

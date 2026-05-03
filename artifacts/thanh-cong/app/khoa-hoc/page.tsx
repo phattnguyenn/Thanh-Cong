@@ -114,7 +114,7 @@ export default function KhoaHocPage() {
             Đội ngũ tư vấn của Thành Công sẽ giúp bạn chọn khóa học phù hợp nhất với mục đích sử dụng và lịch cá nhân.
           </p>
           <div className="inline-flex">
-            <PillButton variant="primary" icon={ArrowRight} href="https://zalo.me/0867741919">
+            <PillButton variant="primary" icon={ArrowRight} href="/#lien-he">
               Tư Vấn Miễn Phí
             </PillButton>
           </div>

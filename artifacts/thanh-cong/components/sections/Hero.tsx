@@ -31,7 +31,7 @@ export default function Hero() {
       {/* Main content */}
       <div className="relative z-10 flex-1 flex items-center pt-24">
         <div className="container-wide w-full py-8">
-          <div className="max-w-6xl">
+          <div className="max-w-none">
             {/* Eyebrow */}
             <motion.div
               variants={fadeUpVariants}
@@ -49,12 +49,12 @@ export default function Hero() {
             <h1
               className="font-heading font-bold text-white mb-5"
               style={{
-                fontSize: 'clamp(44px, 7.2vw, 108px)',
+                fontSize: 'clamp(40px, 6.4vw, 96px)',
                 letterSpacing: '-0.025em',
                 lineHeight: 1.05,
               }}
             >
-              Hành Trình Đến Bằng Lái<br />
+              <span className="whitespace-nowrap">Hành Trình Đến Bằng Lái</span><br />
               <span className="text-white/70">Khởi Đầu Tại Đây.</span>
             </h1>
 

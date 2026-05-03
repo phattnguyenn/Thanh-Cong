@@ -39,55 +39,92 @@ export default function Schedule() {
           </h2>
         </RevealText>
 
-        {/* Unified dark panel */}
-        <div className="bg-dark-bg rounded-3xl overflow-hidden">
+        {/* Unified dark panel — aesthetic gradient + grid backdrop */}
+        <div className="relative bg-dark-bg rounded-3xl overflow-hidden ring-1 ring-white/5">
+          {/* Decorative backdrop */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #DA251D 0%, transparent 70%)' }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #F0A500 0%, transparent 70%)' }}
+          />
+
           {/* Top: CTA */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-10 md:p-14 lg:p-16">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-10 md:p-14 lg:p-16">
             {/* Left — eyebrow + headline + sub */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-white/70">
+              <div className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 animate-ping" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-white/80">
                   Tư Vấn Miễn Phí 24/7
                 </span>
               </div>
               <h3
-                className="font-heading font-semibold text-white leading-[1.1] mb-5"
-                style={{ fontSize: 'clamp(32px, 4vw, 56px)' }}
+                className="font-heading font-semibold text-white leading-[1.08] mb-6"
+                style={{ fontSize: 'clamp(32px, 4vw, 56px)', letterSpacing: '-0.015em' }}
               >
-                Gọi Hoặc Nhắn Zalo — Tư Vấn Viên Trả Lời Trong 15 Phút
+                Gọi Hoặc Nhắn Zalo —{' '}
+                <span className="italic font-light text-white/60">Trả Lời Trong 15 Phút</span>
               </h3>
-              <p className="text-white/70 text-[16px] leading-relaxed max-w-md">
+              <p className="text-white/65 text-[16px] leading-relaxed max-w-md">
                 Đội ngũ tư vấn giúp bạn chọn khóa học phù hợp và xếp lịch khai giảng sớm nhất theo nhu cầu cá nhân.
               </p>
             </div>
 
-            {/* Right — hotline + buttons */}
+            {/* Right — hotline card + buttons */}
             <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-12 flex flex-col justify-center">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-white/50 mb-3">
-                Hotline
-              </p>
-              <a
-                href="tel:0867741919"
-                className="font-heading font-bold text-white leading-none hover:text-accent transition-colors mb-8 block"
-                style={{ fontSize: 'clamp(36px, 5vw, 64px)', letterSpacing: '-0.02em' }}
-              >
-                0867 741 919
-              </a>
+              {/* Hotline card */}
+              <div className="rounded-2xl bg-gradient-to-br from-white/[0.07] to-white/[0.02] border border-white/10 p-6 mb-5 backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-7 h-7 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center">
+                    <Phone size={13} className="text-accent" />
+                  </div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/50">
+                    Hotline · Bấm để gọi
+                  </p>
+                </div>
+                <a
+                  href="tel:0867741919"
+                  className="font-heading font-bold text-white hover:text-accent transition-colors block whitespace-nowrap tabular-nums leading-none"
+                  style={{
+                    fontSize: 'clamp(28px, 3.6vw, 44px)',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  0867 741 919
+                </a>
+              </div>
+
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="https://zalo.me/0867741919"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
+                  className="group flex-1 inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-all hover:shadow-lg hover:shadow-accent/30"
                 >
                   <MessageCircle size={16} />
                   Chat Zalo
-                  <ArrowRight size={14} />
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </a>
                 <a
                   href="tel:0867741919"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white rounded-full px-6 py-4 font-mono text-[12px] uppercase tracking-widest transition-colors"
                 >
                   <Phone size={16} />
                   Gọi Ngay
@@ -97,17 +134,17 @@ export default function Schedule() {
           </div>
 
           {/* Bottom strip: 3 highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-white/10">
+          <div className="relative grid grid-cols-1 md:grid-cols-3 border-t border-white/10 bg-black/20">
             {highlights.map((h, i) => {
               const Icon = h.icon
               return (
                 <div
                   key={h.title}
-                  className={`flex items-start gap-4 p-8 lg:p-10 ${
+                  className={`group flex items-start gap-4 p-8 lg:p-10 transition-colors hover:bg-white/[0.03] ${
                     i < highlights.length - 1 ? 'md:border-r border-white/10' : ''
                   } ${i > 0 ? 'border-t md:border-t-0 border-white/10' : ''}`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 group-hover:border-accent/40 transition-colors">
                     <Icon size={18} className="text-accent" />
                   </div>
                   <div className="flex-1 min-w-0">

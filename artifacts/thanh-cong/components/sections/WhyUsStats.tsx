@@ -63,8 +63,8 @@ export default function WhyUsStats() {
               } ${i >= 2 ? 'border-t lg:border-t-0 border-bg-tertiary' : ''}`}
             >
               <span
-                className="font-heading font-semibold text-ink leading-none mb-3"
-                style={{ fontSize: 'clamp(48px, 6vw, 96px)' }}
+                className="font-heading font-semibold text-ink leading-none mb-3 whitespace-nowrap"
+                style={{ fontSize: 'clamp(32px, 4.2vw, 64px)' }}
               >
                 <CountUp end={stat.value} suffix={stat.suffix} />
               </span>

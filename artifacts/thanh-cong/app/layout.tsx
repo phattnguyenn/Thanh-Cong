@@ -30,13 +30,14 @@ export const metadata: Metadata = {
     default: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công — TP.HCM',
   },
   description:
-    'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. Địa chỉ: 1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh.',
+    'Trung tâm đào tạo lái xe uy tín 15+ năm tại TP.HCM. Tỷ lệ đậu sát hạch trên 92%. Đào tạo hạng B tự động, B cơ khí, C1. Trụ sở chính: 1184 Nguyễn Văn Tạo, Hiệp Phước. Chi nhánh: 160 Nguyễn Văn Cừ, P. Cầu Ông Lãnh, TP. Hồ Chí Minh.',
   keywords: [
     'học lái xe TPHCM',
     'sát hạch GPLX',
     'bằng lái B1 B2 C1',
     'trung tâm Thành Công',
     'đào tạo lái xe Hiệp Phước',
+    'học lái xe Cầu Ông Lãnh',
   ],
   openGraph: {
     title: 'Trung Tâm Đào Tạo & Sát Hạch Lái Xe Thành Công',
@@ -61,13 +62,22 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'DrivingSchool',
   name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '1184 Nguyễn Văn Tạo, Ấp 31',
-    addressLocality: 'Hiệp Phước',
-    addressRegion: 'TP. Hồ Chí Minh',
-    addressCountry: 'VN',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '1184 Nguyễn Văn Tạo, Ấp 31',
+      addressLocality: 'Hiệp Phước',
+      addressRegion: 'TP. Hồ Chí Minh',
+      addressCountry: 'VN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '160 Nguyễn Văn Cừ',
+      addressLocality: 'Phường Cầu Ông Lãnh',
+      addressRegion: 'TP. Hồ Chí Minh',
+      addressCountry: 'VN',
+    },
+  ],
   telephone: '+840867741919',
   email: 'dangkyhoc@trungtamthanhcong.vn',
   aggregateRating: {

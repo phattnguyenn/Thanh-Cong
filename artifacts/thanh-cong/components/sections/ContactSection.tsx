@@ -60,18 +60,33 @@ export default function ContactSection() {
               </div>
               <div className="flex items-start gap-3">
                 <MapPin size={16} className="text-accent flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
-                    Địa Chỉ
-                  </p>
-                  <a
-                    href={MAP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-text-muted text-[15px] leading-relaxed hover:text-ink transition-colors"
-                  >
-                    1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
-                  </a>
+                <div className="flex flex-col gap-2">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
+                      Trụ Sở Chính
+                    </p>
+                    <a
+                      href={MAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-text-muted text-[15px] leading-relaxed hover:text-ink transition-colors block"
+                    >
+                      1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                    </a>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-1">
+                      Chi Nhánh Tuyển Sinh
+                    </p>
+                    <a
+                      href="https://maps.google.com/maps?q=160+Nguyen+Van+Cu,+Cau+Ong+Lanh,+HCMC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-text-muted text-[15px] leading-relaxed hover:text-ink transition-colors block"
+                    >
+                      160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-3">

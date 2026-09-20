@@ -118,11 +118,19 @@ export default function Hero() {
           </a>
 
           {/* Address */}
-          <div className="flex items-start gap-2 mt-5">
-            <MapPin size={13} className="text-white/50 flex-shrink-0 mt-0.5" />
-            <span className="text-white/55 text-[12px] leading-snug">
-              1184 Nguyễn Văn Tạo, Ấp 31 Hiệp Phước, Nhà Bè, TP.HCM
-            </span>
+          <div className="flex flex-col gap-2 mt-5">
+            <div className="flex items-start gap-2">
+              <MapPin size={13} className="text-white/50 flex-shrink-0 mt-0.5" />
+              <span className="text-white/55 text-[12px] leading-snug">
+                1184 Nguyễn Văn Tạo, Ấp 31 Hiệp Phước, Nhà Bè, TP.HCM
+              </span>
+            </div>
+            <div className="flex items-start gap-2">
+              <MapPin size={13} className="text-accent/80 flex-shrink-0 mt-0.5" />
+              <span className="text-white/55 text-[12px] leading-snug">
+                160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP.HCM
+              </span>
+            </div>
           </div>
         </div>
 
@@ -164,12 +172,20 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.4 }}
-              className="flex items-start gap-3 mb-5"
+              className="flex flex-col gap-2.5 mb-5"
             >
-              <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0 mt-1.5" />
-              <span className="text-white/85 text-[16px] leading-relaxed">
-                1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh.
-              </span>
+              <div className="flex items-start gap-3">
+                <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0 mt-1.5" />
+                <span className="text-white/85 text-[16px] leading-relaxed">
+                  <strong className="text-white font-medium">Trụ sở chính:</strong> 1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh.
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="w-2.5 h-2.5 rounded-full border-2 border-accent flex-shrink-0 mt-1.5" />
+                <span className="text-white/85 text-[16px] leading-relaxed">
+                  <strong className="text-white font-medium">Chi nhánh:</strong> 160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh.
+                </span>
+              </div>
             </motion.div>
 
             <motion.div

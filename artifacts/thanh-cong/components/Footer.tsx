@@ -101,14 +101,30 @@ export default function Footer() {
             >
               0867 741 919
             </a>
-            <a
-              href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-white/80 text-[13px] leading-relaxed mb-4"
-            >
-              1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
-            </a>
+            <div className="space-y-2 mb-4">
+              <div>
+                <span className="text-white/40 text-[11px] font-mono block uppercase">Trụ sở chính:</span>
+                <a
+                  href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-white/80 text-[13px] leading-relaxed hover:text-white transition-colors"
+                >
+                  1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                </a>
+              </div>
+              <div>
+                <span className="text-white/40 text-[11px] font-mono block uppercase">Chi nhánh:</span>
+                <a
+                  href="https://maps.google.com/maps?q=160+Nguyen+Van+Cu,+Cau+Ong+Lanh,+HCMC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-white/80 text-[13px] leading-relaxed hover:text-white transition-colors"
+                >
+                  160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh
+                </a>
+              </div>
+            </div>
             <div className="flex items-center gap-3">
               <a
                 href="https://facebook.com"
@@ -192,14 +208,30 @@ export default function Footer() {
               >
                 0867 741 919
               </a>
-              <a
-                href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/80 text-[14px] leading-relaxed hover:text-white transition-colors"
-              >
-                1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
-              </a>
+              <div className="space-y-1.5">
+                <div>
+                  <span className="text-white/40 text-[11px] font-mono block uppercase">Trụ sở chính:</span>
+                  <a
+                    href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/80 text-[14px] leading-relaxed hover:text-white transition-colors block"
+                  >
+                    1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                  </a>
+                </div>
+                <div>
+                  <span className="text-white/40 text-[11px] font-mono block uppercase">Chi nhánh:</span>
+                  <a
+                    href="https://maps.google.com/maps?q=160+Nguyen+Van+Cu,+Cau+Ong+Lanh,+HCMC"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/80 text-[14px] leading-relaxed hover:text-white transition-colors block"
+                  >
+                    160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh
+                  </a>
+                </div>
+              </div>
               <div className="flex items-center gap-3 mt-1">
                 <a
                   href="https://facebook.com"

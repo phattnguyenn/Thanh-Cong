@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!course) return {}
   return {
     title: `${course.title} — Học Phí, Lịch Học, Hồ Sơ Đăng Ký`,
-    description: `${course.subtitle}. ${course.hours}, thời gian ${course.duration}. Đăng ký ngay tại 1184 Nguyễn Văn Tạo, Hiệp Phước, TP. Hồ Chí Minh.`,
+    description: `${course.subtitle}. ${course.hours}, thời gian ${course.duration}. Đăng ký tại 1184 Nguyễn Văn Tạo hoặc 160 Nguyễn Văn Cừ, TP.HCM.`,
     alternates: { canonical: `/khoa-hoc/${course.slug}` },
     openGraph: {
       title: `${course.title} — Trung Tâm Lái Xe Thành Công`,
@@ -78,7 +78,10 @@ export default async function CourseDetailPage({ params }: Props) {
       '@type': 'DrivingSchool',
       name: 'Trung Tâm Đào Tạo và Sát Hạch Lái Xe Thành Công',
       telephone: '+840867741919',
-      address: '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh',
+      address: [
+        '1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh',
+        '160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh'
+      ],
       sameAs: 'https://laixethanhcong.vn',
     },
   }
@@ -625,15 +628,31 @@ export default async function CourseDetailPage({ params }: Props) {
                   <p className="font-mono text-[11px] uppercase tracking-widest text-text-dim mb-2">
                     Địa Chỉ Nộp Hồ Sơ
                   </p>
-                  <a
-                    href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-heading font-semibold text-ink text-[16px] leading-snug hover:text-accent transition-colors block"
-                  >
-                    1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
-                  </a>
-                  <p className="text-text-dim text-[13px] mt-1">Nhấn để xem trên Google Maps</p>
+                  <div className="space-y-2">
+                    <div>
+                      <span className="text-text-dim text-[11px] font-mono block uppercase">Trụ sở chính:</span>
+                      <a
+                        href="https://maps.app.goo.gl/sok6NzUsynGHz93J6"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-heading font-semibold text-ink text-[16px] leading-snug hover:text-accent transition-colors block"
+                      >
+                        1184 Nguyễn Văn Tạo, Ấp 31, Hiệp Phước, TP. Hồ Chí Minh
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-text-dim text-[11px] font-mono block uppercase">Chi nhánh:</span>
+                      <a
+                        href="https://maps.google.com/maps?q=160+Nguyen+Van+Cu,+Cau+Ong+Lanh,+HCMC"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-heading font-semibold text-ink text-[16px] leading-snug hover:text-accent transition-colors block"
+                      >
+                        160 Nguyễn Văn Cừ, Phường Cầu Ông Lãnh, TP. Hồ Chí Minh
+                      </a>
+                    </div>
+                  </div>
+                  <p className="text-text-dim text-[13px] mt-2">Nhấn để xem trên Google Maps</p>
                 </div>
               </div>
 
